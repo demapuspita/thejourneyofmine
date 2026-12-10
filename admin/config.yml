@@ -1,0 +1,37 @@
+backend:
+  name: git-gateway
+  branch: main # Change to 'master' if your default GitHub branch is master
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "entries"
+    label: "Journey Entries"
+    folder: "entries"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        options: ["Book", "Manga / Comic", "Article", "Movie", "Series", "Anime"]
+      - label: "Status"
+        name: "status"
+        widget: "select"
+        options: ["Planned", "In progress", "Finished", "Dropped"]
+      - { label: "Date", name: "date", widget: "date", format: "YYYY-MM-DD" }
+      - label: "Rating"
+        name: "rating"
+        widget: "select"
+        required: false
+        options:
+          - { label: "None", value: 0 }
+          - { label: "★☆☆☆☆ (1)", value: 1 }
+          - { label: "★★☆☆☆ (2)", value: 2 }
+          - { label: "★★★☆☆ (3)", value: 3 }
+          - { label: "★★★★☆ (4)", value: 4 }
+          - { label: "★★★★★ (5)", value: 5 }
+      - { label: "Progress", name: "progress", widget: "string", required: false }
+      - { label: "Thoughts", name: "body", widget: "markdown", required: false }

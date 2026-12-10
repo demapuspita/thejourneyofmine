@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Journey Log</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <script>
 const dark=matchMedia('(prefers-color-scheme: dark)');
 const theme=()=>document.documentElement.dataset.bsTheme=dark.matches?'dark':'light';
@@ -13,60 +14,40 @@ theme();dark.addEventListener('change',theme);
 </head>
 <body>
 
-<div class="container py-4">
-  <h1 class="fw-bold">My Journey Log</h1>
-  <p class="text-body-secondary mb-4" id="where">Everything you read and watch. Saved in this browser only, so export a backup now and then.</p>
-  <div class="row g-4">
-    <div class="col-md-4"><form id="form" class="card card-body vstack gap-3" autocomplete="off">
-      <h2 id="formTitle" class="h5 mb-0">Add an entry</h2>
-      <label class="col form-label mb-0">Title<input class="form-control" id="title" required maxlength="200"></label>
-      <div class="vstack gap-3">
-        <label class="col form-label mb-0">Type<select class="form-select" id="type"><option>Book</option><option>Manga / Comic</option><option>Article</option><option>Movie</option><option>Series</option><option>Anime</option></select></label>
-        <label class="col form-label mb-0">Status<select class="form-select" id="status"><option>Planned</option><option selected>In progress</option><option>Finished</option><option>Dropped</option></select></label>
-      </div>
-      <div class="vstack gap-3">
-        <label class="col form-label mb-0">Date<input class="form-control" id="date" type="date"></label>
-        <label class="col form-label mb-0">Rating<select class="form-select" id="rating"><option value="0">None</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
-      </div>
-      <label class="col form-label mb-0">Progress<input class="form-control" id="progress" placeholder="page 120, S2 E4…" maxlength="80"></label>
-      <label class="col form-label mb-0">Thoughts<textarea class="form-control" id="notes" rows="4" maxlength="4000"></textarea></label>
-      <button class="btn btn-primary" id="save">Add entry</button>
-      <button type="button" class="btn btn-outline-secondary" id="cancel" hidden>Cancel edit</button>
-      <p id="msg" class="text-body-secondary mb-0" role="status"></p>
-    </form></div>
-    <section class="col-md-8">
-      <div class="d-flex flex-wrap gap-4 mb-3" id="stats"></div>
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <button type="button" class="btn btn-outline-primary active" data-f="all" aria-pressed="true">All</button>
-        <button type="button" class="btn btn-outline-primary" data-f="read" aria-pressed="false">Reading</button>
-        <button type="button" class="btn btn-outline-primary" data-f="watch" aria-pressed="false">Watching</button>
-        <select class="form-select w-auto flex-grow-1" id="fstatus" aria-label="Filter by status"><option value="">Any status</option><option>Planned</option><option>In progress</option><option>Finished</option><option>Dropped</option></select>
-        <input class="form-control w-auto flex-grow-1" id="search" type="search" placeholder="Search" aria-label="Search entries">
-      </div>
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <button type="button" class="btn btn-outline-secondary btn-sm" id="export">Export backup</button>
-        <button type="button" class="btn btn-outline-secondary btn-sm" id="import">Import backup</button>
-        <input type="file" id="file" accept=".json,application/json" hidden>
-        <p id="bmsg" role="status" class="text-body-secondary mb-0 align-self-center"></p>
-      </div>
-      <div id="list"><div class="alert alert-secondary">Loading your log…</div></div>
-    </section>
+<div class="container py-4" style="max-width: 860px;">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+    <h1 class="fw-bold mb-0">My Journey Log</h1>
+    <a href="/admin/" class="btn btn-outline-primary btn-sm">Manage entries</a>
   </div>
+  <p class="text-body-secondary mb-4">Everything I read and watch—synced across devices via Markdown.</p>
+
+  <div class="d-flex flex-wrap gap-4 mb-3" id="stats"></div>
+
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <button type="button" class="btn btn-outline-primary active" data-f="all" aria-pressed="true">All</button>
+    <button type="button" class="btn btn-outline-primary" data-f="read" aria-pressed="false">Reading</button>
+    <button type="button" class="btn btn-outline-primary" data-f="watch" aria-pressed="false">Watching</button>
+    <select class="form-select w-auto flex-grow-1" id="fstatus" aria-label="Filter by status">
+      <option value="">Any status</option>
+      <option>Planned</option>
+      <option>In progress</option>
+      <option>Finished</option>
+      <option>Dropped</option>
+    </select>
+    <input class="form-control w-auto flex-grow-1" id="search" type="search" placeholder="Search" aria-label="Search entries">
+  </div>
+
+  <div id="list"><div class="alert alert-secondary">Loading your log…</div></div>
 </div>
 
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const FIELDS=['title','type','status','date','rating','progress','notes'];
-const KEY='journey-log';
-let entries=[],ready=false,editing=null,filter='all',confirming=null;
+let entries=[],filter='all';
 const kind=e=>['Movie','Series','Anime'].includes(e.type)?'watch':'read';
-const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
-const say=t=>$('msg').textContent=t;
 
 function render(){
-  if(!ready)return;
   const n=f=>entries.filter(f).length;
   $('stats').replaceChildren(...[
     ['read finished',n(e=>kind(e)==='read'&&e.status==='Finished')],
@@ -74,61 +55,44 @@ function render(){
     ['in progress',n(e=>e.status==='In progress')],
     ['planned',n(e=>e.status==='Planned')]
   ].map(([l,v])=>{const d=el('div');d.append(el('div','fs-3 fw-bold',v),el('div','text-body-secondary',l));return d}));
+
   const q=$('search').value.trim().toLowerCase(),s=$('fstatus').value;
-  const shown=entries.filter(e=>(filter==='all'||kind(e)===filter)&&(!s||e.status===s)&&(!q||(e.title+' '+e.notes).toLowerCase().includes(q)))
+  const shown=entries
+    .filter(e=>(filter==='all'||kind(e)===filter)&&(!s||e.status===s)&&(!q||((e.title||'')+' '+(e.notes||'')).toLowerCase().includes(q)))
     .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+
   const list=$('list');list.replaceChildren();
-  if(!shown.length){list.append(el('div','alert alert-secondary',entries.length?'Nothing matches these filters.':'Your journey starts with one title. Add the book or show you are on right now.'));return}
+  if(!shown.length){
+    list.append(el('div','alert alert-secondary',entries.length?'Nothing matches these filters.':'No entries yet. Add one in /admin or your entries/ folder.'));
+    return;
+  }
+
   let month=null;
   for(const e of shown){
     const m=e.date?new Date(e.date+'T00:00').toLocaleDateString('en',{month:'long',year:'numeric'}):'No date';
     if(m!==month){month=m;list.append(el('h2','h5 mt-4',m))}
     const c=el('article','entry card card-body mb-2 text-break');
     const head=el('div','text-body-secondary');
-    head.append(el('span','badge me-1 '+(kind(e)==='watch'?'text-bg-danger':'text-bg-primary'),e.type),' · '+e.status+(e.progress?' · '+e.progress:'')+(e.date?' · '+e.date:''));
+    head.append(
+      el('span','badge me-1 '+(kind(e)==='watch'?'text-bg-danger':'text-bg-primary'),e.type||'Log'),
+      ' · '+(e.status||'')+(e.progress?' · '+e.progress:'')+(e.date?' · '+e.date:'')
+    );
     c.append(head,el('div','h5 mb-1 mt-1',e.title));
     const r=Math.min(5,Math.max(0,Number(e.rating)||0));
-    if(r){const st=el('div','',('★'.repeat(r))+('☆'.repeat(5-r)));st.setAttribute('aria-label',r+' out of 5');c.append(st)}
-    if(e.notes){const t=el('div','mb-1',e.notes);t.style.whiteSpace='pre-wrap';c.append(t)};
-    const row=el('div','d-flex gap-2 mt-2');
-    const edit=el('button','btn btn-outline-secondary btn-sm','Edit');edit.onclick=()=>startEdit(e);
-    const del=el('button','btn btn-outline-danger btn-sm',confirming===e.id?'Confirm delete':'Delete');
-    del.onclick=async()=>{
-      if(confirming!==e.id){confirming=e.id;render();return}
-      confirming=null;
-      try{await remove(e.id);if(editing===e.id)reset();say('Deleted')}catch{say('Could not delete. Try again.')}
-    };
-    row.append(edit,del);c.append(row);list.append(c);
+    if(r){
+      const st=el('div','',('★'.repeat(r))+('☆'.repeat(5-r)));
+      st.setAttribute('aria-label',r+' out of 5');
+      c.append(st);
+    }
+    if(e.notes){
+      const t=el('div','mb-1 mt-1',e.notes);
+      t.style.whiteSpace='pre-wrap';
+      c.append(t);
+    }
+    list.append(c);
   }
 }
 
-function persist(next){
-  localStorage.setItem(KEY,JSON.stringify(next));
-  entries=next;render();
-}
-async function put(id,data){persist([...entries.filter(e=>e.id!==id),{id,...data}])}
-async function remove(id){persist(entries.filter(e=>e.id!==id))}
-function reset(){
-  editing=null;$('form').reset();$('date').value=today();
-  $('formTitle').textContent='Add an entry';$('save').textContent='Add entry';$('cancel').hidden=true;
-}
-function startEdit(e){
-  editing=e.id;FIELDS.forEach(f=>$(f).value=e[f]??'');
-  $('formTitle').textContent='Edit entry';$('save').textContent='Save changes';$('cancel').hidden=false;
-  $('form').scrollIntoView({behavior:'smooth'});$('title').focus({preventScroll:true});
-}
-$('form').onsubmit=async ev=>{
-  ev.preventDefault();
-  if(!ready){say('Still loading. Try again in a moment.');return}
-  const data=Object.fromEntries(FIELDS.map(f=>[f,$(f).value.trim()]));
-  if(!data.title){say('Add a title first.');return}
-  const id=editing||Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-  $('save').disabled=true;say('Saving…');
-  try{await put(id,data);reset();say('Saved')}
-  catch{say('Could not save. Your text is still here, so try again.')}
-  $('save').disabled=false;
-};
-$('cancel').onclick=()=>{reset();say('')};
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
   filter=b.dataset.f;
   document.querySelectorAll('[data-f]').forEach(x=>(x.setAttribute('aria-pressed',x===b),x.classList.toggle('active',x===b)));
@@ -136,31 +100,19 @@ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
 });
 $('search').oninput=$('fstatus').onchange=render;
 
-function useBrowser(){
-  try{entries=JSON.parse(localStorage.getItem(KEY))||[]}catch{entries=[]}
-  ready=true;render();
+// Redirect back to /admin after Netlify Identity login
+if(window.netlifyIdentity){
+  window.netlifyIdentity.on("init",user=>{
+    if(!user){
+      window.netlifyIdentity.on("login",()=>{document.location.href="/admin/"});
+    }
+  });
 }
-$('export').onclick=()=>{
-  const a=el('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}));
-  a.download='journey-log-'+today()+'.json';
-  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-};
-$('import').onclick=()=>$('file').click();
-$('file').onchange=async()=>{
-  const f=$('file').files[0];if(!f)return;
-  try{
-    const data=JSON.parse(await f.text());
-    const good=data.filter(e=>e&&typeof e.id==='string'&&typeof e.title==='string')
-      .map(e=>({id:e.id,...Object.fromEntries(FIELDS.map(k=>[k,String(e[k]??'')]))}));
-    if(!good.length)throw 0;
-    const ids=new Set(good.map(e=>e.id));
-    persist([...entries.filter(e=>!ids.has(e.id)),...good]);
-    $('bmsg').textContent='Imported '+good.length+' entries';
-  }catch{$('bmsg').textContent='Could not import. Choose a backup file exported from this log.'}
-  $('file').value='';
-};
-reset();useBrowser();
+
+fetch('./entries.json',{cache:'no-store'})
+  .then(r=>r.ok?r.json():[])
+  .then(data=>{entries=Array.isArray(data)?data:[];render()})
+  .catch(()=>{entries=[];render()});
 })();
 </script>
 </body>
