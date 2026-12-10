@@ -45,8 +45,7 @@ collections:
             name: "note_type"
             widget: "select"
             default: "Review"
-            options: ["Review", "Quote", "Conlucsion"]
+            options: ["Review", "Quote", "Conclusion"]
           - { label: "Date & Time", name: "created_at", widget: "datetime", date_format: "M/D/YYYY", time_format: "h:mm A", format: "M/D/YYYY h:mm A", required: false }
           - { label: "Page / Episode / Timestamp", name: "location", widget: "string", required: false }
-          - { label: "Quote / Highlight (Italic)", name: "quote", widget: "text", required: false }
-          - { label: "Personal Comment", name: "comment", widget: "text", required: false }
+          - { label: "Quote / Highlight", name: "quote", widget: "markdown", required: false }

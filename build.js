@@ -29,9 +29,26 @@ function parseMarkdown(raw, filename) {
   const lines = frontmatter.split(/\r?\n/);
   let currentListKey = null;
   let currentItem = null;
+  let multilineKey = null;
+  let multilineIndent = 0;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+
+    // Collect multi-line block content (e.g. quote: |-)
+    if (multilineKey && currentItem) {
+      const indent = line.search(/\S/);
+      if (line.trim() === '' || indent >= multilineIndent) {
+        const textLine = line.trim() === '' ? '' : line.slice(multilineIndent);
+        currentItem[multilineKey] = currentItem[multilineKey]
+          ? currentItem[multilineKey] + '\n' + textLine
+          : textLine;
+        continue;
+      } else {
+        multilineKey = null;
+      }
+    }
+
     if (!line.trim()) continue;
 
     // Top-level key
@@ -54,13 +71,29 @@ function parseMarkdown(raw, filename) {
       if (itemStart) {
         currentItem = {};
         data[currentListKey].push(currentItem);
-        currentItem[itemStart[1].trim()] = unquote(itemStart[2]);
+        const k = itemStart[1].trim();
+        const v = itemStart[2].trim();
+        if (v === '|' || v === '|-' || v === '>' || v === '>-') {
+          currentItem[k] = '';
+          multilineKey = k;
+          multilineIndent = line.indexOf('-') + 4;
+        } else {
+          currentItem[k] = unquote(v);
+        }
         continue;
       }
       // List item property: "    key: val"
       const itemProp = line.match(/^\s+([^:]+):\s*(.*)$/);
       if (itemProp && currentItem) {
-        currentItem[itemProp[1].trim()] = unquote(itemProp[2]);
+        const k = itemProp[1].trim();
+        const v = itemProp[2].trim();
+        if (v === '|' || v === '|-' || v === '>' || v === '>-') {
+          currentItem[k] = '';
+          multilineKey = k;
+          multilineIndent = line.search(/\S/) + 2;
+        } else {
+          currentItem[k] = unquote(v);
+        }
       }
     }
   }
