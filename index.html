@@ -1,4 +1,68 @@
-const getPrimaryDate=e=>e.end_date||e.start_date||e.date||'';
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Journey Log</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<style>
+  .grid { display: grid; grid-template-rows: repeat(var(--bs-rows, 1), 1fr); grid-template-columns: repeat(var(--bs-columns, 12), 1fr); gap: var(--bs-gap, 1.5rem); }
+  .grid-cols-4 { --bs-columns: 4; }
+  @media (max-width: 992px) { .grid-cols-4 { --bs-columns: 2; } }
+  @media (max-width: 576px) { .grid-cols-4 { --bs-columns: 1; } }
+</style>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+const dark=matchMedia('(prefers-color-scheme: dark)');
+const theme=()=>document.documentElement.dataset.bsTheme=dark.matches?'dark':'light';
+theme();dark.addEventListener('change',theme);
+</script>
+</head>
+<body>
+
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+    <h1 class="fw-bold mb-0">My Journey Log</h1>
+    <a href="/admin/" class="btn btn-outline-primary btn-sm">Manage entries</a>
+  </div>
+  <p class="text-body-secondary mb-4">Everything I read and watch—synced across devices via Markdown.</p>
+
+  <div class="d-flex flex-wrap gap-4 mb-3" id="stats"></div>
+
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <button type="button" class="btn btn-outline-primary active" data-f="all" aria-pressed="true">All</button>
+    <button type="button" class="btn btn-outline-primary" data-f="read" aria-pressed="false">Reading</button>
+    <button type="button" class="btn btn-outline-primary" data-f="watch" aria-pressed="false">Watching</button>
+    <select class="form-select w-auto flex-grow-1" id="fstatus" aria-label="Filter by status">
+      <option value="">Any status</option>
+      <option>Planned</option>
+      <option>In progress</option>
+      <option>Finished</option>
+      <option>Dropped</option>
+    </select>
+    <input class="form-control w-auto flex-grow-1" id="search" type="search" placeholder="Search" aria-label="Search entries">
+  </div>
+
+  <div id="list"><div class="alert alert-secondary">Loading your log…</div></div>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let entries=[],filter='all';
+const kind=e=>['Movie','Series','Anime'].includes(e.type)?'watch':'read';
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
+
+function render(){
+  const n=f=>entries.filter(f).length;
+  $('stats').replaceChildren(...[
+    ['read finished',n(e=>kind(e)==='read'&&e.status==='Finished')],
+    ['watched',n(e=>kind(e)==='watch'&&e.status==='Finished')],
+    ['in progress',n(e=>e.status==='In progress')],
+    ['planned',n(e=>e.status==='Planned')]
+  ].map(([l,v])=>{const d=el('div');d.append(el('div','fs-3 fw-bold',v),el('div','text-body-secondary',l));return d}));
+
+  const getPrimaryDate=e=>e.end_date||e.start_date||e.date||'';
   const formatDates=e=>{
     const s=e.start_date||e.date,end=e.end_date;
     if(s&&end)return s===end?s:`${s} → ${end}`;
@@ -49,3 +113,46 @@ const getPrimaryDate=e=>e.end_date||e.start_date||e.date||'';
       ' · '+(e.status||'')+(e.progress?' · '+e.progress:'')+(dateLabel?' · '+dateLabel:'')
     );
     body.append(head,el('div','h5 mb-1 mt-2',e.title));
+
+    const r=Math.min(5,Math.max(0,Number(e.rating)||0));
+    if(r){
+      const st=el('div','mb-1',('★'.repeat(r))+('☆'.repeat(5-r)));
+      st.setAttribute('aria-label',r+' out of 5');
+      body.append(st);
+    }
+
+    if(e.notes){
+      const t=el('div','mb-0 mt-1 text-body-secondary small',e.notes);
+      t.style.whiteSpace='pre-wrap';
+      body.append(t);
+    }
+
+    c.append(body);
+    grid.append(c);
+  }
+}
+
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll('[data-f]').forEach(x=>(x.setAttribute('aria-pressed',x===b),x.classList.toggle('active',x===b)));
+  render();
+});
+$('search').oninput=$('fstatus').onchange=render;
+
+// Redirect back to /admin after Netlify Identity login
+if(window.netlifyIdentity){
+  window.netlifyIdentity.on("init",user=>{
+    if(!user){
+      window.netlifyIdentity.on("login",()=>{document.location.href="/admin/"});
+    }
+  });
+}
+
+fetch('./entries.json',{cache:'no-store'})
+  .then(r=>r.ok?r.json():[])
+  .then(data=>{entries=Array.isArray(data)?data:[];render()})
+  .catch(()=>{entries=[];render()});
+})();
+</script>
+</body>
+</html>
