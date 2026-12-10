@@ -1,4 +1,5 @@
 <!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -14,7 +15,7 @@ theme();dark.addEventListener('change',theme);
 </head>
 <body>
 
-<div class="container py-4" style="max-width: 860px;">
+<div class="container py-4" style="max-width: 1140px;">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
     <h1 class="fw-bold mb-0">My Journey Log</h1>
     <a href="/admin/" class="btn btn-outline-primary btn-sm">Manage entries</a>
@@ -67,38 +68,53 @@ function render(){
     return;
   }
 
-  let month=null;
+  let month=null,grid=null;
   for(const e of shown){
     const m=e.date?new Date(e.date+'T00:00').toLocaleDateString('en',{month:'long',year:'numeric'}):'No date';
-    if(m!==month){month=m;list.append(el('h2','h5 mt-4',m))}
-    const c=el('article','entry card card-body mb-2 text-break');
-    const head=el('div','text-body-secondary');
+    if(m!==month){
+      month=m;
+      list.append(el('h2','h5 mt-4 mb-3',m));
+      grid=el('div','row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3');
+      list.append(grid);
+    }
+
+    const col=el('div','col');
+    const c=el('article','entry card h-100 text-break overflow-hidden');
+
+    if(e.image){
+      const img=el('img','card-img-top');
+      img.src=e.image;
+      img.alt=e.title||'Cover image';
+      img.loading='lazy';
+      img.style.height='190px';
+      img.style.objectFit='cover';
+      c.append(img);
+    }
+
+    const body=el('div','card-body d-flex flex-column');
+    const head=el('div','text-body-secondary small');
     head.append(
       el('span','badge me-1 '+(kind(e)==='watch'?'text-bg-danger':'text-bg-primary'),e.type||'Log'),
       ' · '+(e.status||'')+(e.progress?' · '+e.progress:'')+(e.date?' · '+e.date:'')
     );
-    c.append(head,el('div','h5 mb-1 mt-1',e.title));
+    body.append(head,el('div','h5 mb-1 mt-2',e.title));
+
     const r=Math.min(5,Math.max(0,Number(e.rating)||0));
     if(r){
-      const st=el('div','',('★'.repeat(r))+('☆'.repeat(5-r)));
+      const st=el('div','mb-1',('★'.repeat(r))+('☆'.repeat(5-r)));
       st.setAttribute('aria-label',r+' out of 5');
-      c.append(st);
+      body.append(st);
     }
-    if(e.image){
-      const img=el('img','img-fluid rounded mt-2 mb-1');
-      img.src=e.image;
-      img.alt=e.title||'Cover image';
-      img.loading='lazy';
-      img.style.maxHeight='260px';
-      img.style.objectFit='cover';
-      c.append(img);
-    }
+
     if(e.notes){
-      const t=el('div','mb-1 mt-1',e.notes);
+      const t=el('div','mb-0 mt-1 text-body-secondary small',e.notes);
       t.style.whiteSpace='pre-wrap';
-      c.append(t);
+      body.append(t);
     }
-    list.append(c);
+
+    c.append(body);
+    col.append(c);
+    grid.append(col);
   }
 }
 
