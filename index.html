@@ -84,6 +84,15 @@ function render(){
       st.setAttribute('aria-label',r+' out of 5');
       c.append(st);
     }
+    if(e.image){
+      const img=el('img','img-fluid rounded mt-2 mb-1');
+      img.src=e.image;
+      img.alt=e.title||'Cover image';
+      img.loading='lazy';
+      img.style.maxHeight='260px';
+      img.style.objectFit='cover';
+      c.append(img);
+    }
     if(e.notes){
       const t=el('div','mb-1 mt-1',e.notes);
       t.style.whiteSpace='pre-wrap';

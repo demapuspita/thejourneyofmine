@@ -12,11 +12,14 @@ collections:
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
+      - fields:
       - { label: "Title", name: "title", widget: "string" }
+      - { label: "Cover / Image", name: "image", widget: "image", required: false }
       - label: "Type"
         name: "type"
         widget: "select"
         options: ["Book", "Manga / Comic", "Article", "Movie", "Series", "Anime"]
+      # ... keep the rest of your fields the same
       - label: "Status"
         name: "status"
         widget: "select"
