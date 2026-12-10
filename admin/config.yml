@@ -22,7 +22,8 @@ collections:
         name: "status"
         widget: "select"
         options: ["Planned", "In progress", "Finished", "Dropped"]
-      - { label: "Date", name: "date", widget: "date", format: "YYYY-MM-DD" }
+      - { label: "Start Date", name: "start_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { label: "End Date", name: "end_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
       - label: "Rating"
         name: "rating"
         widget: "select"
