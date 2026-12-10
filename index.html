@@ -93,7 +93,11 @@ function render(){
       list.append(grid);
     }
 
-    const c=el('article','entry card h-100 text-break overflow-hidden');
+    const c=el('a','entry card h-100 text-break overflow-hidden text-decoration-none text-reset');
+    c.href=`entry.html?id=${encodeURIComponent(e.id)}`;
+    c.style.transition='transform 0.15s ease, box-shadow 0.15s ease';
+    c.onmouseenter=()=>{c.style.transform='translateY(-3px)';c.classList.add('shadow-sm')};
+    c.onmouseleave=()=>{c.style.transform='';c.classList.remove('shadow-sm')};
 
     if(e.image){
       const img=el('img','card-img-top');
@@ -122,8 +126,8 @@ function render(){
     }
 
     if(e.notes){
-      const t=el('div','mb-0 mt-1 text-body-secondary small',e.notes);
-      t.style.whiteSpace='pre-wrap';
+      const preview=e.notes.length>110?e.notes.slice(0,110)+'…':e.notes;
+      const t=el('div','mb-0 mt-1 text-body-secondary small',preview);
       body.append(t);
     }
 
