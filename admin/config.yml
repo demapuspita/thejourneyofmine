@@ -36,7 +36,5 @@ collections:
           - { label: "★★★★☆ (4)", value: 4 }
           - { label: "★★★★★ (5)", value: 5 }
       - { label: "Progress", name: "progress", widget: "string", required: false }
-      - { label: "Thoughts", name: "body", widget: "markdown", required: false }
-      - { label: "Progress", name: "progress", widget: "string", required: false }
       - { label: "Review / Thoughts", name: "body", widget: "markdown", required: false }
       - { label: "Conclusion", name: "conclusion", widget: "text", required: false }
