@@ -1,5 +1,4 @@
 <!doctype html>
-<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -15,7 +14,7 @@ theme();dark.addEventListener('change',theme);
 </head>
 <body>
 
-<div class="container py-4" style="max-width: 1140px;">
+<div class="container py-4">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
     <h1 class="fw-bold mb-0">My Journey Log</h1>
     <a href="/admin/" class="btn btn-outline-primary btn-sm">Manage entries</a>
@@ -74,7 +73,7 @@ function render(){
     if(m!==month){
       month=m;
       list.append(el('h2','h5 mt-4 mb-3',m));
-      grid=el('div','row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3');
+      grid=el('div','row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 text-center');
       list.append(grid);
     }
 
@@ -86,12 +85,12 @@ function render(){
       img.src=e.image;
       img.alt=e.title||'Cover image';
       img.loading='lazy';
-      img.style.height='190px';
+      img.style.height='180px';
       img.style.objectFit='cover';
       c.append(img);
     }
 
-    const body=el('div','card-body d-flex flex-column');
+    const body=el('div','card-body d-flex flex-column align-items-center');
     const head=el('div','text-body-secondary small');
     head.append(
       el('span','badge me-1 '+(kind(e)==='watch'?'text-bg-danger':'text-bg-primary'),e.type||'Log'),
