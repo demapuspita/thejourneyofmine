@@ -38,3 +38,17 @@ collections:
       - { label: "Progress", name: "progress", widget: "string", required: false }
       - { label: "Review / Thoughts", name: "body", widget: "markdown", required: false }
       - { label: "Conclusion", name: "conclusion", widget: "text", required: false }
+      - label: "Notes & Highlights"
+        name: "notes_list"
+        widget: "list"
+        required: false
+        fields:
+          - label: "Note Type"
+            name: "note_type"
+            widget: "select"
+            default: "Book Content"
+            options: ["Book Content", "Quote", "Reflection", "Scene Note"]
+          - { label: "Date & Time", name: "created_at", widget: "datetime", date_format: "M/D/YYYY", time_format: "h:mm A", format: "M/D/YYYY h:mm A", required: false }
+          - { label: "Page / Episode / Timestamp", name: "location", widget: "string", required: false }
+          - { label: "Quote / Highlight (Italic)", name: "quote", widget: "text", required: false }
+          - { label: "Personal Comment", name: "comment", widget: "text", required: false }
