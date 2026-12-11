@@ -96,8 +96,10 @@ function parseProgress(p) {
   return { pct: 25, label: str };
 }
 
-function makeShelfCard(e) {
-  const c = el('a', 'shelf-card');
+// Unified shelf card: supports stars (Monthly Log), no-stars (TBR), and progress bar (Current Read)
+function makeShelfCard(e, opts = {}) {
+  const { showStars = true, showProgress = false } = opts;
+  const c = el('a', `shelf-card${showStars ? '' : ' no-stars'}`);
   c.href = `entry.html?id=${encodeURIComponent(e.id)}`;
 
   const top = el('div', 'shelf-top');
@@ -111,18 +113,31 @@ function makeShelfCard(e) {
     top.append(el('div', 'shelf-cover-placeholder', e.title || 'No Cover'));
   }
 
-  const r = Math.min(5, Math.max(0, Number(e.rating) || 0));
-  const starsCol = el('div', 'shelf-stars');
-  starsCol.setAttribute('aria-label', `${r} out of 5`);
-  for (let i = 1; i <= 5; i++) {
-    starsCol.append(el('span', i <= r ? 'shelf-star-filled' : 'shelf-star-empty', i <= r ? '★' : '☆'));
+  if (showStars) {
+    const r = Math.min(5, Math.max(0, Number(e.rating) || 0));
+    const starsCol = el('div', 'shelf-stars');
+    starsCol.setAttribute('aria-label', `${r} out of 5`);
+    for (let i = 1; i <= 5; i++) {
+      starsCol.append(el('span', i <= r ? 'shelf-star-filled' : 'shelf-star-empty', i <= r ? '★' : '☆'));
+    }
+    top.append(starsCol);
   }
-  top.append(starsCol);
 
   const titleEl = el('div', 'shelf-title', e.title);
   titleEl.title = e.title || '';
-
   c.append(top, titleEl);
+
+  if (showProgress) {
+    const prog = parseProgress(e.progress);
+    const pWrap = el('div', 'progress-wrap');
+    const pTrack = el('div', 'progress-track');
+    const pFill = el('div', 'progress-fill');
+    pFill.style.width = `${prog.pct}%`;
+    pTrack.append(pFill);
+    pWrap.append(pTrack, el('span', 'progress-label', prog.label));
+    c.append(pWrap);
+  }
+
   return c;
 }
 
@@ -188,7 +203,10 @@ function render(){
       return;
     }
     const grid = el('div', 'grid text-center grid-cols-4');
-    shown.forEach(e => grid.append(makeShelfCard(e)));
+    shown.forEach(e => grid.append(makeShelfCard(e, {
+      showStars: e.status !== 'In progress' && e.status !== 'Planned',
+      showProgress: e.status === 'In progress'
+    })));
     list.append(grid);
     return;
   }
@@ -200,7 +218,7 @@ function render(){
   }
 
   // =========================================================
-  // SECTION 1: Current Read / Currently Watching (Cover + Bar Percentage Only)
+  // SECTION 1: Current Read / Currently Watching (Shelf Card + Progress Bar, No Stars)
   // =========================================================
   const inProgress = scoped
     .filter(e => e.status === 'In progress')
@@ -226,32 +244,7 @@ function render(){
     );
 
     inProgress.forEach(e => {
-      const card = el('a', 'current-card');
-      card.href = `entry.html?id=${encodeURIComponent(e.id)}`;
-      card.title = e.title || '';
-
-      if (e.image) {
-        const img = el('img', 'current-cover');
-        img.src = e.image;
-        img.alt = e.title || 'Cover';
-        card.append(img);
-      } else {
-        const ph = el('div', 'shelf-cover-placeholder mb-3', e.title || 'No Cover');
-        ph.style.width = '118px';
-        ph.style.marginTop = '0';
-        card.append(ph);
-      }
-
-      const prog = parseProgress(e.progress);
-      const pWrap = el('div', 'progress-wrap');
-      const pTrack = el('div', 'progress-track');
-      const pFill = el('div', 'progress-fill');
-      pFill.style.width = `${prog.pct}%`;
-      pTrack.append(pFill);
-      pWrap.append(pTrack, el('span', 'progress-label', prog.label));
-      card.append(pWrap);
-
-      track.append(card);
+      track.append(makeShelfCard(e, { showStars: false, showProgress: true }));
     });
 
     curBox.append(header, track);
@@ -259,7 +252,7 @@ function render(){
   }
 
   // =========================================================
-  // SECTION 2: To Be Read / Watchlist (Cover-Only Carousel)
+  // SECTION 2: To Be Read / Watchlist (Shelf Card, No Stars)
   // =========================================================
   const plannedList = scoped
     .filter(e => e.status === 'Planned')
@@ -285,25 +278,7 @@ function render(){
     );
 
     plannedList.forEach(e => {
-      const card = el('a', 'tbr-card');
-      card.href = `entry.html?id=${encodeURIComponent(e.id)}`;
-      card.title = e.title || '';
-
-      if (e.image) {
-        const img = el('img', 'tbr-cover');
-        img.src = e.image;
-        img.alt = e.title || 'Cover';
-        img.loading = 'lazy';
-        card.append(img);
-      } else {
-        const ph = el('div', 'shelf-cover-placeholder', e.title || 'No Cover');
-        ph.style.width = '100%';
-        ph.style.maxWidth = '150px';
-        ph.style.marginTop = '0';
-        card.append(ph);
-      }
-
-      tbrTrack.append(card);
+      tbrTrack.append(makeShelfCard(e, { showStars: false, showProgress: false }));
     });
 
     tbrBox.append(tbrHeader, tbrTrack);
@@ -311,7 +286,7 @@ function render(){
   }
 
   // =========================================================
-  // SECTION 3: Monthly Log Carousel (1 Month per Slide + Completed Count)
+  // SECTION 3: Monthly Log Carousel (Shelf Card with Stars)
   // =========================================================
   const monthlyEntries = scoped
     .filter(e => e.status !== 'In progress' && e.status !== 'Planned')
@@ -371,7 +346,7 @@ function render(){
     monthGroups.forEach(grp => {
       const slide = el('div', 'month-slide');
       const grid = el('div', 'grid text-center grid-cols-4');
-      grp.items.forEach(e => grid.append(makeShelfCard(e)));
+      grp.items.forEach(e => grid.append(makeShelfCard(e, { showStars: true, showProgress: false })));
       slide.append(grid);
       sliderTrack.append(slide);
     });
