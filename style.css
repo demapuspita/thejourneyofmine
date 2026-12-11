@@ -360,3 +360,147 @@ body.detail-page {
 .icon-btn.copied {
   color: #6b9e78;
 }
+
+/* =========================================
+   4. Current & Monthly Carousels (index.html)
+   ========================================= */
+.carousel-section-box {
+  background-color: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid rgba(244, 184, 208, 0.65);
+  border-radius: 22px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+}
+
+.carousel-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid var(--pink);
+  background-color: #ffffff;
+  color: var(--notion-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.carousel-nav-btn:hover {
+  background-color: var(--pink-soft);
+  border-color: var(--purple);
+}
+
+/* 3-at-a-time Current Read / Watch Track */
+.current-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2rem) / 3);
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 6px 4px 12px;
+}
+@media (max-width: 768px) {
+  .current-track { grid-auto-columns: calc((100% - 1rem) / 2); }
+}
+@media (max-width: 480px) {
+  .current-track { grid-auto-columns: 82%; }
+}
+
+.current-track::-webkit-scrollbar {
+  height: 6px;
+}
+.current-track::-webkit-scrollbar-track {
+  background: rgba(157, 141, 241, 0.12);
+  border-radius: 999px;
+}
+.current-track::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border-radius: 999px;
+}
+
+.current-card {
+  scroll-snap-align: start;
+  background-color: #ffffff;
+  border: 1.5px solid rgba(244, 184, 208, 0.75);
+  border-radius: 18px;
+  padding: 16px 14px 14px;
+  text-decoration: none;
+  color: var(--notion-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(157, 141, 241, 0.08);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.current-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--purple);
+  box-shadow: 0 8px 20px rgba(157, 141, 241, 0.18);
+  color: var(--notion-text);
+}
+
+.current-cover {
+  width: 118px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(53, 50, 66, 0.15);
+  margin-bottom: 12px;
+  background-color: var(--pink-soft);
+}
+
+.current-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 10px;
+}
+
+.progress-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.progress-track {
+  flex: 1;
+  height: 8px;
+  background-color: var(--pink-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  border-radius: 999px;
+}
+.progress-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--notion-muted);
+  white-space: nowrap;
+}
+
+/* Monthly Log Slide Track (1 Month per Slide) */
+.month-slider-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.month-slider-track::-webkit-scrollbar {
+  display: none;
+}
+.month-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: start;
+  padding-top: 6px;
+}
