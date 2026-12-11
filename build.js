@@ -2,111 +2,129 @@ const fs = require('fs');
 const path = require('path');
 
 const entriesDir = path.join(__dirname, 'entries');
-const outputFile = path.join(__dirname, 'entries.json');
+const outFile = path.join(__dirname, 'entries.json');
 
-if (!fs.existsSync(entriesDir)) {
-  fs.writeFileSync(outputFile, '[]');
-  process.exit(0);
-}
-
-function unquote(val) {
-  val = val.trim();
-  if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-    return val.slice(1, -1).replace(/\\"/g, '"').replace(/\\n/g, '\n');
-  }
-  return val;
-}
-
-function parseMarkdown(raw, filename) {
+// Lightweight YAML frontmatter parser supporting nested lists & multi-line strings
+function parseFrontmatter(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  const data = { id: filename.replace(/\.md$/, ''), notes: '', notes_list: [] };
-  if (!match) {
-    data.notes = raw.trim();
-    return data;
-  }
+  if (!match) return { data: {}, body: raw.trim() };
 
-  const [, frontmatter, body] = match;
-  const lines = frontmatter.split(/\r?\n/);
+  const lines = match[1].split(/\r?\n/);
+  const body = match[2].trim();
+  const data = {};
+
   let currentListKey = null;
   let currentItem = null;
-  let multilineKey = null;
-  let multilineIndent = 0;
+  let multilineTarget = null; // { obj, key, indent, style }
+
+  const unquote = (v) => {
+    v = v.trim();
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+      return v.slice(1, -1).replace(/\\"/g, '"').replace(/\\n/g, '\n');
+    }
+    return v;
+  };
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    if (!line.trim()) {
+      if (multilineTarget) multilineTarget.obj[multilineTarget.key] += '\n';
+      continue;
+    }
 
-    // Collect multi-line block content (e.g. quote: |-)
-    if (multilineKey && currentItem) {
-      const indent = line.search(/\S/);
-      if (line.trim() === '' || indent >= multilineIndent) {
-        const textLine = line.trim() === '' ? '' : line.slice(multilineIndent);
-        currentItem[multilineKey] = currentItem[multilineKey]
-          ? currentItem[multilineKey] + '\n' + textLine
-          : textLine;
+    const indent = line.search(/\S/);
+
+    // Continue reading a multi-line block (| or >) or wrapped folded text
+    if (multilineTarget) {
+      if (indent >= multilineTarget.indent) {
+        const text = line.slice(multilineTarget.indent);
+        const sep = multilineTarget.style === '|' ? '\n' : ' ';
+        multilineTarget.obj[multilineTarget.key] = multilineTarget.obj[multilineTarget.key]
+          ? multilineTarget.obj[multilineTarget.key] + sep + text
+          : text;
         continue;
       } else {
-        multilineKey = null;
+        multilineTarget.obj[multilineTarget.key] = multilineTarget.obj[multilineTarget.key].trim();
+        multilineTarget = null;
       }
     }
 
-    if (!line.trim()) continue;
-
-    // Top-level key
-    if (!line.startsWith(' ') && !line.startsWith('-')) {
-      currentListKey = null;
-      currentItem = null;
-      const idx = line.indexOf(':');
-      if (idx === -1) continue;
-      const key = line.slice(0, idx).trim();
-      const val = line.slice(idx + 1).trim();
-      if (val === '' || val === '[]') {
-        data[key] = [];
-        currentListKey = key;
+    // List item start (e.g. "  - note_type: Quote")
+    const listMatch = line.match(/^\s+-\s+([a-zA-Z0-9_]+):\s*(.*)$/);
+    if (listMatch && currentListKey) {
+      currentItem = {};
+      data[currentListKey].push(currentItem);
+      const [, k, val] = listMatch;
+      if (val === '|' || val === '|-' || val === '>' || val === '>-') {
+        currentItem[k] = '';
+        multilineTarget = { obj: currentItem, key: k, indent: indent + 4, style: val[0] };
       } else {
-        data[key] = unquote(val);
+        currentItem[k] = unquote(val);
       }
-    } else if (currentListKey) {
-      // List item start: "  - key: val"
-      const itemStart = line.match(/^\s*-\s+([^:]+):\s*(.*)$/);
-      if (itemStart) {
-        currentItem = {};
-        data[currentListKey].push(currentItem);
-        const k = itemStart[1].trim();
-        const v = itemStart[2].trim();
-        if (v === '|' || v === '|-' || v === '>' || v === '>-') {
+      continue;
+    }
+
+    // Property inside current list item (e.g. "    quote: >-")
+    if (indent >= 2 && currentListKey && currentItem) {
+      const subMatch = line.match(/^\s+([a-zA-Z0-9_]+):\s*(.*)$/);
+      if (subMatch) {
+        const [, k, val] = subMatch;
+        if (val === '|' || val === '|-' || val === '>' || val === '>-') {
           currentItem[k] = '';
-          multilineKey = k;
-          multilineIndent = line.indexOf('-') + 4;
+          multilineTarget = { obj: currentItem, key: k, indent: indent + 2, style: val[0] };
         } else {
-          currentItem[k] = unquote(v);
+          currentItem[k] = unquote(val);
+          // Handle Decap CMS plain wrapped lines without | or >
+          if (i + 1 < lines.length) {
+            const nextIndent = lines[i + 1].search(/\S/);
+            if (nextIndent > indent && !lines[i + 1].trim().startsWith('-')) {
+              multilineTarget = { obj: currentItem, key: k, indent: nextIndent, style: '>' };
+            }
+          }
         }
         continue;
       }
-      // List item property: "    key: val"
-      const itemProp = line.match(/^\s+([^:]+):\s*(.*)$/);
-      if (itemProp && currentItem) {
-        const k = itemProp[1].trim();
-        const v = itemProp[2].trim();
-        if (v === '|' || v === '|-' || v === '>' || v === '>-') {
-          currentItem[k] = '';
-          multilineKey = k;
-          multilineIndent = line.search(/\S/) + 2;
-        } else {
-          currentItem[k] = unquote(v);
-        }
+    }
+
+    // Top-level key (e.g. "title: Pasien" or "notes_list:")
+    const topMatch = line.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
+    if (topMatch) {
+      currentListKey = null;
+      currentItem = null;
+      const [, k, val] = topMatch;
+      if (val === '') {
+        data[k] = [];
+        currentListKey = k;
+      } else if (val === '|' || val === '|-' || val === '>' || val === '>-') {
+        data[k] = '';
+        multilineTarget = { obj: data, key: k, indent: 2, style: val[0] };
+      } else {
+        data[k] = unquote(val);
       }
     }
   }
 
-  data.notes = body.trim();
-  return data;
+  if (multilineTarget) {
+    multilineTarget.obj[multilineTarget.key] = multilineTarget.obj[multilineTarget.key].trim();
+  }
+
+  return { data, body };
 }
 
-const files = fs.readdirSync(entriesDir).filter(f => f.endsWith('.md'));
-const entries = files.map(file => {
-  const content = fs.readFileSync(path.join(entriesDir, file), 'utf8');
-  return parseMarkdown(content, file);
-});
+const entries = [];
+if (fs.existsSync(entriesDir)) {
+  const files = fs.readdirSync(entriesDir).filter(f => f.endsWith('.md')).sort().reverse();
+  for (const file of files) {
+    const raw = fs.readFileSync(path.join(entriesDir, file), 'utf8');
+    const { data, body } = parseFrontmatter(raw);
+    entries.push({
+      id: file.replace(/\.md$/, ''),
+      notes: body,
+      notes_list: Array.isArray(data.notes_list) ? data.notes_list : [],
+      ...data
+    });
+  }
+}
 
-fs.writeFileSync(outputFile, JSON.stringify(entries, null, 2));
+fs.writeFileSync(outFile, JSON.stringify(entries, null, 2));
 console.log(`Built ${entries.length} entries into entries.json`);
