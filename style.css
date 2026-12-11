@@ -354,3 +354,44 @@ body.detail-page {
   color: #2e7d32;
 }
 
+:root {
+  --coral: #ff7b7b;
+  --peach: #f7c6b5;
+  --sage-bg: #e1e7b7;
+  --meadow: #b9df9c;
+  --card-surface: #fcfdf8;
+  --ink: #343a32;
+}
+
+body {
+  background-color: var(--sage-bg);
+  color: var(--ink);
+}
+
+.card, .entry-card {
+  background-color: var(--card-surface);
+  border: 1.5px solid var(--peach);
+}
+
+/* Active filter tabs & primary buttons */
+.filter-btn.active, .btn-primary {
+  background-color: var(--coral) !important;
+  border-color: var(--coral) !important;
+  color: #ffffff !important;
+}
+
+.filter-btn:hover {
+  background-color: var(--peach);
+  border-color: var(--coral);
+}
+
+/* Type badges */
+.badge-watch, .text-bg-danger {
+  background-color: var(--coral) !important;
+  color: #ffffff !important;
+}
+
+.badge-read, .text-bg-primary {
+  background-color: var(--meadow) !important;
+  color: #2c3827 !important;
+}
