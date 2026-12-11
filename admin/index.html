@@ -10,9 +10,8 @@
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 
   <script>
-    const OMDB_API_KEY = "671bb1fd"; // <-- Paste your 8-character OMDb key here
+    const OMDB_API_KEY = "YOUR_OMDB_KEY_HERE"; // <-- Keep your 8-character OMDb key here
 
-    // Helper to update Decap CMS's React-controlled inputs
     function setNativeValue(el, value) {
       if (!el) return;
       const descriptor = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")
@@ -22,77 +21,121 @@
       el.dispatchEvent(new Event("change", { bubbles: true }));
     }
 
-    const ImdbLookupControl = createClass({
+    const MediaLookupControl = createClass({
       getInitialState() {
-        return { query: "", results: [], loading: false, error: "" };
+        return { mode: "movie", query: "", results: [], loading: false, error: "" };
       },
-      async searchImdb(e) {
+      async searchMedia(e) {
         e.preventDefault();
-        if (!this.state.query.trim()) return;
+        const q = this.state.query.trim();
+        if (!q) return;
         this.setState({ loading: true, error: "", results: [] });
+
         try {
-          const res = await fetch(`https://www.omdbapi.com/?apikey=${OMDB_API_KEY}&s=${encodeURIComponent(this.state.query.trim())}`);
-          const data = await res.json();
-          if (data.Response === "True") {
-            this.setState({ results: data.Search.slice(0, 5), loading: false });
+          if (this.state.mode === "movie") {
+            // Search OMDb (IMDb movies & series)
+            const res = await fetch(`https://www.omdbapi.com/?apikey=${OMDB_API_KEY}&s=${encodeURIComponent(q)}`);
+            const data = await res.json();
+            if (data.Response === "True") {
+              const items = data.Search.slice(0, 5).map(m => ({
+                id: m.imdbID,
+                title: m.Title,
+                subtitle: `${m.Year} · ${m.Type === "series" ? "Series" : "Movie"}`,
+                poster: m.Poster && m.Poster !== "N/A" ? m.Poster : "",
+                entryType: m.Type === "series" ? "Series" : "Movie"
+              }));
+              this.setState({ results: items, loading: false });
+            } else {
+              this.setState({ error: data.Error || "No movies/series found.", loading: false });
+            }
           } else {
-            this.setState({ error: data.Error || "No matches found.", loading: false });
+            // Search Open Library (Books - no API key needed)
+            const res = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=5`);
+            const data = await res.json();
+            if (data.docs && data.docs.length > 0) {
+              const items = data.docs.map(b => ({
+                id: b.key,
+                title: b.title,
+                subtitle: `${(b.author_name && b.author_name[0]) || "Unknown author"}${b.first_publish_year ? " · " + b.first_publish_year : ""}`,
+                poster: b.cover_i ? `https://covers.openlibrary.org/b/id/${b.cover_i}-L.jpg` : "",
+                entryType: "Book"
+              }));
+              this.setState({ results: items, loading: false });
+            } else {
+              this.setState({ error: "No books found.", loading: false });
+            }
           }
         } catch (err) {
-          this.setState({ error: "Network error searching IMDb/OMDb.", loading: false });
+          this.setState({ error: "Network error while searching.", loading: false });
         }
       },
       selectItem(item) {
-        // 1. Fill Title input
         const titleInput = document.querySelector('input[id^="title-field"]');
-        setNativeValue(titleInput, item.Title);
+        setNativeValue(titleInput, item.title);
 
-        // 2. Fill Image URL input (switches image widget to URL or fills text field)
-        const poster = item.Poster && item.Poster !== "N/A" ? item.Poster : "";
         const imgInput = document.querySelector('input[id^="image-field"]');
-        if (imgInput && poster) setNativeValue(imgInput, poster);
+        if (imgInput && item.poster) setNativeValue(imgInput, item.poster);
 
-        // 3. Set Type dropdown ("Movie" or "Series")
         const typeSelect = document.querySelector('select[id^="type-field"]');
-        if (typeSelect) {
-          setNativeValue(typeSelect, item.Type === "series" ? "Series" : "Movie");
-        }
+        if (typeSelect) setNativeValue(typeSelect, item.entryType);
 
-        this.props.onChange(`${item.Title} (${item.Year})`);
+        this.props.onChange(`${item.title} (${item.entryType})`);
         this.setState({ results: [] });
       },
       render() {
-        return h("div", { style: { padding: "10px", background: "#f7f5f0", borderRadius: "8px", border: "1px solid #e0dcd3" } },
+        const isMovie = this.state.mode === "movie";
+        return h("div", { style: { padding: "12px", background: "#f7f5f0", borderRadius: "8px", border: "1px solid #e0dcd3" } },
+          // Mode toggle buttons
+          h("div", { style: { display: "flex", gap: "6px", marginBottom: "8px" } },
+            h("button", {
+              type: "button",
+              onClick: () => this.setState({ mode: "movie", results: [], error: "" }),
+              style: {
+                padding: "4px 10px", borderRadius: "6px", border: "1px solid #d5cfc2", cursor: "pointer",
+                background: isMovie ? "#37352f" : "#fff", color: isMovie ? "#fff" : "#37352f", fontSize: "0.82rem", fontWeight: "600"
+              }
+            }, "🎬 Movies & Series"),
+            h("button", {
+              type: "button",
+              onClick: () => this.setState({ mode: "book", results: [], error: "" }),
+              style: {
+                padding: "4px 10px", borderRadius: "6px", border: "1px solid #d5cfc2", cursor: "pointer",
+                background: !isMovie ? "#37352f" : "#fff", color: !isMovie ? "#fff" : "#37352f", fontSize: "0.82rem", fontWeight: "600"
+              }
+            }, "📚 Books")
+          ),
+          // Search input & button
           h("div", { style: { display: "flex", gap: "8px" } },
             h("input", {
               type: "text",
-              placeholder: "Search IMDb movie or series (e.g., Interstellar)...",
+              placeholder: isMovie ? "Search movie or series (e.g., Interstellar)..." : "Search book title or author (e.g., Dune)...",
               value: this.state.query,
               onChange: (e) => this.setState({ query: e.target.value }),
-              onKeyDown: (e) => { if (e.key === "Enter") this.searchImdb(e); },
+              onKeyDown: (e) => { if (e.key === "Enter") this.searchMedia(e); },
               style: { flex: 1, padding: "8px 10px", borderRadius: "6px", border: "1px solid #ccc" }
             }),
             h("button", {
               type: "button",
-              onClick: this.searchImdb,
+              onClick: this.searchMedia,
               style: { padding: "8px 14px", background: "#2383e2", color: "#fff", border: "none", borderRadius: "6px", cursor: "pointer", fontWeight: "600" }
             }, this.state.loading ? "Searching..." : "Search")
           ),
           this.state.error && h("div", { style: { color: "#c43b47", fontSize: "0.85rem", marginTop: "6px" } }, this.state.error),
+          // Results list
           this.state.results.length > 0 && h("div", { style: { marginTop: "8px", display: "flex", flexDirection: "column", gap: "6px" } },
             this.state.results.map((item) =>
               h("div", {
-                key: item.imdbID,
+                key: item.id,
                 onClick: () => this.selectItem(item),
                 style: {
                   display: "flex", alignItems: "center", gap: "10px", padding: "6px 8px",
                   background: "#fff", borderRadius: "6px", border: "1px solid #e6e2d8", cursor: "pointer"
                 }
               },
-                item.Poster !== "N/A" && h("img", { src: item.Poster, style: { width: "32px", height: "48px", objectFit: "cover", borderRadius: "4px" } }),
+                item.poster && h("img", { src: item.poster, style: { width: "32px", height: "48px", objectFit: "cover", borderRadius: "4px" } }),
                 h("div", null,
-                  h("strong", null, item.Title),
-                  h("div", { style: { fontSize: "0.8rem", color: "#787774" } }, `${item.Year} · ${item.Type}`)
+                  h("strong", null, item.title),
+                  h("div", { style: { fontSize: "0.8rem", color: "#787774" } }, item.subtitle)
                 )
               )
             )
@@ -101,7 +144,7 @@
       }
     });
 
-    CMS.registerWidget("imdb_lookup", ImdbLookupControl);
+    CMS.registerWidget("imdb_lookup", MediaLookupControl);
   </script>
 </body>
 </html>
