@@ -10,7 +10,7 @@
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 
   <script>
-    const OMDB_API_KEY = "YOUR_OMDB_KEY_HERE"; // <-- Paste your 8-character OMDb key here
+    const OMDB_API_KEY = "671bb1fd"; // <-- Paste your 8-character OMDb key here
 
     function setNativeValue(el, value) {
       if (!el) return;
@@ -88,16 +88,31 @@
                 entryType: "Book"
               });
             } else {
-              // Search by ISBN or Title/Author across both Open Library & Google Books
+              // Search by ISBN or Title/Author across Open Library & Google Books
               const gbQuery = isIsbn ? `isbn:${isbnClean}` : q;
-              const olUrl = isIsbn
-                ? `https://openlibrary.org/search.json?isbn=${isbnClean}&limit=5`
-                : `https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=5`;
-
-              const [olRes, gbRes] = await Promise.allSettled([
-                fetch(olUrl).then(r => r.json()),
+              const fetches = [
+                fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(isIsbn ? isbnClean : q)}&limit=5`).then(r => r.json()),
                 fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(gbQuery)}&maxResults=5`).then(r => r.json())
-              ]);
+              ];
+
+              // Also check Open Library's direct ISBN record endpoint
+              if (isIsbn) {
+                fetches.push(fetch(`https://openlibrary.org/isbn/${isbnClean}.json`).then(r => r.ok ? r.json() : null));
+              }
+
+              const [olRes, gbRes, olDirectRes] = await Promise.allSettled(fetches);
+
+              if (olDirectRes && olDirectRes.status === "fulfilled" && olDirectRes.value && olDirectRes.value.title) {
+                const b = olDirectRes.value;
+                const coverId = b.covers && b.covers[0];
+                items.push({
+                  id: "ol_direct_" + isbnClean,
+                  title: b.title,
+                  subtitle: `ISBN ${isbnClean} (Open Library Direct)`,
+                  poster: coverId ? `https://covers.openlibrary.org/b/id/${coverId}-L.jpg` : `https://covers.openlibrary.org/b/isbn/${isbnClean}-L.jpg?default=false`,
+                  entryType: "Book"
+                });
+              }
 
               if (olRes.status === "fulfilled" && olRes.value.docs) {
                 olRes.value.docs.forEach(b => {
@@ -110,6 +125,7 @@
                   });
                 });
               }
+
               if (gbRes.status === "fulfilled" && gbRes.value.items) {
                 gbRes.value.items.forEach(g => {
                   const info = g.volumeInfo || {};
@@ -123,6 +139,7 @@
                   });
                 });
               }
+            }
             }
 
             if (items.length > 0) {
