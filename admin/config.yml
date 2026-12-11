@@ -7,11 +7,19 @@ public_folder: "/images/uploads"
 
 collections:
   - name: "entries"
-    label: "Journey Entries"
+    label: "Library Entries"
     folder: "entries"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
+      - { label: "Quick IMDb Lookup", name: "imdb_ref", widget: "imdb_lookup", required: false }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Cover Image URL", name: "image", widget: "string", required: false }
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        options: ["Book", "Movie", "Series", "Anime"]
+      # ... keep the rest of your existing fields (status, start_date, end_date, rating, notes_list, body) below
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Cover / Image", name: "image", widget: "image", required: false }
       - label: "Type"
