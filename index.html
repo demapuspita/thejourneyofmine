@@ -26,8 +26,8 @@
         <g fill="#fffdf7" stroke="#d4c29a" stroke-width="1.5">
           <ellipse cx="32" cy="14" rx="6" ry="12"/>
           <ellipse cx="32" cy="50" rx="6" ry="12"/>
-          <ellipse cx="14" cy="32" rx="12" ry="6"/>
-          <ellipse cx="50" cy="32" rx="12" ry="6"/>
+          <ellipse cx="14" cy="32" rx="12" ry='6'/>
+          <ellipse cx="50" cy="32" rx="12" ry='6'/>
           <ellipse cx="19.3" cy="19.3" rx="6" ry="12" transform="rotate(-45 19.3 19.3)"/>
           <ellipse cx="44.7" cy="44.7" rx="6" ry="12" transform="rotate(-45 44.7 44.7)"/>
           <ellipse cx="44.7" cy="19.3" rx="6" ry="12" transform="rotate(45 44.7 19.3)"/>
@@ -80,7 +80,6 @@ let entries=[],filter='read';
 const kind=e=>['Movie','Series','Anime'].includes(e.type)?'watch':'read';
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
 
-// Parse progress strings like "50%", "120/240", or fallback to 15%
 function parseProgress(p) {
   if (!p) return { pct: 15, label: 'In progress' };
   const str = String(p).trim();
@@ -179,7 +178,6 @@ function render(){
   const list = $('list');
   list.replaceChildren();
 
-  // If user is searching or filtering by a specific status, show clean filtered grid
   if (q || s) {
     const shown = scoped
       .filter(e => (!s || e.status === s) && (!q || ((e.title || '') + ' ' + (e.notes || '')).toLowerCase().includes(q)))
@@ -212,9 +210,15 @@ function render(){
     const curBox = el('section', 'carousel-section-box');
     const track = el('div', 'current-track');
 
+    const titleGroup = el('div', 'd-flex flex-wrap align-items-center gap-2');
+    titleGroup.append(
+      el('h2', 'h5 fw-bold mb-0', filter === 'read' ? 'Current Read' : 'Currently Watching'),
+      el('span', 'section-count-pill', `${inProgress.length} in progress`)
+    );
+
     const header = el('div', 'd-flex justify-content-between align-items-center mb-3');
     header.append(
-      el('h2', 'h5 fw-bold mb-0', filter === 'read' ? 'Current Read' : 'Currently Watching'),
+      titleGroup,
       makeNavArrows(
         () => track.scrollBy({ left: -track.clientWidth * 0.75, behavior: 'smooth' }),
         () => track.scrollBy({ left: track.clientWidth * 0.75, behavior: 'smooth' })
@@ -258,14 +262,13 @@ function render(){
   }
 
   // =========================================================
-  // SECTION 2: Monthly Log Carousel (1 Month per Slide)
+  // SECTION 2: Monthly Log Carousel (1 Month per Slide + Completed Count)
   // =========================================================
   const monthlyEntries = scoped
     .filter(e => e.status !== 'In progress')
     .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
 
   if (monthlyEntries.length > 0) {
-    // Group entries into ordered months
     const monthGroups = [];
     const groupMap = new Map();
 
@@ -282,21 +285,37 @@ function render(){
       groupMap.get(label).items.push(e);
     }
 
+    const formatMonthBadge = (grp) => {
+      const done = grp.items.filter(x => x.status === 'Finished').length;
+      return filter === 'read'
+        ? `${done} ${done === 1 ? 'book' : 'books'} completed`
+        : `${done} watched`;
+    };
+
     let slideIdx = 0;
     const monthBox = el('section', 'carousel-section-box');
     const sliderTrack = el('div', 'month-slider-track');
 
     const monthTitle = el('h2', 'h5 fw-bold mb-0', `Monthly Log · ${monthGroups[0].label}`);
+    const monthCountPill = el('span', 'section-count-pill', formatMonthBadge(monthGroups[0]));
+
+    const monthTitleGroup = el('div', 'd-flex flex-wrap align-items-center gap-2');
+    monthTitleGroup.append(monthTitle, monthCountPill);
+
+    const updateMonthHeader = (idx) => {
+      monthTitle.textContent = `Monthly Log · ${monthGroups[idx].label}`;
+      monthCountPill.textContent = formatMonthBadge(monthGroups[idx]);
+    };
 
     const goSlide = (nextIdx) => {
       slideIdx = Math.max(0, Math.min(monthGroups.length - 1, nextIdx));
-      monthTitle.textContent = `Monthly Log · ${monthGroups[slideIdx].label}`;
+      updateMonthHeader(slideIdx);
       sliderTrack.scrollTo({ left: slideIdx * sliderTrack.clientWidth, behavior: 'smooth' });
     };
 
     const mHeader = el('div', 'd-flex justify-content-between align-items-center mb-3');
     mHeader.append(
-      monthTitle,
+      monthTitleGroup,
       makeNavArrows(() => goSlide(slideIdx - 1), () => goSlide(slideIdx + 1))
     );
 
@@ -308,7 +327,6 @@ function render(){
       sliderTrack.append(slide);
     });
 
-    // Keep header month label synced if user swipes on touch screen
     let scrollTimer;
     sliderTrack.addEventListener('scroll', () => {
       clearTimeout(scrollTimer);
@@ -317,7 +335,7 @@ function render(){
         const idx = Math.round(sliderTrack.scrollLeft / sliderTrack.clientWidth);
         if (monthGroups[idx] && idx !== slideIdx) {
           slideIdx = idx;
-          monthTitle.textContent = `Monthly Log · ${monthGroups[slideIdx].label}`;
+          updateMonthHeader(slideIdx);
         }
       }, 80);
     });
