@@ -56,42 +56,79 @@
               this.setState({ error: "Not found on OMDb. Try pasting the IMDb ID (e.g. tt1119644) or fill Title & Image manually below.", loading: false });
             }
           } else {
-            // 2. Search Open Library AND Google Books together for maximum book coverage
-            const [olRes, gbRes] = await Promise.allSettled([
-              fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=5`).then(r => r.json()),
-              fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=5`).then(r => r.json())
-            ]);
+            // 2. Check if user pasted an Open Library link, Google Books link, or ISBN
+            const olWorkMatch = q.match(/openlibrary\.org\/(works|books)\/(OL\d+[WM])/i);
+            const gbIdMatch = q.match(/books\.google\.[^/]+\/books\?.*id=([a-zA-Z0-9_-]+)/i);
+            const isbnClean = q.replace(/[-\s]/g, "");
+            const isIsbn = /^(97[89])?\d{9}[\dXx]$/.test(isbnClean);
 
             const items = [];
-            if (olRes.status === "fulfilled" && olRes.value.docs) {
-              olRes.value.docs.forEach(b => {
-                items.push({
-                  id: "ol_" + b.key,
-                  title: b.title,
-                  subtitle: `${(b.author_name && b.author_name[0]) || "Unknown author"}${b.first_publish_year ? " · " + b.first_publish_year : ""} (Open Library)`,
-                  poster: b.cover_i ? `https://covers.openlibrary.org/b/id/${b.cover_i}-L.jpg` : "",
-                  entryType: "Book"
-                });
+
+            if (olWorkMatch) {
+              // Direct Open Library URL lookup
+              const res = await fetch(`https://openlibrary.org/${olWorkMatch[1]}/${olWorkMatch[2]}.json`).then(r => r.json());
+              const coverId = res.covers && res.covers[0];
+              items.push({
+                id: "ol_" + olWorkMatch[2],
+                title: res.title || "Untitled",
+                subtitle: "Open Library Link",
+                poster: coverId ? `https://covers.openlibrary.org/b/id/${coverId}-L.jpg` : "",
+                entryType: "Book"
               });
-            }
-            if (gbRes.status === "fulfilled" && gbRes.value.items) {
-              gbRes.value.items.forEach(g => {
-                const info = g.volumeInfo || {};
-                const thumb = info.imageLinks ? (info.imageLinks.thumbnail || info.imageLinks.smallThumbnail || "").replace("http://", "https://") : "";
-                items.push({
-                  id: "gb_" + g.id,
-                  title: info.title || "Untitled",
-                  subtitle: `${(info.authors && info.authors[0]) || "Unknown author"}${info.publishedDate ? " · " + info.publishedDate.slice(0, 4) : ""} (Google Books)`,
-                  poster: thumb,
-                  entryType: "Book"
-                });
+            } else if (gbIdMatch) {
+              // Direct Google Books URL lookup
+              const res = await fetch(`https://www.googleapis.com/books/v1/volumes/${gbIdMatch[1]}`).then(r => r.json());
+              const info = res.volumeInfo || {};
+              const thumb = info.imageLinks ? (info.imageLinks.thumbnail || info.imageLinks.smallThumbnail || "").replace("http://", "https://") : "";
+              items.push({
+                id: "gb_" + gbIdMatch[1],
+                title: info.title || "Untitled",
+                subtitle: `${(info.authors && info.authors[0]) || "Unknown author"} (Google Books Link)`,
+                poster: thumb,
+                entryType: "Book"
               });
+            } else {
+              // Search by ISBN or Title/Author across both Open Library & Google Books
+              const gbQuery = isIsbn ? `isbn:${isbnClean}` : q;
+              const olUrl = isIsbn
+                ? `https://openlibrary.org/search.json?isbn=${isbnClean}&limit=5`
+                : `https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=5`;
+
+              const [olRes, gbRes] = await Promise.allSettled([
+                fetch(olUrl).then(r => r.json()),
+                fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(gbQuery)}&maxResults=5`).then(r => r.json())
+              ]);
+
+              if (olRes.status === "fulfilled" && olRes.value.docs) {
+                olRes.value.docs.forEach(b => {
+                  items.push({
+                    id: "ol_" + b.key,
+                    title: b.title,
+                    subtitle: `${(b.author_name && b.author_name[0]) || "Unknown author"}${b.first_publish_year ? " · " + b.first_publish_year : ""} (Open Library)`,
+                    poster: b.cover_i ? `https://covers.openlibrary.org/b/id/${b.cover_i}-L.jpg` : "",
+                    entryType: "Book"
+                  });
+                });
+              }
+              if (gbRes.status === "fulfilled" && gbRes.value.items) {
+                gbRes.value.items.forEach(g => {
+                  const info = g.volumeInfo || {};
+                  const thumb = info.imageLinks ? (info.imageLinks.thumbnail || info.imageLinks.smallThumbnail || "").replace("http://", "https://") : "";
+                  items.push({
+                    id: "gb_" + g.id,
+                    title: info.title || "Untitled",
+                    subtitle: `${(info.authors && info.authors[0]) || "Unknown author"}${info.publishedDate ? " · " + info.publishedDate.slice(0, 4) : ""} (Google Books)`,
+                    poster: thumb,
+                    entryType: "Book"
+                  });
+                });
+              }
             }
 
             if (items.length > 0) {
               this.setState({ results: items.slice(0, 8), loading: false });
             } else {
-              this.setState({ error: "No books found. Try searching by ISBN or fill Title & Image manually below.", loading: false });
+              this.setState({ error: "No books found. Try pasting the ISBN from Goodreads or fill Title & Image manually below.", loading: false });
             }
           }
         } catch (err) {
