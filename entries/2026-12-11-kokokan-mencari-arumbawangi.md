@@ -15,10 +15,10 @@ notes_list:
     created_at: 10/25/2026 2:51 PM
   - note_type: Quote
     page: "17"
-    quote: ...tidak ada orang yang pernah sedih. Dunia ini butuh keseimbangan. Yang
-      ada hanya orang yang terlatih mengendalikan kesedihannya dengan mengambil
-      napas panjang-panjang atau pandai menutupinya dengan menarik kedua sudut
-      mulutnya ke atas.
+    quote: ...tidak ada orang yang tidak pernah sedih. Dunia ini butuh keseimbangan.
+      Yang ada hanya orang yang terlatih mengendalikan kesedihannya dengan
+      mengambil napas panjang-panjang atau pandai menutupinya dengan menarik
+      kedua sudut mulutnya ke atas.
     created_at: 2/14/2026 2:52 PM
   - note_type: Quote
     page: "6"
