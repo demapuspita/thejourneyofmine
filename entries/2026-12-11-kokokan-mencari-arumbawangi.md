@@ -5,6 +5,7 @@ image: https://covers.openlibrary.org/b/id/14613014-L.jpg
 type: Book
 status: In progress
 start_date: 2026-01-27
+progress: 232/438
 notes_list:
   - note_type: Quote
     page: "186"
