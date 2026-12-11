@@ -3,12 +3,105 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Journey Log — Content Manager</title>
-  <!-- Required for Netlify Identity login -->
+  <title>Content Manager</title>
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
-  <!-- Loads Decap CMS (successor to Netlify CMS) -->
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+  <script>
+    const OMDB_API_KEY = "YOUR_OMDB_KEY_HERE"; // <-- Paste your 8-character OMDb key here
+
+    // Helper to update Decap CMS's React-controlled inputs
+    function setNativeValue(el, value) {
+      if (!el) return;
+      const descriptor = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")
+        || Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value");
+      descriptor.set.call(el, value);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    const ImdbLookupControl = createClass({
+      getInitialState() {
+        return { query: "", results: [], loading: false, error: "" };
+      },
+      async searchImdb(e) {
+        e.preventDefault();
+        if (!this.state.query.trim()) return;
+        this.setState({ loading: true, error: "", results: [] });
+        try {
+          const res = await fetch(`https://www.omdbapi.com/?apikey=${OMDB_API_KEY}&s=${encodeURIComponent(this.state.query.trim())}`);
+          const data = await res.json();
+          if (data.Response === "True") {
+            this.setState({ results: data.Search.slice(0, 5), loading: false });
+          } else {
+            this.setState({ error: data.Error || "No matches found.", loading: false });
+          }
+        } catch (err) {
+          this.setState({ error: "Network error searching IMDb/OMDb.", loading: false });
+        }
+      },
+      selectItem(item) {
+        // 1. Fill Title input
+        const titleInput = document.querySelector('input[id^="title-field"]');
+        setNativeValue(titleInput, item.Title);
+
+        // 2. Fill Image URL input (switches image widget to URL or fills text field)
+        const poster = item.Poster && item.Poster !== "N/A" ? item.Poster : "";
+        const imgInput = document.querySelector('input[id^="image-field"]');
+        if (imgInput && poster) setNativeValue(imgInput, poster);
+
+        // 3. Set Type dropdown ("Movie" or "Series")
+        const typeSelect = document.querySelector('select[id^="type-field"]');
+        if (typeSelect) {
+          setNativeValue(typeSelect, item.Type === "series" ? "Series" : "Movie");
+        }
+
+        this.props.onChange(`${item.Title} (${item.Year})`);
+        this.setState({ results: [] });
+      },
+      render() {
+        return h("div", { style: { padding: "10px", background: "#f7f5f0", borderRadius: "8px", border: "1px solid #e0dcd3" } },
+          h("div", { style: { display: "flex", gap: "8px" } },
+            h("input", {
+              type: "text",
+              placeholder: "Search IMDb movie or series (e.g., Interstellar)...",
+              value: this.state.query,
+              onChange: (e) => this.setState({ query: e.target.value }),
+              onKeyDown: (e) => { if (e.key === "Enter") this.searchImdb(e); },
+              style: { flex: 1, padding: "8px 10px", borderRadius: "6px", border: "1px solid #ccc" }
+            }),
+            h("button", {
+              type: "button",
+              onClick: this.searchImdb,
+              style: { padding: "8px 14px", background: "#2383e2", color: "#fff", border: "none", borderRadius: "6px", cursor: "pointer", fontWeight: "600" }
+            }, this.state.loading ? "Searching..." : "Search")
+          ),
+          this.state.error && h("div", { style: { color: "#c43b47", fontSize: "0.85rem", marginTop: "6px" } }, this.state.error),
+          this.state.results.length > 0 && h("div", { style: { marginTop: "8px", display: "flex", flexDirection: "column", gap: "6px" } },
+            this.state.results.map((item) =>
+              h("div", {
+                key: item.imdbID,
+                onClick: () => this.selectItem(item),
+                style: {
+                  display: "flex", alignItems: "center", gap: "10px", padding: "6px 8px",
+                  background: "#fff", borderRadius: "6px", border: "1px solid #e6e2d8", cursor: "pointer"
+                }
+              },
+                item.Poster !== "N/A" && h("img", { src: item.Poster, style: { width: "32px", height: "48px", objectFit: "cover", borderRadius: "4px" } }),
+                h("div", null,
+                  h("strong", null, item.Title),
+                  h("div", { style: { fontSize: "0.8rem", color: "#787774" } }, `${item.Year} · ${item.Type}`)
+                )
+              )
+            )
+          )
+        );
+      }
+    });
+
+    CMS.registerWidget("imdb_lookup", ImdbLookupControl);
+  </script>
 </body>
 </html>
