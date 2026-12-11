@@ -147,7 +147,6 @@
             } else {
               this.setState({ error: "No books found. Try pasting the ISBN from Goodreads or fill Title & Image manually below.", loading: false });
             }
-          }
         } catch (err) {
           this.setState({ error: "Search failed—you can still type Title & Cover Image URL directly below.", loading: false });
         }
