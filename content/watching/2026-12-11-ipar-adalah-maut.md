@@ -3,7 +3,7 @@ lookup: Ipar Adalah Maut (Movie)
 title: Ipar Adalah Maut
 type: Movie
 status: Finished
-progress: 100%
+progress: ""
 start_date: 2025-02-04
 end_date: 2025-02-04
 rating: 0
