@@ -391,21 +391,22 @@ body.detail-page {
 }
 
 /* 3-at-a-time Current Read / Watch Track */
+/* 4-at-a-time Current Read & To Be Read Track (matches Monthly Log card size) */
 .current-track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 2rem) / 3);
-  gap: 1rem;
+  grid-auto-columns: calc((100% - 3rem) / 4);
+  gap: 1.25rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   padding: 6px 4px 12px;
 }
-@media (max-width: 768px) {
-  .current-track { grid-auto-columns: calc((100% - 1rem) / 2); }
+@media (max-width: 992px) {
+  .current-track { grid-auto-columns: calc((100% - 1.25rem) / 2); }
 }
-@media (max-width: 480px) {
-  .current-track { grid-auto-columns: 82%; }
+@media (max-width: 576px) {
+  .current-track { grid-auto-columns: 78%; }
 }
 
 .current-track::-webkit-scrollbar {
@@ -423,7 +424,8 @@ body.detail-page {
 /* Unified Shelf Card inside Carousels (No Star Column) */
 .current-track .shelf-card {
   scroll-snap-align: start;
-  max-width: none;
+  max-width: 210px;
+  width: 100%;
   margin-top: 18px;
 }
 
@@ -433,7 +435,7 @@ body.detail-page {
 
 .shelf-card.no-stars .shelf-cover,
 .shelf-card.no-stars .shelf-cover-placeholder {
-  width: 74%;
+  width: 72%;
 }
 
 .shelf-card .progress-wrap {
