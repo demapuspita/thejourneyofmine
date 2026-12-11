@@ -1,14 +1,39 @@
 const fs = require('fs');
 const path = require('path');
-const matter = require('gray-matter');
 
 const FOLDERS = [
   { dir: 'content/reading', category: 'read' },
   { dir: 'content/watching', category: 'watch' },
-  { dir: 'content/entries', category: null } // keeps any legacy entries working
+  { dir: 'content/entries', category: null }
 ];
 
+// Uses gray-matter if installed, otherwise parses YAML frontmatter directly
+let parseFrontmatter;
+try {
+  const matter = require('gray-matter');
+  parseFrontmatter = (raw) => {
+    const { data, content } = matter(raw);
+    return { data, content };
+  };
+} catch {
+  parseFrontmatter = (raw) => {
+    const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+    if (!match) return { data: {}, content: raw };
+    const data = {};
+    for (const line of match[1].split(/\r?\n/)) {
+      const idx = line.indexOf(':');
+      if (idx === -1) continue;
+      const key = line.slice(0, idx).trim();
+      let val = line.slice(idx + 1).trim().replace(/^["']|["']$/g, '');
+      if (val !== '' && !isNaN(val)) val = Number(val);
+      data[key] = val;
+    }
+    return { data, content: match[2] };
+  };
+}
+
 const entries = [];
+const seenIds = new Set();
 
 for (const { dir, category } of FOLDERS) {
   const fullDir = path.join(__dirname, dir);
@@ -16,9 +41,12 @@ for (const { dir, category } of FOLDERS) {
 
   for (const file of fs.readdirSync(fullDir)) {
     if (!file.endsWith('.md')) continue;
-    const raw = fs.readFileSync(path.join(fullDir, file), 'utf8');
-    const { data, content } = matter(raw);
     const id = file.replace(/\.md$/, '');
+    if (seenIds.has(id)) continue;
+    seenIds.add(id);
+
+    const raw = fs.readFileSync(path.join(fullDir, file), 'utf8');
+    const { data, content } = parseFrontmatter(raw);
     const inferredCategory = category || (['Movie', 'Series', 'Anime', 'Documentary'].includes(data.type) ? 'watch' : 'read');
 
     entries.push({
