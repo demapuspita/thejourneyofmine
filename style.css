@@ -2,17 +2,17 @@
 1. Shared Variables & Grid System
    ========================================= */
 :root {
-  --coral: #ff7b7b;
-  --coral-hover: #f26868;
-  --peach: #f7c6b5;
-  --peach-soft: #fae0d7;
-  --sage-bg: #e1e7b7;
-  --meadow: #b9df9c;
-  --card-surface: #fcfdf8;
-  --notion-text: #343a32;
-  --notion-muted: #6c7368;
-  --notion-border: rgba(52, 58, 50, 0.12);
-  --notion-hover: #f5ebe6;
+  --purple: #9d8df1;
+  --purple-hover: #8674e8;
+  --pink: #f4b8d0;
+  --pink-soft: #fcebf2;
+  --lavender-bg: #f7f5fc;
+  --daisy-yellow: #f4c430;
+  --card-surface: #ffffff;
+  --notion-text: #353242;
+  --notion-muted: #76718a;
+  --notion-border: rgba(157, 141, 241, 0.22);
+  --notion-hover: #f3effb;
 }
 
 .grid {
@@ -26,10 +26,10 @@
 @media (max-width: 576px) { .grid-cols-4 { --bs-columns: 1; } }
 
 /* =========================================
-2. Landing Page (index.html) - Palette Theme
+2. Landing Page (index.html) - Wildflower Pastel
    ========================================= */
 body.landing-page {
-  background-color: var(--sage-bg);
+  background-color: var(--lavender-bg);
   color: var(--notion-text);
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
@@ -37,7 +37,7 @@ body.landing-page {
 .notion-cover {
   width: 100%;
   height: 220px;
-  background: linear-gradient(120deg, var(--coral) 0%, var(--peach) 50%, var(--meadow) 100%);
+  background: linear-gradient(120deg, #74b9ff 0%, #c7ecee 50%, #dcd6f7 100%);
   position: relative;
   overflow: hidden;
 }
@@ -52,10 +52,10 @@ body.landing-page {
   position: absolute;
   top: 14px;
   right: 20px;
-  background: rgba(252, 253, 248, 0.92);
-  border: 1.5px solid var(--peach);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid var(--pink);
   border-radius: 999px;
-  box-shadow: 0 2px 6px rgba(52, 58, 50, 0.08);
+  box-shadow: 0 2px 8px rgba(53, 50, 66, 0.08);
   overflow: hidden;
 }
 .notion-cover-actions a {
@@ -67,7 +67,7 @@ body.landing-page {
   display: inline-block;
 }
 .notion-cover-actions a:hover {
-  background-color: var(--peach);
+  background-color: var(--pink-soft);
   color: var(--notion-text);
 }
 
@@ -94,17 +94,18 @@ body.landing-page {
 .notion-quote {
   font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
-  color: #55614e;
+  color: var(--notion-muted);
   font-size: 0.95rem;
 }
 .notion-banner-tag {
   display: inline-block;
-  background-color: var(--peach);
-  color: #4a352f;
+  background-color: var(--pink-soft);
+  border: 1px solid var(--pink);
+  color: #6b3e54;
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   padding: 5px 14px;
-  border-radius: 8px;
+  border-radius: 999px;
   letter-spacing: 0.02em;
 }
 
@@ -128,34 +129,34 @@ body.landing-page {
   border-radius: 8px 8px 0 0;
 }
 .notion-tab:hover {
-  background-color: rgba(252, 253, 248, 0.6);
+  background-color: var(--notion-hover);
   color: var(--notion-text);
 }
 .notion-tab.active {
-  background-color: rgba(252, 253, 248, 0.85);
+  background-color: #ffffff;
   color: var(--notion-text);
   font-weight: 700;
-  border-bottom-color: var(--coral);
+  border-bottom-color: var(--purple);
 }
 
 .notion-input,
 .notion-select {
-  border: 1.5px solid var(--peach);
+  border: 1.5px solid var(--notion-border);
   border-radius: 8px;
   font-size: 0.85rem;
   color: var(--notion-text);
   padding: 5px 10px;
-  background-color: var(--card-surface);
+  background-color: #ffffff;
 }
 .notion-input:focus,
 .notion-select:focus {
   outline: none;
-  border-color: var(--coral);
-  box-shadow: 0 0 0 3px rgba(255, 123, 123, 0.18);
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(157, 141, 241, 0.18);
 }
 
 .notion-new-btn {
-  background-color: var(--coral);
+  background-color: var(--purple);
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -166,11 +167,11 @@ body.landing-page {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  box-shadow: 0 2px 6px rgba(255, 123, 123, 0.3);
+  box-shadow: 0 2px 8px rgba(157, 141, 241, 0.32);
   transition: background-color 0.15s ease, transform 0.15s ease;
 }
 .notion-new-btn:hover {
-  background-color: var(--coral-hover);
+  background-color: var(--purple-hover);
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -184,11 +185,11 @@ body.landing-page {
   flex-direction: column;
   justify-content: space-between;
   background-color: var(--card-surface);
-  border: 1.5px solid var(--peach);
+  border: 1.5px solid rgba(244, 184, 208, 0.65);
   border-radius: 20px;
   padding: 0 12px 16px 12px;
   margin-top: 18px;
-  box-shadow: 0 4px 12px rgba(52, 58, 50, 0.07);
+  box-shadow: 0 4px 14px rgba(157, 141, 241, 0.08);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   text-decoration: none;
   color: var(--notion-text);
@@ -200,9 +201,8 @@ body.landing-page {
 
 .shelf-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 22px rgba(255, 123, 123, 0.18);
-  border-color: var(--coral);
-  background-color: #ffffff;
+  box-shadow: 0 10px 24px rgba(157, 141, 241, 0.18);
+  border-color: var(--purple);
   color: var(--notion-text);
 }
 
@@ -222,12 +222,12 @@ body.landing-page {
   object-fit: cover;
   border-radius: 10px;
   margin-top: -16px;
-  box-shadow: 0 4px 10px rgba(52, 58, 50, 0.15);
-  background-color: var(--peach-soft);
+  box-shadow: 0 4px 10px rgba(53, 50, 66, 0.14);
+  background-color: var(--pink-soft);
 }
 
 .shelf-cover-placeholder {
-  background: linear-gradient(135deg, var(--peach), var(--meadow));
+  background: linear-gradient(135deg, var(--pink-soft), #ebe7fb);
   color: var(--notion-text);
   font-weight: 700;
   font-size: 0.85rem;
@@ -252,12 +252,12 @@ body.landing-page {
 }
 
 .shelf-star-filled {
-  color: var(--coral);
+  color: var(--daisy-yellow);
 }
 
 .shelf-star-empty {
-  color: var(--peach);
-  opacity: 0.85;
+  color: var(--pink);
+  opacity: 0.55;
 }
 
 .shelf-title {
@@ -275,22 +275,22 @@ body.landing-page {
 3. Detail Page (entry.html) - Reader Theme
    ========================================= */
 body.detail-page {
-  background-color: var(--sage-bg);
+  background-color: var(--lavender-bg);
   color: var(--notion-text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .reader-surface {
   background-color: var(--card-surface);
-  border: 1px solid rgba(52, 58, 50, 0.08);
+  border: 1.5px solid rgba(244, 184, 208, 0.55);
   border-radius: 18px;
-  box-shadow: 0 4px 14px rgba(52, 58, 50, 0.06);
+  box-shadow: 0 4px 14px rgba(157, 141, 241, 0.08);
 }
 
 .pill-control {
   background-color: var(--card-surface);
   color: var(--notion-text);
-  border: 1.5px solid var(--peach);
+  border: 1.5px solid var(--pink);
   border-radius: 999px;
   padding: 5px 14px;
   font-size: 0.875rem;
@@ -301,20 +301,21 @@ body.detail-page {
   gap: 6px;
 }
 .pill-control:hover {
-  background-color: var(--peach);
-  border-color: var(--coral);
+  background-color: var(--pink-soft);
+  border-color: var(--purple);
 }
 
 .note-card {
   background-color: var(--card-surface);
+  border: 1.5px solid rgba(244, 184, 208, 0.55);
   border-radius: 18px;
   padding: 20px 22px 16px;
   position: relative;
-  box-shadow: 0 3px 10px rgba(52, 58, 50, 0.05);
+  box-shadow: 0 3px 10px rgba(157, 141, 241, 0.07);
 }
 
 .note-ribbon {
-  background-color: var(--coral);
+  background-color: var(--purple);
   color: #ffffff;
   font-weight: 600;
   font-size: 0.85rem;
@@ -324,11 +325,11 @@ body.detail-page {
   align-items: center;
   gap: 6px;
   margin-right: -28px;
-  box-shadow: 0 2px 6px rgba(255, 123, 123, 0.3);
+  box-shadow: 0 2px 6px rgba(157, 141, 241, 0.3);
 }
 
 .note-quote {
-  border-left: 3.5px solid var(--meadow);
+  border-left: 3.5px solid var(--pink);
   padding-left: 14px;
   line-height: 1.65;
   color: var(--notion-text);
@@ -351,11 +352,11 @@ body.detail-page {
 }
 .icon-btn:hover {
   color: var(--notion-text);
-  background-color: #f4ebe6;
+  background-color: var(--notion-hover);
 }
 .icon-btn.liked {
-  color: var(--coral);
+  color: #e86f9c;
 }
 .icon-btn.copied {
-  color: #4c8c3b;
+  color: #6b9e78;
 }
