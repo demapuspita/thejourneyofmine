@@ -26,12 +26,12 @@
         <g fill="#fffdf7" stroke="#d4c29a" stroke-width="1.5">
           <ellipse cx="32" cy="14" rx="6" ry="12"/>
           <ellipse cx="32" cy="50" rx="6" ry="12"/>
-          <ellipse cx="14" cy="32" rx="12" ry='6'/>
-          <ellipse cx="50" cy="32" rx="12" ry='6'/>
-          <ellipse cx="19.3" cy="19.3" rx="6" ry="12" transform="rotate(-45 19.3 19.3)"/>
-          <ellipse cx="44.7" cy="44.7" rx="6" ry="12" transform="rotate(-45 44.7 44.7)"/>
-          <ellipse cx="44.7" cy="19.3" rx="6" ry="12" transform="rotate(45 44.7 19.3)"/>
-          <ellipse cx="19.3" cy="44.7" rx="6" ry="12" transform="rotate(45 19.3 44.7)"/>
+          <ellipse cx="14" cy='32' rx='12' ry='6'/>
+          <ellipse cx='50' cy='32' rx='12' ry='6'/>
+          <ellipse cx='19.3' cy='19.3' rx='6' ry='12' transform='rotate(-45 19.3 19.3)'/>
+          <ellipse cx='44.7' cy='44.7' rx='6' ry='12' transform='rotate(-45 44.7 44.7)'/>
+          <ellipse cx='44.7' cy='19.3' rx='6' ry='12' transform='rotate(45 44.7 19.3)'/>
+          <ellipse cx='19.3' cy='44.7' rx='6' ry='12' transform='rotate(45 19.3 44.7)'/>
         </g>  
         <circle cx="32" cy="32" r="10" fill="#f4c430"/>
       </svg>
@@ -81,7 +81,7 @@ const kind=e=>['Movie','Series','Anime'].includes(e.type)?'watch':'read';
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
 
 function parseProgress(p) {
-  if (!p) return { pct: 15, label: 'In progress' };
+  if (!p) return { pct: 15, label: '15%' };
   const str = String(p).trim();
   const pctMatch = str.match(/(\d+(?:\.\d+)?)\s*%/);
   if (pctMatch) {
@@ -200,7 +200,7 @@ function render(){
   }
 
   // =========================================================
-  // SECTION 1: Current Read / Currently Watching (3-Card Carousel)
+  // SECTION 1: Current Read / Currently Watching (Cover + Bar Percentage Only)
   // =========================================================
   const inProgress = scoped
     .filter(e => e.status === 'In progress')
@@ -228,6 +228,7 @@ function render(){
     inProgress.forEach(e => {
       const card = el('a', 'current-card');
       card.href = `entry.html?id=${encodeURIComponent(e.id)}`;
+      card.title = e.title || '';
 
       if (e.image) {
         const img = el('img', 'current-cover');
@@ -240,10 +241,6 @@ function render(){
         ph.style.marginTop = '0';
         card.append(ph);
       }
-
-      const t = el('div', 'current-title', e.title);
-      t.title = e.title || '';
-      card.append(t);
 
       const prog = parseProgress(e.progress);
       const pWrap = el('div', 'progress-wrap');
@@ -262,10 +259,62 @@ function render(){
   }
 
   // =========================================================
-  // SECTION 2: Monthly Log Carousel (1 Month per Slide + Completed Count)
+  // SECTION 2: To Be Read / Watchlist (Cover-Only Carousel)
+  // =========================================================
+  const plannedList = scoped
+    .filter(e => e.status === 'Planned')
+    .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
+
+  if (plannedList.length > 0) {
+    const tbrBox = el('section', 'carousel-section-box');
+    const tbrTrack = el('div', 'current-track');
+
+    const tbrTitleGroup = el('div', 'd-flex flex-wrap align-items-center gap-2');
+    tbrTitleGroup.append(
+      el('h2', 'h5 fw-bold mb-0', filter === 'read' ? 'To Be Read' : 'Watchlist'),
+      el('span', 'section-count-pill', `${plannedList.length} planned`)
+    );
+
+    const tbrHeader = el('div', 'd-flex justify-content-between align-items-center mb-3');
+    tbrHeader.append(
+      tbrTitleGroup,
+      makeNavArrows(
+        () => tbrTrack.scrollBy({ left: -tbrTrack.clientWidth * 0.75, behavior: 'smooth' }),
+        () => tbrTrack.scrollBy({ left: tbrTrack.clientWidth * 0.75, behavior: 'smooth' })
+      )
+    );
+
+    plannedList.forEach(e => {
+      const card = el('a', 'tbr-card');
+      card.href = `entry.html?id=${encodeURIComponent(e.id)}`;
+      card.title = e.title || '';
+
+      if (e.image) {
+        const img = el('img', 'tbr-cover');
+        img.src = e.image;
+        img.alt = e.title || 'Cover';
+        img.loading = 'lazy';
+        card.append(img);
+      } else {
+        const ph = el('div', 'shelf-cover-placeholder', e.title || 'No Cover');
+        ph.style.width = '100%';
+        ph.style.maxWidth = '150px';
+        ph.style.marginTop = '0';
+        card.append(ph);
+      }
+
+      tbrTrack.append(card);
+    });
+
+    tbrBox.append(tbrHeader, tbrTrack);
+    list.append(tbrBox);
+  }
+
+  // =========================================================
+  // SECTION 3: Monthly Log Carousel (1 Month per Slide + Completed Count)
   // =========================================================
   const monthlyEntries = scoped
-    .filter(e => e.status !== 'In progress')
+    .filter(e => e.status !== 'In progress' && e.status !== 'Planned')
     .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
 
   if (monthlyEntries.length > 0) {
