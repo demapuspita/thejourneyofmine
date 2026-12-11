@@ -11,11 +11,11 @@ notes_list:
   - note_type: Quote
     created_at: 9/29/2026 1:34 PM
     location: "1"
-    quote: "> *Banyak orang yang saya temui melakukan sesuai atas dasar kebaikan.
-      Dia melakukan sesuatu yang menurutnya baik, tetapi hal itu melukai orang
-      lain. Pada akhirnya, saya rasa apa yang selama ini disebut 'kebaikan'
-      adalah sesuatu yang abu-abu. Seseorang hanya menjadi protagonis dalam
+    quote: Banyak orang yang saya temui melakukan sesuai atas dasar kebaikan. Dia
+      melakukan sesuatu yang menurutnya baik, tetapi hal itu melukai orang lain.
+      Pada akhirnya, saya rasa apa yang selama ini disebut 'kebaikan' adalah
+      sesuatu yang abu-abu. Seseorang hanya menjadi protagonis dalam
       kehidupannya sendiri, tanpa tahu dia memainkan peran antagonis dalam
-      kehidupan orang lain.*"
+      kehidupan orang lain.
     page: "1"
 ---
