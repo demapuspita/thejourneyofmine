@@ -10,7 +10,7 @@
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 
   <script>
-    const OMDB_API_KEY = "YOUR_OMDB_KEY_HERE"; // <-- Keep your 8-character OMDb key here
+    const OMDB_API_KEY = "YOUR_OMDB_KEY_HERE"; // <-- Paste your 8-character OMDb key here
 
     function setNativeValue(el, value) {
       if (!el) return;
@@ -33,11 +33,18 @@
 
         try {
           if (this.state.mode === "movie") {
-            // Search OMDb (IMDb movies & series)
-            const res = await fetch(`https://www.omdbapi.com/?apikey=${OMDB_API_KEY}&s=${encodeURIComponent(q)}`);
+            // 1. Check if user pasted an IMDb ID (e.g. tt1119644) or full IMDb link
+            const imdbMatch = q.match(/tt\d{6,10}/i);
+            const url = imdbMatch
+              ? `https://www.omdbapi.com/?apikey=${OMDB_API_KEY}&i=${imdbMatch[0]}`
+              : `https://www.omdbapi.com/?apikey=${OMDB_API_KEY}&s=${encodeURIComponent(q)}`;
+
+            const res = await fetch(url);
             const data = await res.json();
+
             if (data.Response === "True") {
-              const items = data.Search.slice(0, 5).map(m => ({
+              const rawList = data.Search ? data.Search.slice(0, 8) : [data];
+              const items = rawList.map(m => ({
                 id: m.imdbID,
                 title: m.Title,
                 subtitle: `${m.Year} · ${m.Type === "series" ? "Series" : "Movie"}`,
@@ -46,27 +53,49 @@
               }));
               this.setState({ results: items, loading: false });
             } else {
-              this.setState({ error: data.Error || "No movies/series found.", loading: false });
+              this.setState({ error: "Not found on OMDb. Try pasting the IMDb ID (e.g. tt1119644) or fill Title & Image manually below.", loading: false });
             }
           } else {
-            // Search Open Library (Books - no API key needed)
-            const res = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=5`);
-            const data = await res.json();
-            if (data.docs && data.docs.length > 0) {
-              const items = data.docs.map(b => ({
-                id: b.key,
-                title: b.title,
-                subtitle: `${(b.author_name && b.author_name[0]) || "Unknown author"}${b.first_publish_year ? " · " + b.first_publish_year : ""}`,
-                poster: b.cover_i ? `https://covers.openlibrary.org/b/id/${b.cover_i}-L.jpg` : "",
-                entryType: "Book"
-              }));
-              this.setState({ results: items, loading: false });
+            // 2. Search Open Library AND Google Books together for maximum book coverage
+            const [olRes, gbRes] = await Promise.allSettled([
+              fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=5`).then(r => r.json()),
+              fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=5`).then(r => r.json())
+            ]);
+
+            const items = [];
+            if (olRes.status === "fulfilled" && olRes.value.docs) {
+              olRes.value.docs.forEach(b => {
+                items.push({
+                  id: "ol_" + b.key,
+                  title: b.title,
+                  subtitle: `${(b.author_name && b.author_name[0]) || "Unknown author"}${b.first_publish_year ? " · " + b.first_publish_year : ""} (Open Library)`,
+                  poster: b.cover_i ? `https://covers.openlibrary.org/b/id/${b.cover_i}-L.jpg` : "",
+                  entryType: "Book"
+                });
+              });
+            }
+            if (gbRes.status === "fulfilled" && gbRes.value.items) {
+              gbRes.value.items.forEach(g => {
+                const info = g.volumeInfo || {};
+                const thumb = info.imageLinks ? (info.imageLinks.thumbnail || info.imageLinks.smallThumbnail || "").replace("http://", "https://") : "";
+                items.push({
+                  id: "gb_" + g.id,
+                  title: info.title || "Untitled",
+                  subtitle: `${(info.authors && info.authors[0]) || "Unknown author"}${info.publishedDate ? " · " + info.publishedDate.slice(0, 4) : ""} (Google Books)`,
+                  poster: thumb,
+                  entryType: "Book"
+                });
+              });
+            }
+
+            if (items.length > 0) {
+              this.setState({ results: items.slice(0, 8), loading: false });
             } else {
-              this.setState({ error: "No books found.", loading: false });
+              this.setState({ error: "No books found. Try searching by ISBN or fill Title & Image manually below.", loading: false });
             }
           }
         } catch (err) {
-          this.setState({ error: "Network error while searching.", loading: false });
+          this.setState({ error: "Search failed—you can still type Title & Cover Image URL directly below.", loading: false });
         }
       },
       selectItem(item) {
@@ -85,7 +114,6 @@
       render() {
         const isMovie = this.state.mode === "movie";
         return h("div", { style: { padding: "12px", background: "#f7f5f0", borderRadius: "8px", border: "1px solid #e0dcd3" } },
-          // Mode toggle buttons
           h("div", { style: { display: "flex", gap: "6px", marginBottom: "8px" } },
             h("button", {
               type: "button",
@@ -104,11 +132,10 @@
               }
             }, "📚 Books")
           ),
-          // Search input & button
           h("div", { style: { display: "flex", gap: "8px" } },
             h("input", {
               type: "text",
-              placeholder: isMovie ? "Search movie or series (e.g., Interstellar)..." : "Search book title or author (e.g., Dune)...",
+              placeholder: isMovie ? "Title or IMDb link/ID (e.g. tt1119644)..." : "Book title, author, or ISBN...",
               value: this.state.query,
               onChange: (e) => this.setState({ query: e.target.value }),
               onKeyDown: (e) => { if (e.key === "Enter") this.searchMedia(e); },
@@ -121,7 +148,6 @@
             }, this.state.loading ? "Searching..." : "Search")
           ),
           this.state.error && h("div", { style: { color: "#c43b47", fontSize: "0.85rem", marginTop: "6px" } }, this.state.error),
-          // Results list
           this.state.results.length > 0 && h("div", { style: { marginTop: "8px", display: "flex", flexDirection: "column", gap: "6px" } },
             this.state.results.map((item) =>
               h("div", {
