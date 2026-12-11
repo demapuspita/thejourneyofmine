@@ -17,4 +17,5 @@ notes_list:
       adalah sesuatu yang abu-abu. Seseorang hanya menjadi protagonis dalam
       kehidupannya sendiri, tanpa tahu dia memainkan peran antagonis dalam
       kehidupan orang lain.*"
+    page: "1"
 ---
