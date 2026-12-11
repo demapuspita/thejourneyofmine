@@ -24,7 +24,7 @@ function parseScalar(rawVal) {
   return unquote(s);
 }
 
-// Built-in frontmatter parser supporting nested lists (notes_list) and multiline blocks
+// Built-in frontmatter parser supporting nested lists (notes_list), | / > blocks, AND YAML wrapped lines
 function parseFrontmatterFallback(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!match) return { data: {}, content: raw };
@@ -33,44 +33,27 @@ function parseFrontmatterFallback(raw) {
   const data = {};
   let currentListKey = null;
   let currentItem = null;
-  let multilineTarget = null;
-  let multilineIndent = 0;
-  let multilineLines = [];
-
-  const flushMultiline = () => {
-    if (!multilineTarget) return;
-    const joined = multilineLines.join('\n').trim();
-    if (multilineTarget.item) {
-      multilineTarget.item[multilineTarget.key] = joined;
-    } else {
-      data[multilineTarget.key] = joined;
-    }
-    multilineTarget = null;
-    multilineLines = [];
-  };
+  let lastTarget = null; // { obj, key, blockStyle, minIndent }
 
   for (const line of lines) {
     const indent = line.search(/\S/);
 
-    // Handle YAML block scalars (| or >)
-    if (multilineTarget) {
-      if (indent === -1 || indent >= multilineIndent) {
-        multilineLines.push(indent === -1 ? '' : line.slice(multilineIndent));
-        continue;
-      } else {
-        flushMultiline();
+    // Blank line inside a multi-line value
+    if (indent === -1) {
+      if (lastTarget && typeof lastTarget.obj[lastTarget.key] === 'string') {
+        lastTarget.obj[lastTarget.key] += '\n';
       }
+      continue;
     }
 
-    if (indent === -1) continue;
-
-    // Top-level key
+    // Top-level key (indent === 0)
     if (indent === 0) {
       if (currentListKey && currentItem) {
         data[currentListKey].push(currentItem);
         currentItem = null;
       }
       currentListKey = null;
+      lastTarget = null;
 
       const idx = line.indexOf(':');
       if (idx === -1) continue;
@@ -81,52 +64,94 @@ function parseFrontmatterFallback(raw) {
         data[key] = [];
         currentListKey = key;
       } else if (rest === '|' || rest === '>' || rest === '|-' || rest === '>-') {
-        multilineTarget = { item: null, key };
-        multilineIndent = 2;
+        data[key] = '';
+        lastTarget = { obj: data, key, blockStyle: rest[0], minIndent: 2 };
       } else {
         data[key] = parseScalar(rest);
+        if (typeof data[key] === 'string') {
+          lastTarget = { obj: data, key, blockStyle: 'plain', minIndent: 2 };
+        }
       }
       continue;
     }
 
-    // List item inside a top-level list (e.g. notes_list)
-    if (currentListKey && indent > 0) {
-      const trimmed = line.trim();
-      if (trimmed.startsWith('- ')) {
-        if (currentItem) data[currentListKey].push(currentItem);
-        currentItem = {};
-        const afterDash = trimmed.slice(2);
-        const idx = afterDash.indexOf(':');
-        if (idx !== -1) {
-          const k = afterDash.slice(0, idx).trim();
-          const v = afterDash.slice(idx + 1).trim();
-          if (v === '|' || v === '>' || v === '|-' || v === '>-') {
-            multilineTarget = { item: currentItem, key: k };
-            multilineIndent = indent + 4;
-          } else {
-            currentItem[k] = parseScalar(v);
+    // Indented lines (indent > 0)
+    const trimmed = line.trim();
+
+    // New item in a list (e.g. "  - note_type: Quote")
+    if (currentListKey && trimmed.startsWith('- ')) {
+      if (currentItem) data[currentListKey].push(currentItem);
+      currentItem = {};
+      lastTarget = null;
+
+      const afterDash = trimmed.slice(2);
+      const idx = afterDash.indexOf(':');
+      if (idx !== -1) {
+        const k = afterDash.slice(0, idx).trim();
+        const v = afterDash.slice(idx + 1).trim();
+        if (v === '|' || v === '>' || v === '|-' || v === '>-') {
+          currentItem[k] = '';
+          lastTarget = { obj: currentItem, key: k, blockStyle: v[0], minIndent: indent + 4 };
+        } else {
+          currentItem[k] = parseScalar(v);
+          if (typeof currentItem[k] === 'string') {
+            lastTarget = { obj: currentItem, key: k, blockStyle: 'plain', minIndent: indent + 4 };
           }
         }
-      } else if (currentItem) {
-        const idx = trimmed.indexOf(':');
-        if (idx !== -1) {
-          const k = trimmed.slice(0, idx).trim();
-          const v = trimmed.slice(idx + 1).trim();
-          if (v === '|' || v === '>' || v === '|-' || v === '>-') {
-            multilineTarget = { item: currentItem, key: k };
-            multilineIndent = indent + 2;
+      }
+      continue;
+    }
+
+    // Key-value pair inside a list item (e.g. "    quote: Menyeramkan...")
+    if (currentListKey && currentItem) {
+      const keyMatch = trimmed.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
+      if (keyMatch && (!lastTarget || lastTarget.blockStyle === 'plain' || indent < lastTarget.minIndent)) {
+        const k = keyMatch[1];
+        const v = keyMatch[2].trim();
+        if (v === '|' || v === '>' || v === '|-' || v === '>-') {
+          currentItem[k] = '';
+          lastTarget = { obj: currentItem, key: k, blockStyle: v[0], minIndent: indent + 2 };
+        } else {
+          currentItem[k] = parseScalar(v);
+          if (typeof currentItem[k] === 'string') {
+            lastTarget = { obj: currentItem, key: k, blockStyle: 'plain', minIndent: indent + 2 };
           } else {
-            currentItem[k] = parseScalar(v);
+            lastTarget = null;
           }
         }
+        continue;
+      }
+    }
+
+    // Continuation / wrapped line for the previous string value
+    if (lastTarget && typeof lastTarget.obj[lastTarget.key] === 'string') {
+      const prev = lastTarget.obj[lastTarget.key];
+      if (lastTarget.blockStyle === '|') {
+        lastTarget.obj[lastTarget.key] = prev ? `${prev}\n${trimmed}` : trimmed;
+      } else {
+        // Folded ('>') or plain wrapped YAML lines join with a space
+        lastTarget.obj[lastTarget.key] = prev
+          ? (prev.endsWith('\n') ? `${prev}${trimmed}` : `${prev} ${trimmed}`)
+          : trimmed;
       }
     }
   }
 
-  flushMultiline();
   if (currentListKey && currentItem) {
     data[currentListKey].push(currentItem);
   }
+
+  // Clean up any trailing newlines/quotes from multi-line values
+  const cleanStrings = (obj) => {
+    for (const k of Object.keys(obj)) {
+      if (typeof obj[k] === 'string') {
+        obj[k] = unquote(obj[k].trim());
+      } else if (Array.isArray(obj[k])) {
+        obj[k].forEach(item => { if (item && typeof item === 'object') cleanStrings(item); });
+      }
+    }
+  };
+  cleanStrings(data);
 
   return { data, content: match[2] };
 }
