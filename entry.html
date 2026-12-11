@@ -182,7 +182,8 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
-const kind=e=>['Movie','Series','Anime'].includes(e.type)?'watch':'read';
+const colName = (e.category === 'watch' || ['Movie', 'Series', 'Anime', 'Documentary'].includes(e.type)) ? 'watching' : 'reading';
+$('editLink').href = `/admin/#/collections/${colName}/entries/${encodeURIComponent(id)}`;
 const formatDates=e=>{
   const s=e.start_date||e.date,end=e.end_date;
   if(s&&end)return s===end?s:`${s} → ${end}`;
