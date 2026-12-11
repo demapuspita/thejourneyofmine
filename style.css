@@ -420,36 +420,24 @@ body.detail-page {
   border-radius: 999px;
 }
 
-.current-card {
+/* Unified Shelf Card inside Carousels (No Star Column) */
+.current-track .shelf-card {
   scroll-snap-align: start;
-  background-color: #ffffff;
-  border: 1.5px solid rgba(244, 184, 208, 0.75);
-  border-radius: 18px;
-  padding: 16px 14px 14px;
-  text-decoration: none;
-  color: var(--notion-text);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(157, 141, 241, 0.08);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-.current-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--purple);
-  box-shadow: 0 8px 20px rgba(157, 141, 241, 0.18);
-  color: var(--notion-text);
+  max-width: none;
+  margin-top: 18px;
 }
 
-.current-cover {
-  width: 118px;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(53, 50, 66, 0.15);
-  margin-bottom: 12px;
-  background-color: var(--pink-soft);
+.shelf-card.no-stars .shelf-top {
+  justify-content: center;
+}
+
+.shelf-card.no-stars .shelf-cover,
+.shelf-card.no-stars .shelf-cover-placeholder {
+  width: 74%;
+}
+
+.shelf-card .progress-wrap {
+  margin-top: 10px;
 }
 
 .current-title {
@@ -515,34 +503,4 @@ body.detail-page {
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 999px;
-}
-
-/* Cover-only card for To Be Read / Watchlist carousel */
-.tbr-card {
-  scroll-snap-align: start;
-  background-color: #ffffff;
-  border: 1.5px solid rgba(244, 184, 208, 0.75);
-  border-radius: 18px;
-  padding: 12px;
-  text-decoration: none;
-  color: var(--notion-text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(157, 141, 241, 0.08);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-.tbr-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--purple);
-  box-shadow: 0 8px 20px rgba(157, 141, 241, 0.18);
-}
-.tbr-cover {
-  width: 100%;
-  max-width: 150px;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(53, 50, 66, 0.15);
-  background-color: var(--pink-soft);
 }
