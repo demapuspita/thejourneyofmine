@@ -10,7 +10,7 @@
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 
   <script>
-    const OMDB_API_KEY = "671bb1fd"; // <-- Paste your 8-character OMDb key here
+    const OMDB_API_KEY = "671bb1fd";
 
     function setNativeValue(el, value) {
       if (!el) return;
@@ -19,6 +19,12 @@
       descriptor.set.call(el, value);
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    async function safeJson(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
     }
 
     const MediaLookupControl = createClass({
@@ -33,16 +39,14 @@
 
         try {
           if (this.state.mode === "movie") {
-            // 1. Check if user pasted an IMDb ID (e.g. tt1119644) or full IMDb link
             const imdbMatch = q.match(/tt\d{6,10}/i);
             const url = imdbMatch
               ? `https://www.omdbapi.com/?apikey=${OMDB_API_KEY}&i=${imdbMatch[0]}`
               : `https://www.omdbapi.com/?apikey=${OMDB_API_KEY}&s=${encodeURIComponent(q)}`;
 
-            const res = await fetch(url);
-            const data = await res.json();
+            const data = await safeJson(url);
 
-            if (data.Response === "True") {
+            if (data?.Response === "True") {
               const rawList = data.Search ? data.Search.slice(0, 8) : [data];
               const items = rawList.map(m => ({
                 id: m.imdbID,
@@ -53,10 +57,9 @@
               }));
               this.setState({ results: items, loading: false });
             } else {
-              this.setState({ error: "Not found on OMDb. Try pasting the IMDb ID (e.g. tt1119644) or fill Title & Image manually below.", loading: false });
+              this.setState({ error: data?.Error || "Not found on OMDb. Try pasting the IMDb ID (e.g. tt1119644).", loading: false });
             }
           } else {
-            // 2. Check if user pasted an Open Library link, Google Books link, or ISBN
             const olWorkMatch = q.match(/openlibrary\.org\/(works|books)\/(OL\d+[WM])/i);
             const gbIdMatch = q.match(/books\.google\.[^/]+\/books\?.*id=([a-zA-Z0-9_-]+)/i);
             const isbnClean = q.replace(/[-\s]/g, "");
@@ -65,90 +68,88 @@
             const items = [];
 
             if (olWorkMatch) {
-              // Direct Open Library URL lookup
-              const res = await fetch(`https://openlibrary.org/${olWorkMatch[1]}/${olWorkMatch[2]}.json`).then(r => r.json());
-              const coverId = res.covers && res.covers[0];
+              const res = await safeJson(`https://openlibrary.org/${olWorkMatch[1]}/${olWorkMatch[2]}.json`);
+              const coverId = res?.covers?.[0];
               items.push({
                 id: "ol_" + olWorkMatch[2],
-                title: res.title || "Untitled",
+                title: res?.title || "Untitled",
                 subtitle: "Open Library Link",
                 poster: coverId ? `https://covers.openlibrary.org/b/id/${coverId}-L.jpg` : "",
                 entryType: "Book"
               });
             } else if (gbIdMatch) {
-              // Direct Google Books URL lookup
-              const res = await fetch(`https://www.googleapis.com/books/v1/volumes/${gbIdMatch[1]}`).then(r => r.json());
-              const info = res.volumeInfo || {};
-              const thumb = info.imageLinks ? (info.imageLinks.thumbnail || info.imageLinks.smallThumbnail || "").replace("http://", "https://") : "";
+              const res = await safeJson(`https://www.googleapis.com/books/v1/volumes/${gbIdMatch[1]}`);
+              const info = res?.volumeInfo || {};
+              const thumb = (info.imageLinks?.thumbnail || info.imageLinks?.smallThumbnail || "").replace("http://", "https://");
               items.push({
                 id: "gb_" + gbIdMatch[1],
                 title: info.title || "Untitled",
-                subtitle: `${(info.authors && info.authors[0]) || "Unknown author"} (Google Books Link)`,
+                subtitle: `${info.authors?.[0] || "Unknown author"} (Google Books Link)`,
                 poster: thumb,
                 entryType: "Book"
               });
             } else {
-              // Search by ISBN or Title/Author across Open Library & Google Books
               const gbQuery = isIsbn ? `isbn:${isbnClean}` : q;
               const fetches = [
-                fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(isIsbn ? isbnClean : q)}&limit=5`).then(r => r.json()),
-                fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(gbQuery)}&maxResults=5`).then(r => r.json())
+                safeJson(`https://openlibrary.org/search.json?q=${encodeURIComponent(isIsbn ? isbnClean : q)}&limit=5`),
+                safeJson(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(gbQuery)}&maxResults=5`)
               ];
 
-              // Also check Open Library's direct ISBN record endpoint
               if (isIsbn) {
-                fetches.push(fetch(`https://openlibrary.org/isbn/${isbnClean}.json`).then(r => r.ok ? r.json() : null));
+                fetches.push(safeJson(`https://openlibrary.org/isbn/${isbnClean}.json`));
               }
 
               const [olRes, gbRes, olDirectRes] = await Promise.allSettled(fetches);
 
-              if (olDirectRes && olDirectRes.status === "fulfilled" && olDirectRes.value && olDirectRes.value.title) {
+              if (olDirectRes?.status === "fulfilled" && olDirectRes.value?.title) {
                 const b = olDirectRes.value;
-                const coverId = b.covers && b.covers[0];
+                const coverId = b.covers?.[0];
                 items.push({
                   id: "ol_direct_" + isbnClean,
                   title: b.title,
                   subtitle: `ISBN ${isbnClean} (Open Library Direct)`,
-                  poster: coverId ? `https://covers.openlibrary.org/b/id/${coverId}-L.jpg` : `https://covers.openlibrary.org/b/isbn/${isbnClean}-L.jpg?default=false`,
+                  poster: coverId
+                    ? `https://covers.openlibrary.org/b/id/${coverId}-L.jpg`
+                    : `https://covers.openlibrary.org/b/isbn/${isbnClean}-L.jpg?default=false`,
                   entryType: "Book"
                 });
               }
 
-              if (olRes.status === "fulfilled" && olRes.value.docs) {
+              if (olRes?.status === "fulfilled" && Array.isArray(olRes.value?.docs)) {
                 olRes.value.docs.forEach(b => {
                   items.push({
                     id: "ol_" + b.key,
                     title: b.title,
-                    subtitle: `${(b.author_name && b.author_name[0]) || "Unknown author"}${b.first_publish_year ? " · " + b.first_publish_year : ""} (Open Library)`,
+                    subtitle: `${b.author_name?.[0] || "Unknown author"}${b.first_publish_year ? " · " + b.first_publish_year : ""} (Open Library)`,
                     poster: b.cover_i ? `https://covers.openlibrary.org/b/id/${b.cover_i}-L.jpg` : "",
                     entryType: "Book"
                   });
                 });
               }
 
-              if (gbRes.status === "fulfilled" && gbRes.value.items) {
+              if (gbRes?.status === "fulfilled" && Array.isArray(gbRes.value?.items)) {
                 gbRes.value.items.forEach(g => {
                   const info = g.volumeInfo || {};
-                  const thumb = info.imageLinks ? (info.imageLinks.thumbnail || info.imageLinks.smallThumbnail || "").replace("http://", "https://") : "";
+                  const thumb = (info.imageLinks?.thumbnail || info.imageLinks?.smallThumbnail || "").replace("http://", "https://");
                   items.push({
                     id: "gb_" + g.id,
                     title: info.title || "Untitled",
-                    subtitle: `${(info.authors && info.authors[0]) || "Unknown author"}${info.publishedDate ? " · " + info.publishedDate.slice(0, 4) : ""} (Google Books)`,
+                    subtitle: `${info.authors?.[0] || "Unknown author"}${info.publishedDate ? " · " + info.publishedDate.slice(0, 4) : ""} (Google Books)`,
                     poster: thumb,
                     entryType: "Book"
                   });
                 });
               }
             }
-            }
 
             if (items.length > 0) {
               this.setState({ results: items.slice(0, 8), loading: false });
             } else {
-              this.setState({ error: "No books found. Try pasting the ISBN from Goodreads or fill Title & Image manually below.", loading: false });
+              this.setState({ error: "No books found. Try adding the author name (e.g. '86 Asato Asato') or fill Title & Image manually below.", loading: false });
             }
+          }
         } catch (err) {
-          this.setState({ error: "Search failed—you can still type Title & Cover Image URL directly below.", loading: false });
+          this.setState({ error: `Search error (${err.message}) — you can still type Title & Cover Image URL directly below.`, loading: false });
         }
       },
       selectItem(item) {
@@ -166,14 +167,14 @@
       },
       render() {
         const isMovie = this.state.mode === "movie";
-        return h("div", { style: { padding: "12px", background: "#f7f5f0", borderRadius: "8px", border: "1px solid #e0dcd3" } },
+        return h("div", { style: { padding: "12px", background: "#f7f5fc", borderRadius: "8px", border: "1px solid #d8d0f5" } },
           h("div", { style: { display: "flex", gap: "6px", marginBottom: "8px" } },
             h("button", {
               type: "button",
               onClick: () => this.setState({ mode: "movie", results: [], error: "" }),
               style: {
                 padding: "4px 10px", borderRadius: "6px", border: "1px solid #d5cfc2", cursor: "pointer",
-                background: isMovie ? "#37352f" : "#fff", color: isMovie ? "#fff" : "#37352f", fontSize: "0.82rem", fontWeight: "600"
+                background: isMovie ? "#9d8df1" : "#fff", color: isMovie ? "#fff" : "#353242", fontSize: "0.82rem", fontWeight: "600"
               }
             }, "🎬 Movies & Series"),
             h("button", {
@@ -181,14 +182,14 @@
               onClick: () => this.setState({ mode: "book", results: [], error: "" }),
               style: {
                 padding: "4px 10px", borderRadius: "6px", border: "1px solid #d5cfc2", cursor: "pointer",
-                background: !isMovie ? "#37352f" : "#fff", color: !isMovie ? "#fff" : "#37352f", fontSize: "0.82rem", fontWeight: "600"
+                background: !isMovie ? "#9d8df1" : "#fff", color: !isMovie ? "#fff" : "#353242", fontSize: "0.82rem", fontWeight: "600"
               }
             }, "📚 Books")
           ),
           h("div", { style: { display: "flex", gap: "8px" } },
             h("input", {
               type: "text",
-              placeholder: isMovie ? "Title or IMDb link/ID (e.g. tt1119644)..." : "Book title, author, or ISBN...",
+              placeholder: isMovie ? "Title or IMDb link/ID (e.g. tt1119644)..." : "Book title + author, or ISBN...",
               value: this.state.query,
               onChange: (e) => this.setState({ query: e.target.value }),
               onKeyDown: (e) => { if (e.key === "Enter") this.searchMedia(e); },
@@ -197,7 +198,7 @@
             h("button", {
               type: "button",
               onClick: this.searchMedia,
-              style: { padding: "8px 14px", background: "#2383e2", color: "#fff", border: "none", borderRadius: "6px", cursor: "pointer", fontWeight: "600" }
+              style: { padding: "8px 14px", background: "#9d8df1", color: "#fff", border: "none", borderRadius: "6px", cursor: "pointer", fontWeight: "600" }
             }, this.state.loading ? "Searching..." : "Search")
           ),
           this.state.error && h("div", { style: { color: "#c43b47", fontSize: "0.85rem", marginTop: "6px" } }, this.state.error),
