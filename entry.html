@@ -10,41 +10,43 @@
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
   :root {
-    --coral: #ff7b7b;
-    --peach: #f7c6b5;
-    --sage-bg: #e1e7b7;
-    --meadow: #b9df9c;
-    --card-surface: #fcfdf8;
-    --ink: #343a32;
-    --muted-ink: #6c7368;
+    --purple: #9d8df1;
+    --pink: #f4b8d0;
+    --pink-soft: #fcebf2;
+    --lavender-bg: #f7f5fc;
+    --daisy-yellow: #f4c430;
+    --card-surface: #ffffff;
+    --ink: #353242;
+    --muted-ink: #76718a;
   }
   body {
-    background-color: var(--sage-bg);
+    background-color: var(--lavender-bg);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .reader-surface {
     background-color: var(--card-surface);
-    border: 1px solid rgba(52, 58, 50, 0.08);
+    border: 1.5px solid rgba(244, 184, 208, 0.55);
     border-radius: 18px;
-    box-shadow: 0 4px 14px rgba(52, 58, 50, 0.06);
+    box-shadow: 0 4px 14px rgba(157, 141, 241, 0.08);
   }
   .badge-watch {
-    background-color: var(--coral);
+    background-color: var(--purple);
     color: #ffffff;
   }
   .badge-read {
-    background-color: var(--meadow);
-    color: #2c3827;
+    background-color: var(--pink);
+    color: #542d3f;
   }
   .badge-status {
-    background-color: var(--peach);
-    color: #4a352f;
+    background-color: var(--pink-soft);
+    border: 1px solid var(--pink);
+    color: #6b3e54;
   }
   .pill-control {
     background-color: var(--card-surface);
     color: var(--ink);
-    border: 1.5px solid var(--peach);
+    border: 1.5px solid var(--pink);
     border-radius: 999px;
     padding: 5px 14px;
     font-size: 0.875rem;
@@ -56,19 +58,19 @@
     transition: background-color 0.15s ease, border-color 0.15s ease;
   }
   .pill-control:hover {
-    background-color: var(--peach);
-    border-color: var(--coral);
+    background-color: var(--pink-soft);
+    border-color: var(--purple);
   }
   .note-card {
     background-color: var(--card-surface);
-    border: 1px solid rgba(52, 58, 50, 0.07);
+    border: 1.5px solid rgba(244, 184, 208, 0.55);
     border-radius: 18px;
     padding: 20px 22px 16px;
     position: relative;
-    box-shadow: 0 3px 10px rgba(52, 58, 50, 0.05);
+    box-shadow: 0 3px 10px rgba(157, 141, 241, 0.07);
   }
   .note-ribbon {
-    background-color: var(--coral);
+    background-color: var(--purple);
     color: #ffffff;
     font-weight: 600;
     font-size: 0.85rem;
@@ -78,10 +80,10 @@
     align-items: center;
     gap: 6px;
     margin-right: -28px;
-    box-shadow: 0 2px 6px rgba(255, 123, 123, 0.3);
+    box-shadow: 0 2px 6px rgba(157, 141, 241, 0.3);
   }
   .note-quote {
-    border-left: 3.5px solid var(--meadow);
+    border-left: 3.5px solid var(--pink);
     padding-left: 14px;
     line-height: 1.65;
     color: var(--ink);
@@ -99,9 +101,9 @@
     justify-content: center;
     transition: color 0.15s ease, background-color 0.15s ease;
   }
-  .icon-btn:hover { color: var(--ink); background-color: #f4ebe6; }
-  .icon-btn.liked { color: var(--coral); }
-  .icon-btn.copied { color: #4c8c3b; }
+  .icon-btn:hover { color: var(--ink); background-color: #f3effb; }
+  .icon-btn.liked { color: #e86f9c; }
+  .icon-btn.copied { color: #6b9e78; }
 
   /* Off-screen shareable quote card template */
   #share-stage {
@@ -112,8 +114,8 @@
   }
   .share-export-card {
     width: 540px;
-    background: linear-gradient(155deg, #fcfdf8 0%, #f7e6df 52%, #e8eebe 100%);
-    border: 2px solid var(--peach);
+    background: linear-gradient(155deg, #ffffff 0%, #fcebf2 52%, #efeafc 100%);
+    border: 2px solid var(--pink);
     border-radius: 24px;
     padding: 36px 38px 28px;
     color: var(--ink);
@@ -122,7 +124,7 @@
   }
   .share-export-badge {
     display: inline-block;
-    background-color: var(--coral);
+    background-color: var(--purple);
     color: #fff;
     font-size: 0.78rem;
     font-weight: 700;
@@ -133,7 +135,7 @@
     margin-bottom: 18px;
   }
   .share-export-quote {
-    border-left: 4px solid var(--meadow);
+    border-left: 4px solid var(--pink);
     padding-left: 18px;
     font-size: 1.18rem;
     line-height: 1.65;
@@ -144,7 +146,7 @@
   .share-export-source {
     font-weight: 700;
     font-size: 0.98rem;
-    color: #4f574b;
+    color: #5b5570;
     margin-bottom: 22px;
   }
   .share-export-watermark {
@@ -152,7 +154,7 @@
     align-items: center;
     justify-content: space-between;
     padding-top: 14px;
-    border-top: 1.5px solid rgba(247, 198, 181, 0.8);
+    border-top: 1.5px solid rgba(244, 184, 208, 0.8);
     font-size: 0.82rem;
     font-weight: 600;
     color: var(--muted-ink);
@@ -182,8 +184,7 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
-const colName = (e.category === 'watch' || ['Movie', 'Series', 'Anime', 'Documentary'].includes(e.type)) ? 'watching' : 'reading';
-$('editLink').href = `/admin/#/collections/${colName}/entries/${encodeURIComponent(id)}`;
+const kind=e=>e.category||(['Movie','Series','Anime','Documentary'].includes(e.type)?'watch':'read');
 const formatDates=e=>{
   const s=e.start_date||e.date,end=e.end_date;
   if(s&&end)return s===end?s:`${s} → ${end}`;
@@ -194,9 +195,6 @@ const formatDates=e=>{
 
 const params=new URLSearchParams(location.search);
 const id=params.get('id');
-if(id){
-  $('editLink').href=`/admin/#/collections/entries/entries/${encodeURIComponent(id)}`;
-}
 
 let noteFilter='All';
 let sortDesc=true;
@@ -212,6 +210,9 @@ fetch('./entries.json',{cache:'no-store'})
       box.append(el('div','alert alert-warning','Entry not found. It may have been renamed or deleted.'));
       return;
     }
+
+    const colName = kind(e) === 'watch' ? 'watching' : 'reading';
+    $('editLink').href = `/admin/#/collections/${colName}/entries/${encodeURIComponent(id)}`;
 
     document.title=`${e.title} — My Journey Log`;
 
@@ -241,14 +242,14 @@ fetch('./entries.json',{cache:'no-store'})
     const r=Math.min(5,Math.max(0,Number(e.rating)||0));
     if(r){
       const st=el('div','fs-5 mb-3',('★'.repeat(r))+('☆'.repeat(5-r)));
-      st.style.color='#ff7b7b';
+      st.style.color='var(--daisy-yellow)';
       body.append(st);
     }
 
     if(e.conclusion){
       const concl=el('div','p-3 rounded-3 mb-3');
-      concl.style.backgroundColor='rgba(247, 198, 181, 0.35)';
-      concl.style.border='1px solid #f7c6b5';
+      concl.style.backgroundColor='var(--pink-soft)';
+      concl.style.border='1px solid var(--pink)';
       concl.append(el('div','fw-bold small text-uppercase mb-1','Conclusion'));
       const cText=el('div','mb-0',e.conclusion);
       cText.style.whiteSpace='pre-wrap';
@@ -273,7 +274,7 @@ fetch('./entries.json',{cache:'no-store'})
     const notesSection=el('section','mt-4');
 
     const titleEl=el('h2','h4 fw-bold pb-2 mb-2','Notes');
-    titleEl.style.borderBottom='2px solid rgba(52, 58, 50, 0.14)';
+    titleEl.style.borderBottom='1.5px solid rgba(157, 141, 241, 0.25)';
     notesSection.append(titleEl);
 
     const countEl=el('div','small fw-semibold mb-3');
@@ -283,7 +284,7 @@ fetch('./entries.json',{cache:'no-store'})
     const types=['All',...new Set(rawNotes.map(n=>n.note_type).filter(Boolean))];
 
     const filterRow=el('div','d-flex align-items-center gap-2 mb-2');
-    filterRow.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="#6c7368"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></svg>`;
+    filterRow.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="#76718a"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></svg>`;
     const filterBtn=el('button','pill-control','Note type: All');
     filterBtn.type='button';
     filterBtn.onclick=()=>{
@@ -296,7 +297,7 @@ fetch('./entries.json',{cache:'no-store'})
     notesSection.append(filterRow);
 
     const sortRow=el('div','d-flex align-items-center gap-2 mb-3');
-    sortRow.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c7368" stroke-width="2"><path d="M3 6h13M3 12h9M3 18h5M17 4v16m0 0l-4-4m4 4l4-4"/></svg>`;
+    sortRow.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#76718a" stroke-width="2"><path d="M3 6h13M3 12h9M3 18h5M17 4v16m0 0l-4-4m4 4l4-4"/></svg>`;
     const sortBtn=el('button','pill-control','Created ▼');
     sortBtn.type='button';
     sortBtn.onclick=()=>{
