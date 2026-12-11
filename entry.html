@@ -9,20 +9,42 @@
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
+  :root {
+    --coral: #ff7b7b;
+    --peach: #f7c6b5;
+    --sage-bg: #e1e7b7;
+    --meadow: #b9df9c;
+    --card-surface: #fcfdf8;
+    --ink: #343a32;
+    --muted-ink: #6c7368;
+  }
   body {
-    background-color: #f6f0e4;
-    color: #3f3a34;
+    background-color: var(--sage-bg);
+    color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .reader-surface {
-    background-color: #fbf8f1;
-    border-radius: 16px;
-    box-shadow: 0 2px 10px rgba(63, 58, 52, 0.05);
+    background-color: var(--card-surface);
+    border: 1px solid rgba(52, 58, 50, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(52, 58, 50, 0.06);
+  }
+  .badge-watch {
+    background-color: var(--coral);
+    color: #ffffff;
+  }
+  .badge-read {
+    background-color: var(--meadow);
+    color: #2c3827;
+  }
+  .badge-status {
+    background-color: var(--peach);
+    color: #4a352f;
   }
   .pill-control {
-    background-color: #e8e0d2;
-    color: #5c5349;
-    border: none;
+    background-color: var(--card-surface);
+    color: var(--ink);
+    border: 1.5px solid var(--peach);
     border-radius: 999px;
     padding: 5px 14px;
     font-size: 0.875rem;
@@ -31,40 +53,45 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
-  .pill-control:hover { background-color: #dfd5c5; }
+  .pill-control:hover {
+    background-color: var(--peach);
+    border-color: var(--coral);
+  }
   .note-card {
-    background-color: #fbf8f1;
-    border-radius: 16px;
+    background-color: var(--card-surface);
+    border: 1px solid rgba(52, 58, 50, 0.07);
+    border-radius: 18px;
     padding: 20px 22px 16px;
     position: relative;
-    box-shadow: 0 2px 8px rgba(63, 58, 52, 0.04);
+    box-shadow: 0 3px 10px rgba(52, 58, 50, 0.05);
   }
   .note-ribbon {
-    background-color: #77b5e5;
+    background-color: var(--coral);
     color: #ffffff;
     font-weight: 600;
     font-size: 0.85rem;
     padding: 6px 16px 6px 14px;
-    border-radius: 2px 0 0 2px;
+    border-radius: 6px 0 0 6px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     margin-right: -28px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 6px rgba(255, 123, 123, 0.3);
   }
   .note-quote {
-    border-left: 3.5px solid #cfcac2;
+    border-left: 3.5px solid var(--meadow);
     padding-left: 14px;
     line-height: 1.65;
-    color: #2f2b26;
+    color: var(--ink);
   }
   .note-quote p:last-child { margin-bottom: 0; }
   .icon-btn {
     background: transparent;
     border: none;
-    color: #8c8276;
-    padding: 4px 6px;
+    color: var(--muted-ink);
+    padding: 5px 7px;
     border-radius: 8px;
     cursor: pointer;
     display: inline-flex;
@@ -72,9 +99,10 @@
     justify-content: center;
     transition: color 0.15s ease, background-color 0.15s ease;
   }
-  .icon-btn:hover { color: #3f3a34; background-color: #efe8da; }
-  .icon-btn.liked { color: #d9534f; }
-  .icon-btn.copied { color: #2e7d32; }
+  .icon-btn:hover { color: var(--ink); background-color: #f4ebe6; }
+  .icon-btn.liked { color: var(--coral); }
+  .icon-btn.copied { color: #4c8c3b; }
+
   /* Off-screen shareable quote card template */
   #share-stage {
     position: fixed;
@@ -84,39 +112,39 @@
   }
   .share-export-card {
     width: 540px;
-    background: linear-gradient(160deg, #fbf8f1 0%, #f3ecde 100%);
-    border: 1px solid #e5dccb;
+    background: linear-gradient(155deg, #fcfdf8 0%, #f7e6df 52%, #e8eebe 100%);
+    border: 2px solid var(--peach);
     border-radius: 24px;
     padding: 36px 38px 28px;
-    color: #2f2b26;
+    color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     box-sizing: border-box;
   }
   .share-export-badge {
     display: inline-block;
-    background-color: #77b5e5;
+    background-color: var(--coral);
     color: #fff;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    padding: 4px 12px;
+    padding: 4px 13px;
     border-radius: 999px;
     margin-bottom: 18px;
   }
   .share-export-quote {
-    border-left: 4px solid #d49b35;
+    border-left: 4px solid var(--meadow);
     padding-left: 18px;
     font-size: 1.18rem;
     line-height: 1.65;
-    color: #2f2b26;
+    color: var(--ink);
     margin-bottom: 24px;
   }
   .share-export-quote p:last-child { margin-bottom: 0; }
   .share-export-source {
     font-weight: 700;
     font-size: 0.98rem;
-    color: #5c5349;
+    color: #4f574b;
     margin-bottom: 22px;
   }
   .share-export-watermark {
@@ -124,16 +152,16 @@
     align-items: center;
     justify-content: space-between;
     padding-top: 14px;
-    border-top: 1px solid #e3dac9;
+    border-top: 1.5px solid rgba(247, 198, 181, 0.8);
     font-size: 0.82rem;
     font-weight: 600;
-    color: #8c8276;
+    color: var(--muted-ink);
   }
   .share-watermark-brand {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    color: #6e655b;
+    color: var(--ink);
   }
 </style>
 </head>
@@ -199,9 +227,9 @@ fetch('./entries.json',{cache:'no-store'})
 
     const body=el('div','p-4');
     const meta=el('div','d-flex flex-wrap align-items-center gap-2 small mb-2');
-    meta.style.color='#8c8276';
-    meta.append(el('span','badge '+(kind(e)==='watch'?'text-bg-danger':'text-bg-primary'),e.type||'Log'));
-    if(e.status)meta.append(el('span','badge text-bg-secondary',e.status));
+    meta.style.color='var(--muted-ink)';
+    meta.append(el('span','badge '+(kind(e)==='watch'?'badge-watch':'badge-read'),e.type||'Log'));
+    if(e.status)meta.append(el('span','badge badge-status',e.status));
     if(e.progress)meta.append(el('span','','· '+e.progress));
     const dateLabel=formatDates(e);
     if(dateLabel)meta.append(el('span','','· '+dateLabel));
@@ -212,13 +240,14 @@ fetch('./entries.json',{cache:'no-store'})
     const r=Math.min(5,Math.max(0,Number(e.rating)||0));
     if(r){
       const st=el('div','fs-5 mb-3',('★'.repeat(r))+('☆'.repeat(5-r)));
-      st.style.color='#d49b35';
+      st.style.color='#ff7b7b';
       body.append(st);
     }
 
     if(e.conclusion){
       const concl=el('div','p-3 rounded-3 mb-3');
-      concl.style.backgroundColor='#efe8da';
+      concl.style.backgroundColor='rgba(247, 198, 181, 0.35)';
+      concl.style.border='1px solid #f7c6b5';
       concl.append(el('div','fw-bold small text-uppercase mb-1','Conclusion'));
       const cText=el('div','mb-0',e.conclusion);
       cText.style.whiteSpace='pre-wrap';
@@ -228,7 +257,7 @@ fetch('./entries.json',{cache:'no-store'})
 
     if(e.notes){
       const revTitle=el('div','fw-bold small text-uppercase mb-1','Review');
-      revTitle.style.color='#8c8276';
+      revTitle.style.color='var(--muted-ink)';
       const rev=el('div','mb-0',e.notes);
       rev.style.whiteSpace='pre-wrap';
       rev.style.lineHeight='1.65';
@@ -243,17 +272,17 @@ fetch('./entries.json',{cache:'no-store'})
     const notesSection=el('section','mt-4');
 
     const titleEl=el('h2','h4 fw-bold pb-2 mb-2','Notes');
-    titleEl.style.borderBottom='1.5px solid #d5cdc0';
+    titleEl.style.borderBottom='2px solid rgba(52, 58, 50, 0.14)';
     notesSection.append(titleEl);
 
     const countEl=el('div','small fw-semibold mb-3');
-    countEl.style.color='#8c8276';
+    countEl.style.color='var(--muted-ink)';
     notesSection.append(countEl);
 
     const types=['All',...new Set(rawNotes.map(n=>n.note_type).filter(Boolean))];
 
     const filterRow=el('div','d-flex align-items-center gap-2 mb-2');
-    filterRow.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="#7a7065"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></svg>`;
+    filterRow.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="#6c7368"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></svg>`;
     const filterBtn=el('button','pill-control','Note type: All');
     filterBtn.type='button';
     filterBtn.onclick=()=>{
@@ -266,7 +295,7 @@ fetch('./entries.json',{cache:'no-store'})
     notesSection.append(filterRow);
 
     const sortRow=el('div','d-flex align-items-center gap-2 mb-3');
-    sortRow.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a7065" stroke-width="2"><path d="M3 6h13M3 12h9M3 18h5M17 4v16m0 0l-4-4m4 4l4-4"/></svg>`;
+    sortRow.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c7368" stroke-width="2"><path d="M3 6h13M3 12h9M3 18h5M17 4v16m0 0l-4-4m4 4l4-4"/></svg>`;
     const sortBtn=el('button','pill-control','Created ▼');
     sortBtn.type='button';
     sortBtn.onclick=()=>{
@@ -333,7 +362,7 @@ fetch('./entries.json',{cache:'no-store'})
 
       if(!list.length){
         const empty=el('div','note-card text-center small');
-        empty.style.color='#8c8276';
+        empty.style.color='var(--muted-ink)';
         empty.textContent='No notes added yet. Add quotes or highlights under "Notes & Highlights" in Edit in CMS.';
         cardsContainer.append(empty);
         return;
@@ -351,7 +380,7 @@ fetch('./entries.json',{cache:'no-store'})
 
         // Date & Page/Episode row
         const subMeta=el('div','d-flex justify-content-between align-items-center small fw-semibold mb-3');
-        subMeta.style.color='#948a7e';
+        subMeta.style.color='var(--muted-ink)';
         subMeta.append(
           el('span','',item.created_at||''),
           el('span','',item.location||'')
