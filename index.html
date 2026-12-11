@@ -3,308 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Entry Details — My Journey Log</title>
+<title>The Journey of Mine</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23fff8e7' stroke='%23d4c29a' stroke-width='1.5'%3E%3Cellipse cx='32' cy='14' rx='6' ry='12'/%3E%3Cellipse cx='32' cy='50' rx='6' ry='12'/%3E%3Cellipse cx='14' cy='32' rx='12' ry='6'/%3E%3Cellipse cx='50' cy='32' rx='12' ry='6'/%3E%3Cellipse cx='19.3' cy='19.3' rx='6' ry='12' transform='rotate(-45 19.3 19.3)'/%3E%3Cellipse cx='44.7' cy='44.7' rx='6' ry='12' transform='rotate(-45 44.7 44.7)'/%3E%3Cellipse cx='44.7' cy='19.3' rx='6' ry='12' transform='rotate(45 44.7 19.3)'/%3E%3Cellipse cx='19.3' cy='44.7' rx='6' ry='12' transform='rotate(45 19.3 44.7)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f4c430'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<style>
-  body {
-    background-color: #f6f0e4;
-    color: #3f3a34;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  .reader-surface {
-    background-color: #fbf8f1;
-    border-radius: 16px;
-    box-shadow: 0 2px 10px rgba(63, 58, 52, 0.05);
-  }
-  .pill-control {
-    background-color: #e8e0d2;
-    color: #5c5349;
-    border: none;
-    border-radius: 999px;
-    padding: 5px 14px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .pill-control:hover { background-color: #dfd5c5; }
-  .note-card {
-    background-color: #fbf8f1;
-    border-radius: 16px;
-    padding: 20px 22px 16px;
-    position: relative;
-    box-shadow: 0 2px 8px rgba(63, 58, 52, 0.04);
-  }
-  .note-ribbon {
-    background-color: #77b5e5;
-    color: #ffffff;
-    font-weight: 600;
-    font-size: 0.85rem;
-    padding: 6px 16px 6px 14px;
-    border-radius: 2px 0 0 2px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-right: -28px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-  }
-  .note-quote {
-    border-left: 3.5px solid #cfcac2;
-    padding-left: 14px;
-    line-height: 1.65;
-    color: #2f2b26;
-  }
-  .note-quote p:last-child { margin-bottom: 0; }
-  .icon-btn {
-    background: transparent;
-    border: none;
-    color: #8c8276;
-    padding: 4px 6px;
-    border-radius: 8px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.15s ease, background-color 0.15s ease;
-  }
-  .icon-btn:hover { color: #3f3a34; background-color: #efe8da; }
-  .icon-btn.liked { color: #d9534f; }
-  .icon-btn.copied { color: #2e7d32; }
-</style>
+<link rel="stylesheet" href="style.css">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
-<body>
+<body class="landing-page">
 
-<div class="container py-4" style="max-width: 680px;">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <a href="./" class="pill-control text-decoration-none">← Back to log</a>
-    <a id="editLink" href="/admin/" class="pill-control text-decoration-none">Edit in CMS</a>
+<!-- Full-Width Cover Banner -->
+<header class="notion-cover">
+  <img src="images/banner.jpg" alt="Library cover banner" onerror="this.style.display='none'">
+  <div class="notion-cover-actions">
+    <a href="/admin/">Manage CMS</a>
+  </div>
+</header>
+
+<div class="container pb-5" style="max-width: 1060px;">
+  <div class="notion-icon-wrap">
+    <div class="notion-book-icon" aria-hidden="true">
+      <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+        <g fill="#fffdf7" stroke="#d4c29a" stroke-width="1.5">
+          <ellipse cx="32" cy="14" rx="6" ry="12"/>
+          <ellipse cx="32" cy="50" rx="6" ry="12"/>
+          <ellipse cx="14" cy="32" rx="12" ry="6"/>
+          <ellipse cx="50" cy="32" rx="12" ry="6"/>
+          <ellipse cx="19.3" cy="19.3" rx="6" ry="12" transform="rotate(-45 19.3 19.3)"/>
+          <ellipse cx="44.7" cy="44.7" rx="6" ry="12" transform="rotate(-45 44.7 44.7)"/>
+          <ellipse cx="44.7" cy="19.3" rx="6" ry="12" transform="rotate(45 44.7 19.3)"/>
+          <ellipse cx="19.3" cy="44.7" rx="6" ry="12" transform="rotate(45 19.3 44.7)"/>
+        </g>  
+        <circle cx="32" cy="32" r="10" fill="#f4c430"/>
+      </svg>
+    </div>
+  </div>
+  <!-- Page Title & Quote -->
+  <h1 class="notion-title mb-2 pt-2">The Journey of Mine . *. ⋆ ﾟ ༘ ♡ ⋆. ﾟ</h1>
+  <p class="notion-quote mb-4 pt-1">A book is a dream that you hold in your hand. – Neil Gaiman.</p>
+
+  <!-- Highlighted Journey Header -->
+  <div class="mb-3">
+    <span class="notion-banner-tag">*:･ﾟ✧*:･ﾟ 2026 Reading &amp; Watching Journey *:･ﾟ✧*:･ﾟ</span>
   </div>
 
-  <div id="content"><div class="alert alert-secondary">Loading entry…</div></div>
+  <!-- Subtle Inline Stats -->
+  <div class="d-flex flex-wrap gap-4 mb-3 small" style="color: var(--notion-muted);" id="stats"></div>
+
+  <!-- Notion-Style Filter & Action Bar -->
+  <div class="notion-toolbar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div class="d-flex flex-wrap align-items-center gap-1">
+      <button type="button" class="notion-tab active" data-f="all" aria-pressed="true">📖 All Entries</button>
+      <button type="button" class="notion-tab" data-f="read" aria-pressed="false">📚 Reading</button>
+      <button type="button" class="notion-tab" data-f="watch" aria-pressed="false">🎬 Watching</button>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <select class="notion-select" id="fstatus" aria-label="Filter by status">
+        <option value="">Any status</option>
+        <option>Planned</option>
+        <option>In progress</option>
+        <option>Finished</option>
+        <option>Dropped</option>
+      </select>
+      <input class="notion-input" id="search" type="search" placeholder="Search..." aria-label="Search entries">
+      <a href="/admin/#/collections/entries/new" class="notion-new-btn">New ▾</a>
+    </div>
+  </div>
+
+  <div id="list"><div class="alert alert-light border">Loading your library…</div></div>
 </div>
 
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
+let entries=[],filter='all';
 const kind=e=>['Movie','Series','Anime'].includes(e.type)?'watch':'read';
-const formatDates=e=>{
-  const s=e.start_date||e.date,end=e.end_date;
-  if(s&&end)return s===end?s:`${s} → ${end}`;
-  if(s)return `Started ${s}`;
-  if(end)return `Finished ${end}`;
-  return '';
-};
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
 
-const params=new URLSearchParams(location.search);
-const id=params.get('id');
-if(id){
-  $('editLink').href=`/admin/#/collections/entries/entries/${encodeURIComponent(id)}`;
+function render(){
+  const n=f=>entries.filter(f).length;
+  $('stats').replaceChildren(...[
+    ['books finished',n(e=>kind(e)==='read'&&e.status==='Finished')],
+    ['watched',n(e=>kind(e)==='watch'&&e.status==='Finished')],
+    ['in progress',n(e=>e.status==='In progress')],
+    ['planned',n(e=>e.status==='Planned')]
+  ].map(([l,v])=>{
+    const d=el('div');
+    const num=el('strong','',v+' ');
+    num.style.color='var(--notion-text)';
+    d.append(num,l);
+    return d;
+  }));
+
+  const getPrimaryDate=e=>e.end_date||e.start_date||e.date||'';
+  const formatDates=e=>{
+    const s=e.start_date||e.date,end=e.end_date;
+    if(s&&end)return s===end?s:`${s} → ${end}`;
+    if(s)return `Started ${s}`;
+    if(end)return `Finished ${end}`;
+    return '';
+  };
+
+  const q=$('search').value.trim().toLowerCase(),s=$('fstatus').value;
+  const shown=entries
+    .filter(e=>(filter==='all'||kind(e)===filter)&&(!s||e.status===s)&&(!q||((e.title||'')+' '+(e.notes||'')).toLowerCase().includes(q)))
+    .sort((a,b)=>getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
+
+  const list=$('list');list.replaceChildren();
+  if(!shown.length){
+    list.append(el('div','alert alert-light border',entries.length?'Nothing matches these filters.':'No entries yet. Click New to add one!'));
+    return;
+  }
+
+  let month=null,grid=null;
+  for(const e of shown){
+    const d=getPrimaryDate(e);
+    const m=d?new Date(d+'T00:00').toLocaleDateString('en',{month:'long',year:'numeric'}):'No date';
+    if(m!==month){
+      month=m;
+      const h=el('h2','h6 fw-semibold mt-4 mb-3',m);
+      h.style.color='var(--notion-muted)';
+      list.append(h);
+      grid=el('div','grid text-center grid-cols-4');
+      list.append(grid);
+    }
+
+    const c=el('a','shelf-card');
+    c.href=`entry.html?id=${encodeURIComponent(e.id)}`;
+
+    // Top row: protruding 2:3 cover + vertical 5-star column on the right
+    const top=el('div','shelf-top');
+
+    if(e.image){
+      const img=el('img','shelf-cover');
+      img.src=e.image;
+      img.alt=e.title||'Cover image';
+      img.loading='lazy';
+      top.append(img);
+    } else {
+      top.append(el('div','shelf-cover-placeholder',e.title||'No Cover'));
+    }
+
+    const r=Math.min(5,Math.max(0,Number(e.rating)||0));
+    const starsCol=el('div','shelf-stars');
+    starsCol.setAttribute('aria-label',`${r} out of 5`);
+    for(let i=1;i<=5;i++){
+      const sIcon=el('span',i<=r?'shelf-star-filled':'shelf-star-empty',i<=r?'★':'☆');
+      starsCol.append(sIcon);
+    }
+    top.append(starsCol);
+
+    // Bottom centered single-line title
+    const titleEl=el('div','shelf-title',e.title);
+    titleEl.title=e.title||'';
+
+    c.append(top,titleEl);
+    grid.append(c);
+  }
 }
 
-let noteFilter='All';
-let sortDesc=true;
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll('[data-f]').forEach(x=>(x.setAttribute('aria-pressed',x===b),x.classList.toggle('active',x===b)));
+  render();
+});
+$('search').oninput=$('fstatus').onchange=render;
+
+if(window.netlifyIdentity){
+  window.netlifyIdentity.on("init",user=>{
+    if(!user){
+      window.netlifyIdentity.on("login",()=>{document.location.href="/admin/"});
+    }
+  });
+}
 
 fetch('./entries.json',{cache:'no-store'})
   .then(r=>r.ok?r.json():[])
-  .then(entries=>{
-    const e=entries.find(item=>item.id===id);
-    const box=$('content');
-    box.replaceChildren();
-
-    if(!e){
-      box.append(el('div','alert alert-warning','Entry not found. It may have been renamed or deleted.'));
-      return;
-    }
-
-    document.title=`${e.title} — My Journey Log`;
-
-    // 1. Header / Overview Card
-    const headerCard=el('article','reader-surface overflow-hidden mb-4');
-    if(e.image){
-      const img=el('img','w-100');
-      img.src=e.image;
-      img.alt=e.title||'Cover image';
-      img.style.maxHeight='360px';
-      img.style.objectFit='cover';
-      headerCard.append(img);
-    }
-
-    const body=el('div','p-4');
-    const meta=el('div','d-flex flex-wrap align-items-center gap-2 small mb-2');
-    meta.style.color='#8c8276';
-    meta.append(el('span','badge '+(kind(e)==='watch'?'text-bg-danger':'text-bg-primary'),e.type||'Log'));
-    if(e.status)meta.append(el('span','badge text-bg-secondary',e.status));
-    if(e.progress)meta.append(el('span','','· '+e.progress));
-    const dateLabel=formatDates(e);
-    if(dateLabel)meta.append(el('span','','· '+dateLabel));
-    body.append(meta);
-
-    body.append(el('h1','h3 fw-bold mb-2',e.title));
-
-    const r=Math.min(5,Math.max(0,Number(e.rating)||0));
-    if(r){
-      const st=el('div','fs-5 mb-3',('★'.repeat(r))+('☆'.repeat(5-r)));
-      st.style.color='#d49b35';
-      body.append(st);
-    }
-
-    if(e.conclusion){
-      const concl=el('div','p-3 rounded-3 mb-3');
-      concl.style.backgroundColor='#efe8da';
-      concl.append(el('div','fw-bold small text-uppercase mb-1','Conclusion'));
-      const cText=el('div','mb-0',e.conclusion);
-      cText.style.whiteSpace='pre-wrap';
-      concl.append(cText);
-      body.append(concl);
-    }
-
-    if(e.notes){
-      const revTitle=el('div','fw-bold small text-uppercase mb-1','Review');
-      revTitle.style.color='#8c8276';
-      const rev=el('div','mb-0',e.notes);
-      rev.style.whiteSpace='pre-wrap';
-      rev.style.lineHeight='1.65';
-      body.append(revTitle,rev);
-    }
-
-    headerCard.append(body);
-    box.append(headerCard);
-
-    // 2. Notes Section
-    const rawNotes=Array.isArray(e.notes_list)?e.notes_list:[];
-    const notesSection=el('section','mt-4');
-
-    const titleEl=el('h2','h4 fw-bold pb-2 mb-2','Notes');
-    titleEl.style.borderBottom='1.5px solid #d5cdc0';
-    notesSection.append(titleEl);
-
-    const countEl=el('div','small fw-semibold mb-3');
-    countEl.style.color='#8c8276';
-    notesSection.append(countEl);
-
-    const types=['All',...new Set(rawNotes.map(n=>n.note_type).filter(Boolean))];
-
-    const filterRow=el('div','d-flex align-items-center gap-2 mb-2');
-    filterRow.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="#7a7065"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></svg>`;
-    const filterBtn=el('button','pill-control','Note type: All');
-    filterBtn.type='button';
-    filterBtn.onclick=()=>{
-      const idx=types.indexOf(noteFilter);
-      noteFilter=types[(idx+1)%types.length];
-      filterBtn.textContent=`Note type: ${noteFilter}`;
-      renderNotes();
-    };
-    filterRow.append(filterBtn);
-    notesSection.append(filterRow);
-
-    const sortRow=el('div','d-flex align-items-center gap-2 mb-3');
-    sortRow.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a7065" stroke-width="2"><path d="M3 6h13M3 12h9M3 18h5M17 4v16m0 0l-4-4m4 4l4-4"/></svg>`;
-    const sortBtn=el('button','pill-control','Created ▼');
-    sortBtn.type='button';
-    sortBtn.onclick=()=>{
-      sortDesc=!sortDesc;
-      sortBtn.textContent=sortDesc?'Created ▼':'Created ▲';
-      renderNotes();
-    };
-    sortRow.append(sortBtn);
-    notesSection.append(sortRow);
-
-    const cardsContainer=el('div','d-flex flex-column gap-3');
-    notesSection.append(cardsContainer);
-    box.append(notesSection);
-
-    function renderNotes(){
-      let list=rawNotes.filter(n=>noteFilter==='All'||n.note_type===noteFilter);
-      if(!sortDesc)list=[...list].reverse();
-
-      countEl.textContent=`${list.length} ${list.length===1?'note':'notes'}`;
-      cardsContainer.replaceChildren();
-
-      if(!list.length){
-        const empty=el('div','note-card text-center small');
-        empty.style.color='#8c8276';
-        empty.textContent='No notes added yet. Add quotes or highlights under "Notes & Highlights" in Edit in CMS.';
-        cardsContainer.append(empty);
-        return;
-      }
-
-      list.forEach((item,idx)=>{
-        const card=el('div','note-card');
-
-        // Top-right ribbon badge
-        const ribbonWrap=el('div','d-flex justify-content-end mb-2');
-        const ribbon=el('div','note-ribbon');
-        ribbon.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span>${item.note_type||'Review'}</span>`;
-        ribbonWrap.append(ribbon);
-        card.append(ribbonWrap);
-
-        // Date & Page/Episode row
-        const subMeta=el('div','d-flex justify-content-between align-items-center small fw-semibold mb-3');
-        subMeta.style.color='#948a7e';
-        subMeta.append(
-          el('span','',item.created_at||''),
-          el('span','',item.location||'')
-        );
-        card.append(subMeta);
-
-        // Rich Markdown Quote/Note block
-        if(item.quote){
-          const qDiv=el('div','note-quote mb-3');
-          if(item.note_type==='Quote')qDiv.style.fontStyle='italic';
-          qDiv.innerHTML=window.marked?marked.parse(item.quote):item.quote;
-          card.append(qDiv);
-        }
-
-        // Bottom action bar (check, heart, copy)
-        const actions=el('div','d-flex align-items-center justify-content-between pt-2');
-        const leftIcons=el('div','d-flex align-items-center gap-3');
-
-        const checkBtn=el('button','icon-btn');
-        checkBtn.type='button';
-        checkBtn.title='Reviewed';
-        checkBtn.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>`;
-
-        const heartBtn=el('button','icon-btn');
-        heartBtn.type='button';
-        heartBtn.title='Favorite';
-        heartBtn.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
-        const favKey=`fav_${e.id}_${idx}`;
-        if(localStorage.getItem(favKey))heartBtn.classList.add('liked');
-        heartBtn.onclick=()=>{
-          const liked=heartBtn.classList.toggle('liked');
-          if(liked)localStorage.setItem(favKey,'1');
-          else localStorage.removeItem(favKey);
-        };
-
-        const copyBtn=el('button','icon-btn');
-        copyBtn.type='button';
-        copyBtn.title='Copy note';
-        copyBtn.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
-        copyBtn.onclick=()=>{
-          navigator.clipboard?.writeText(item.quote||'');
-          copyBtn.classList.add('copied');
-          setTimeout(()=>copyBtn.classList.remove('copied'),1200);
-        };
-
-        leftIcons.append(checkBtn,heartBtn,copyBtn);
-        actions.append(leftIcons);
-        card.append(actions);
-
-        cardsContainer.append(card);
-      });
-    }
-
-    renderNotes();
-  })
-  .catch(()=>{
-    $('content').replaceChildren(el('div','alert alert-danger','Could not load entry details.'));
-  });
+  .then(data=>{entries=Array.isArray(data)?data:[];render()})
+  .catch(()=>{entries=[];render()});
 })();
 </script>
 </body>
-</html>
+</html> 
