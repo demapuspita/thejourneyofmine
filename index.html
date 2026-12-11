@@ -37,6 +37,7 @@
       </svg>
     </div>
   </div>
+
   <!-- Page Title & Quote -->
   <h1 class="notion-title mb-2 pt-2">The Journey of Mine . *. ⋆ ﾟ ༘ ♡ ⋆. ﾟ</h1>
   <p class="notion-quote mb-4 pt-1">A book is a dream that you hold in your hand. – Neil Gaiman.</p>
@@ -50,7 +51,7 @@
   <div class="d-flex flex-wrap gap-4 mb-3 small" style="color: var(--notion-muted);" id="stats"></div>
 
   <!-- Notion-Style Filter & Action Bar -->
-  <div class="notion-toolbar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div class="notion-toolbar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div class="d-flex flex-wrap align-items-center gap-1">
       <button type="button" class="notion-tab active" data-f="read" aria-pressed="true">📚 Reading</button>
       <button type="button" class="notion-tab" data-f="watch" aria-pressed="false">🎬 Watching</button>
@@ -79,13 +80,76 @@ let entries=[],filter='read';
 const kind=e=>['Movie','Series','Anime'].includes(e.type)?'watch':'read';
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
 
+// Parse progress strings like "50%", "120/240", or fallback to 15%
+function parseProgress(p) {
+  if (!p) return { pct: 15, label: 'In progress' };
+  const str = String(p).trim();
+  const pctMatch = str.match(/(\d+(?:\.\d+)?)\s*%/);
+  if (pctMatch) {
+    const val = Math.min(100, Math.max(0, Math.round(Number(pctMatch[1]))));
+    return { pct: val, label: `${val}%` };
+  }
+  const fracMatch = str.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+  if (fracMatch && Number(fracMatch[2]) > 0) {
+    const val = Math.min(100, Math.max(0, Math.round((Number(fracMatch[1]) / Number(fracMatch[2])) * 100)));
+    return { pct: val, label: `${val}%` };
+  }
+  return { pct: 25, label: str };
+}
+
+function makeShelfCard(e) {
+  const c = el('a', 'shelf-card');
+  c.href = `entry.html?id=${encodeURIComponent(e.id)}`;
+
+  const top = el('div', 'shelf-top');
+  if (e.image) {
+    const img = el('img', 'shelf-cover');
+    img.src = e.image;
+    img.alt = e.title || 'Cover image';
+    img.loading = 'lazy';
+    top.append(img);
+  } else {
+    top.append(el('div', 'shelf-cover-placeholder', e.title || 'No Cover'));
+  }
+
+  const r = Math.min(5, Math.max(0, Number(e.rating) || 0));
+  const starsCol = el('div', 'shelf-stars');
+  starsCol.setAttribute('aria-label', `${r} out of 5`);
+  for (let i = 1; i <= 5; i++) {
+    starsCol.append(el('span', i <= r ? 'shelf-star-filled' : 'shelf-star-empty', i <= r ? '★' : '☆'));
+  }
+  top.append(starsCol);
+
+  const titleEl = el('div', 'shelf-title', e.title);
+  titleEl.title = e.title || '';
+
+  c.append(top, titleEl);
+  return c;
+}
+
+function makeNavArrows(onPrev, onNext) {
+  const wrap = el('div', 'd-flex align-items-center gap-2');
+  const prev = el('button', 'carousel-nav-btn');
+  prev.type = 'button';
+  prev.ariaLabel = 'Previous';
+  prev.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>`;
+  prev.onclick = onPrev;
+
+  const next = el('button', 'carousel-nav-btn');
+  next.type = 'button';
+  next.ariaLabel = 'Next';
+  next.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>`;
+  next.onclick = onNext;
+
+  wrap.append(prev, next);
+  return wrap;
+}
+
 function render(){
-  // Update banner header to match active tab
   $('journeyBanner').textContent = filter === 'read'
     ? '*:･ﾟ✧*:･ﾟ 2026 Reading Journey *:･ﾟ✧*:･ﾟ'
     : '*:･ﾟ✧*:･ﾟ 2026 Watching Journey *:･ﾟ✧*:･ﾟ';
 
-  // Calculate stats only for the active section (Reading OR Watching)
   const scoped = entries.filter(e => kind(e) === filter);
   const countStatus = st => scoped.filter(e => e.status === st).length;
 
@@ -109,66 +173,157 @@ function render(){
     return d;
   }));
 
-  const getPrimaryDate=e=>e.end_date||e.start_date||e.date||'';
+  const getPrimaryDate = e => e.end_date || e.start_date || e.date || '';
+  const q = $('search').value.trim().toLowerCase();
+  const s = $('fstatus').value;
+  const list = $('list');
+  list.replaceChildren();
 
-  const q=$('search').value.trim().toLowerCase(),s=$('fstatus').value;
-  const shown=scoped
-    .filter(e=>(!s||e.status===s)&&(!q||((e.title||'')+' '+(e.notes||'')).toLowerCase().includes(q)))
-    .sort((a,b)=>getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
+  // If user is searching or filtering by a specific status, show clean filtered grid
+  if (q || s) {
+    const shown = scoped
+      .filter(e => (!s || e.status === s) && (!q || ((e.title || '') + ' ' + (e.notes || '')).toLowerCase().includes(q)))
+      .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
 
-  const list=$('list');list.replaceChildren();
-  if(!shown.length){
-    const emptyMsg = scoped.length
-      ? 'Nothing matches these filters.'
-      : `No ${filter === 'read' ? 'books' : 'movies or series'} logged yet. Click New to add one!`;
-    list.append(el('div','alert alert-light border',emptyMsg));
+    if (!shown.length) {
+      list.append(el('div', 'alert alert-light border', 'Nothing matches these filters.'));
+      return;
+    }
+    const grid = el('div', 'grid text-center grid-cols-4');
+    shown.forEach(e => grid.append(makeShelfCard(e)));
+    list.append(grid);
     return;
   }
 
-  let month=null,grid=null;
-  for(const e of shown){
-    const d=getPrimaryDate(e);
-    const m=d?new Date(d+'T00:00').toLocaleDateString('en',{month:'long',year:'numeric'}):'No date';
-    if(m!==month){
-      month=m;
-      const h=el('h2','h6 fw-semibold mt-4 mb-3',m);
-      h.style.color='var(--notion-muted)';
-      list.append(h);
-      grid=el('div','grid text-center grid-cols-4');
-      list.append(grid);
+  if (!scoped.length) {
+    const emptyMsg = `No ${filter === 'read' ? 'books' : 'movies or series'} logged yet. Click New to add one!`;
+    list.append(el('div', 'alert alert-light border', emptyMsg));
+    return;
+  }
+
+  // =========================================================
+  // SECTION 1: Current Read / Currently Watching (3-Card Carousel)
+  // =========================================================
+  const inProgress = scoped
+    .filter(e => e.status === 'In progress')
+    .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
+
+  if (inProgress.length > 0) {
+    const curBox = el('section', 'carousel-section-box');
+    const track = el('div', 'current-track');
+
+    const header = el('div', 'd-flex justify-content-between align-items-center mb-3');
+    header.append(
+      el('h2', 'h5 fw-bold mb-0', filter === 'read' ? 'Current Read' : 'Currently Watching'),
+      makeNavArrows(
+        () => track.scrollBy({ left: -track.clientWidth * 0.75, behavior: 'smooth' }),
+        () => track.scrollBy({ left: track.clientWidth * 0.75, behavior: 'smooth' })
+      )
+    );
+
+    inProgress.forEach(e => {
+      const card = el('a', 'current-card');
+      card.href = `entry.html?id=${encodeURIComponent(e.id)}`;
+
+      if (e.image) {
+        const img = el('img', 'current-cover');
+        img.src = e.image;
+        img.alt = e.title || 'Cover';
+        card.append(img);
+      } else {
+        const ph = el('div', 'shelf-cover-placeholder mb-3', e.title || 'No Cover');
+        ph.style.width = '118px';
+        ph.style.marginTop = '0';
+        card.append(ph);
+      }
+
+      const t = el('div', 'current-title', e.title);
+      t.title = e.title || '';
+      card.append(t);
+
+      const prog = parseProgress(e.progress);
+      const pWrap = el('div', 'progress-wrap');
+      const pTrack = el('div', 'progress-track');
+      const pFill = el('div', 'progress-fill');
+      pFill.style.width = `${prog.pct}%`;
+      pTrack.append(pFill);
+      pWrap.append(pTrack, el('span', 'progress-label', prog.label));
+      card.append(pWrap);
+
+      track.append(card);
+    });
+
+    curBox.append(header, track);
+    list.append(curBox);
+  }
+
+  // =========================================================
+  // SECTION 2: Monthly Log Carousel (1 Month per Slide)
+  // =========================================================
+  const monthlyEntries = scoped
+    .filter(e => e.status !== 'In progress')
+    .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
+
+  if (monthlyEntries.length > 0) {
+    // Group entries into ordered months
+    const monthGroups = [];
+    const groupMap = new Map();
+
+    for (const e of monthlyEntries) {
+      const d = getPrimaryDate(e);
+      const label = d
+        ? new Date(d + 'T00:00').toLocaleDateString('en', { month: 'long', year: 'numeric' })
+        : 'No date';
+      if (!groupMap.has(label)) {
+        const grp = { label, items: [] };
+        groupMap.set(label, grp);
+        monthGroups.push(grp);
+      }
+      groupMap.get(label).items.push(e);
     }
 
-    const c=el('a','shelf-card');
-    c.href=`entry.html?id=${encodeURIComponent(e.id)}`;
+    let slideIdx = 0;
+    const monthBox = el('section', 'carousel-section-box');
+    const sliderTrack = el('div', 'month-slider-track');
 
-    // Top row: protruding 2:3 cover + vertical 5-star column on the right
-    const top=el('div','shelf-top');
+    const monthTitle = el('h2', 'h5 fw-bold mb-0', `Monthly Log · ${monthGroups[0].label}`);
 
-    if(e.image){
-      const img=el('img','shelf-cover');
-      img.src=e.image;
-      img.alt=e.title||'Cover image';
-      img.loading='lazy';
-      top.append(img);
-    } else {
-      top.append(el('div','shelf-cover-placeholder',e.title||'No Cover'));
-    }
+    const goSlide = (nextIdx) => {
+      slideIdx = Math.max(0, Math.min(monthGroups.length - 1, nextIdx));
+      monthTitle.textContent = `Monthly Log · ${monthGroups[slideIdx].label}`;
+      sliderTrack.scrollTo({ left: slideIdx * sliderTrack.clientWidth, behavior: 'smooth' });
+    };
 
-    const r=Math.min(5,Math.max(0,Number(e.rating)||0));
-    const starsCol=el('div','shelf-stars');
-    starsCol.setAttribute('aria-label',`${r} out of 5`);
-    for(let i=1;i<=5;i++){
-      const sIcon=el('span',i<=r?'shelf-star-filled':'shelf-star-empty',i<=r?'★':'☆');
-      starsCol.append(sIcon);
-    }
-    top.append(starsCol);
+    const mHeader = el('div', 'd-flex justify-content-between align-items-center mb-3');
+    mHeader.append(
+      monthTitle,
+      makeNavArrows(() => goSlide(slideIdx - 1), () => goSlide(slideIdx + 1))
+    );
 
-    // Bottom centered single-line title
-    const titleEl=el('div','shelf-title',e.title);
-    titleEl.title=e.title||'';
+    monthGroups.forEach(grp => {
+      const slide = el('div', 'month-slide');
+      const grid = el('div', 'grid text-center grid-cols-4');
+      grp.items.forEach(e => grid.append(makeShelfCard(e)));
+      slide.append(grid);
+      sliderTrack.append(slide);
+    });
 
-    c.append(top,titleEl);
-    grid.append(c);
+    // Keep header month label synced if user swipes on touch screen
+    let scrollTimer;
+    sliderTrack.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        if (!sliderTrack.clientWidth) return;
+        const idx = Math.round(sliderTrack.scrollLeft / sliderTrack.clientWidth);
+        if (monthGroups[idx] && idx !== slideIdx) {
+          slideIdx = idx;
+          monthTitle.textContent = `Monthly Log · ${monthGroups[slideIdx].label}`;
+        }
+      }, 80);
+    });
+
+    monthBox.append(mHeader, sliderTrack);
+    list.append(monthBox);
   }
 }
 
