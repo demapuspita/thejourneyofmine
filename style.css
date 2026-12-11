@@ -504,3 +504,15 @@ body.detail-page {
   scroll-snap-align: start;
   padding-top: 6px;
 }
+
+.section-count-pill {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--pink-soft);
+  border: 1px solid var(--pink);
+  color: #6b3e54;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
