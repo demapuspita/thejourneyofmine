@@ -19,13 +19,6 @@ collections:
         name: "type"
         widget: "select"
         options: ["Book", "Movie", "Series", "Anime"]
-      # ... keep the rest of your existing fields (status, start_date, end_date, rating, notes_list, body) below
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Cover / Image", name: "image", widget: "image", required: false }
-      - label: "Type"
-        name: "type"
-        widget: "select"
-        options: ["Book", "Manga / Comic", "Article", "Movie", "Series", "Anime"]
       - label: "Status"
         name: "status"
         widget: "select"
