@@ -43,17 +43,16 @@
 
   <!-- Highlighted Journey Header -->
   <div class="mb-3">
-    <span class="notion-banner-tag">*:･ﾟ✧*:･ﾟ 2026 Reading &amp; Watching Journey *:･ﾟ✧*:･ﾟ</span>
+    <span class="notion-banner-tag" id="journeyBanner">*:･ﾟ✧*:･ﾟ 2026 Reading Journey *:･ﾟ✧*:･ﾟ</span>
   </div>
 
-  <!-- Subtle Inline Stats -->
+  <!-- Tab-Specific Inline Stats -->
   <div class="d-flex flex-wrap gap-4 mb-3 small" style="color: var(--notion-muted);" id="stats"></div>
 
   <!-- Notion-Style Filter & Action Bar -->
   <div class="notion-toolbar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div class="d-flex flex-wrap align-items-center gap-1">
-      <button type="button" class="notion-tab active" data-f="all" aria-pressed="true">📖 All Entries</button>
-      <button type="button" class="notion-tab" data-f="read" aria-pressed="false">📚 Reading</button>
+      <button type="button" class="notion-tab active" data-f="read" aria-pressed="true">📚 Reading</button>
       <button type="button" class="notion-tab" data-f="watch" aria-pressed="false">🎬 Watching</button>
     </div>
 
@@ -76,18 +75,33 @@
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-let entries=[],filter='all';
+let entries=[],filter='read';
 const kind=e=>['Movie','Series','Anime'].includes(e.type)?'watch':'read';
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
 
 function render(){
-  const n=f=>entries.filter(f).length;
-  $('stats').replaceChildren(...[
-    ['books finished',n(e=>kind(e)==='read'&&e.status==='Finished')],
-    ['watched',n(e=>kind(e)==='watch'&&e.status==='Finished')],
-    ['in progress',n(e=>e.status==='In progress')],
-    ['planned',n(e=>e.status==='Planned')]
-  ].map(([l,v])=>{
+  // Update banner header to match active tab
+  $('journeyBanner').textContent = filter === 'read'
+    ? '*:･ﾟ✧*:･ﾟ 2026 Reading Journey *:･ﾟ✧*:･ﾟ'
+    : '*:･ﾟ✧*:･ﾟ 2026 Watching Journey *:･ﾟ✧*:･ﾟ';
+
+  // Calculate stats only for the active section (Reading OR Watching)
+  const scoped = entries.filter(e => kind(e) === filter);
+  const countStatus = st => scoped.filter(e => e.status === st).length;
+
+  const statItems = filter === 'read'
+    ? [
+        ['books finished', countStatus('Finished')],
+        ['in progress', countStatus('In progress')],
+        ['planned', countStatus('Planned')]
+      ]
+    : [
+        ['watched', countStatus('Finished')],
+        ['in progress', countStatus('In progress')],
+        ['planned', countStatus('Planned')]
+      ];
+
+  $('stats').replaceChildren(...statItems.map(([l,v])=>{
     const d=el('div');
     const num=el('strong','',v+' ');
     num.style.color='var(--notion-text)';
@@ -96,22 +110,18 @@ function render(){
   }));
 
   const getPrimaryDate=e=>e.end_date||e.start_date||e.date||'';
-  const formatDates=e=>{
-    const s=e.start_date||e.date,end=e.end_date;
-    if(s&&end)return s===end?s:`${s} → ${end}`;
-    if(s)return `Started ${s}`;
-    if(end)return `Finished ${end}`;
-    return '';
-  };
 
   const q=$('search').value.trim().toLowerCase(),s=$('fstatus').value;
-  const shown=entries
-    .filter(e=>(filter==='all'||kind(e)===filter)&&(!s||e.status===s)&&(!q||((e.title||'')+' '+(e.notes||'')).toLowerCase().includes(q)))
+  const shown=scoped
+    .filter(e=>(!s||e.status===s)&&(!q||((e.title||'')+' '+(e.notes||'')).toLowerCase().includes(q)))
     .sort((a,b)=>getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
 
   const list=$('list');list.replaceChildren();
   if(!shown.length){
-    list.append(el('div','alert alert-light border',entries.length?'Nothing matches these filters.':'No entries yet. Click New to add one!'));
+    const emptyMsg = scoped.length
+      ? 'Nothing matches these filters.'
+      : `No ${filter === 'read' ? 'books' : 'movies or series'} logged yet. Click New to add one!`;
+    list.append(el('div','alert alert-light border',emptyMsg));
     return;
   }
 
@@ -184,4 +194,4 @@ fetch('./entries.json',{cache:'no-store'})
 })();
 </script>
 </body>
-</html> 
+</html>
