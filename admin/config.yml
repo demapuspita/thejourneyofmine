@@ -21,7 +21,7 @@ collections:
       - { label: "Start Date", name: "start_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
       - { label: "End Date", name: "end_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "", required: false }
       - { label: "Rating (1–5)", name: "rating", widget: "number", value_type: "int", min: 0, max: 5, default: 0, required: false }
-      - { label: "Cover Image", name: "image", widget: "image", required: false }
+      - { label: "Cover Image URL", name: "image", widget: "string", required: false }
       - { label: "Conclusion", name: "conclusion", widget: "text", required: false }
       - { label: "Review", name: "notes", widget: "text", required: false }
       - label: "Notes & Highlights"
@@ -49,7 +49,7 @@ collections:
       - { label: "Start Date", name: "start_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
       - { label: "End Date", name: "end_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "", required: false }
       - { label: "Rating (1–5)", name: "rating", widget: "number", value_type: "int", min: 0, max: 5, default: 0, required: false }
-      - { label: "Poster / Cover Image", name: "image", widget: "image", required: false }
+      - { label: "Cover Image URL", name: "image", widget: "string", required: false }
       - { label: "Conclusion", name: "conclusion", widget: "text", required: false }
       - { label: "Review", name: "notes", widget: "text", required: false }
       - label: "Notes & Highlights"
