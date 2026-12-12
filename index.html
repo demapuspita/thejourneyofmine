@@ -349,9 +349,9 @@ function render(){
 
     monthGroups.forEach(grp => {
       const slide = el('div', 'month-slide');
-      const grid = el('div', 'grid text-center grid-cols-4');
-      grp.items.forEach(e => grid.append(makeShelfCard(e, { showStars: true, showProgress: false })));
-      slide.append(grid);
+      const rowTrack = el('div', 'month-items-track');
+      grp.items.forEach(e => rowTrack.append(makeShelfCard(e, { showStars: true, showProgress: false })));
+      slide.append(rowTrack);
       sliderTrack.append(slide);
     });
 
