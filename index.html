@@ -1,5 +1,16 @@
 <!doctype html>
 <html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Journey of Mine</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23fff8e7' stroke='%23d4c29a' stroke-width='1.5'%3E%3Cellipse cx='32' cy='14' rx='6' ry='12'/%3E%3Cellipse cx='32' cy='50' rx='6' ry='12'/%3E%3Cellipse cx='14' cy='32' rx='12' ry='6'/%3E%3Cellipse cx='50' cy='32' rx='12' ry='6'/%3E%3Cellipse cx='19.3' cy='19.3' rx='6' ry='12' transform='rotate(-45 19.3 19.3)'/%3E%3Cellipse cx='44.7' cy='44.7' rx='6' ry='12' transform='rotate(-45 44.7 44.7)'/%3E%3Cellipse cx='44.7' cy='19.3' rx='6' ry='12' transform='rotate(45 44.7 19.3)'/%3E%3Cellipse cx='19.3' cy='44.7' rx='6' ry='12' transform='rotate(45 19.3 44.7)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f4c430'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body class="landing-page">
+
 <!-- Full-Width Cover Banner with Bottom Wave -->
 <header class="notion-cover">
   <img src="images/banner.jpg" alt="Library cover banner" onerror="this.style.display='none'">
@@ -10,15 +21,6 @@
     <path d="M0,48 C240,115 480,0 720,64 C960,128 1200,24 1440,72 L1440,120 L0,120 Z" fill="rgba(247, 245, 252, 0.45)"></path>
     <path d="M0,74 C320,130 620,18 960,78 C1180,116 1320,88 1440,68 L1440,120 L0,120 Z" fill="#f7f5fc"></path>
   </svg>
-</header>
-<body class="landing-page">
-
-<!-- Full-Width Cover Banner -->
-<header class="notion-cover">
-  <img src="images/banner.jpg" alt="Library cover banner" onerror="this.style.display='none'">
-  <div class="notion-cover-actions">
-    <a href="/admin/">Manage CMS</a>
-  </div>
 </header>
 
 <div class="container pb-5" style="max-width: 1060px;">
@@ -46,7 +48,7 @@
 
   <!-- Highlighted Journey Header -->
   <div class="mb-3">
-    <span class="notion-banner-tag" id="journeyBanner">*:･ﾟ✧*:･ﾟ 2026 Reading Journey *:･ﾟ✧*:･ﾟ</span>
+    <span class="notion-banner-tag" id="journeyBanner">*:･ﾟ✧*:･ﾟ Reading Journey *:･ﾟ✧*:･ﾟ</span>
   </div>
 
   <!-- Tab-Specific Inline Stats -->
@@ -74,13 +76,14 @@
 
   <div id="list"><div class="alert alert-light border">Loading your library…</div></div>
 </div>
+
 <footer class="journey-footer">
   <p class="mb-0">© <span id="copyrightYear"></span> Kiranti · The Journey of Mine</p>
 </footer>
+
 <script>
 (()=>{
-const $=id=>document.getElementById(id);
-  $('copyrightYear').textContent = new Date().getFullYear();
+const $=id=>document.getElementById(id);$('copyrightYear').textContent = new Date().getFullYear();
 let entries=[],filter='read';
 const kind = e => e.category || (['Movie', 'Series', 'Anime', 'Documentary'].includes(e.type) ? 'watch' : 'read');
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
@@ -164,240 +167,4 @@ function makeNavArrows(onPrev, onNext) {
   return wrap;
 }
 
-function render(){
-  $('newBtn').href = filter === 'read'
-  ? '/admin/#/collections/reading/new'
-  : '/admin/#/collections/watching/new';
-  
-  $('journeyBanner').textContent = filter === 'read'
-    ? '*:･ﾟ✧*:･ﾟ Reading Journey *:･ﾟ✧*:･ﾟ'
-    : '*:･ﾟ✧*:･ﾟ Watching Journey *:･ﾟ✧*:･ﾟ';
-
-  const scoped = entries.filter(e => kind(e) === filter);
-  const countStatus = st => scoped.filter(e => e.status === st).length;
-
-  const statItems = filter === 'read'
-    ? [
-        ['books finished', countStatus('Finished')],
-        ['in progress', countStatus('In progress')],
-        ['planned', countStatus('Planned')]
-      ]
-    : [
-        ['watched', countStatus('Finished')],
-        ['in progress', countStatus('In progress')],
-        ['planned', countStatus('Planned')]
-      ];
-
-  $('stats').replaceChildren(...statItems.map(([l,v])=>{
-    const d=el('div');
-    const num=el('strong','',v+' ');
-    num.style.color='var(--notion-text)';
-    d.append(num,l);
-    return d;
-  }));
-
-  const getPrimaryDate = e => e.end_date || e.start_date || e.date || '';
-  const q = $('search').value.trim().toLowerCase();
-  const s = $('fstatus').value;
-  const list = $('list');
-  list.replaceChildren();
-
-  if (q || s) {
-    const shown = scoped
-      .filter(e => (!s || e.status === s) && (!q || ((e.title || '') + ' ' + (e.notes || '')).toLowerCase().includes(q)))
-      .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
-
-    if (!shown.length) {
-      list.append(el('div', 'alert alert-light border', 'Nothing matches these filters.'));
-      return;
-    }
-    const grid = el('div', 'grid text-center grid-cols-4');
-    shown.forEach(e => grid.append(makeShelfCard(e, {
-      showStars: e.status !== 'In progress' && e.status !== 'Planned',
-      showProgress: e.status === 'In progress'
-    })));
-    list.append(grid);
-    return;
-  }
-
-  if (!scoped.length) {
-    const emptyMsg = `No ${filter === 'read' ? 'books' : 'movies or series'} logged yet. Click New to add one!`;
-    list.append(el('div', 'alert alert-light border', emptyMsg));
-    return;
-  }
-
-  // =========================================================
-  // SECTION 1: Current Read / Currently Watching (Shelf Card + Progress Bar, No Stars)
-  // =========================================================
-  const inProgress = scoped
-    .filter(e => e.status === 'In progress')
-    .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
-
-  if (inProgress.length > 0) {
-    const curBox = el('section', 'carousel-section-box');
-    const track = el('div', 'current-track');
-
-    const titleGroup = el('div', 'd-flex flex-wrap align-items-center gap-2');
-    titleGroup.append(
-      el('h2', 'h5 fw-bold mb-0', filter === 'read' ? 'Current Read' : 'Currently Watching'),
-      el('span', 'section-count-pill', `${inProgress.length} in progress`)
-    );
-
-    const header = el('div', 'd-flex justify-content-between align-items-center mb-3');
-    header.append(
-      titleGroup,
-      makeNavArrows(
-        () => track.scrollBy({ left: -track.clientWidth * 0.75, behavior: 'smooth' }),
-        () => track.scrollBy({ left: track.clientWidth * 0.75, behavior: 'smooth' })
-      )
-    );
-
-    inProgress.forEach(e => {
-      track.append(makeShelfCard(e, { showStars: false, showProgress: true }));
-    });
-
-    curBox.append(header, track);
-    list.append(curBox);
-  }
-
-  // =========================================================
-  // SECTION 2: To Be Read / Watchlist (Shelf Card, No Stars)
-  // =========================================================
-  const plannedList = scoped
-    .filter(e => e.status === 'Planned')
-    .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
-
-  if (plannedList.length > 0) {
-    const tbrBox = el('section', 'carousel-section-box');
-    const tbrTrack = el('div', 'current-track');
-
-    const tbrTitleGroup = el('div', 'd-flex flex-wrap align-items-center gap-2');
-    tbrTitleGroup.append(
-      el('h2', 'h5 fw-bold mb-0', filter === 'read' ? 'To Be Read' : 'Watchlist'),
-      el('span', 'section-count-pill', `${plannedList.length} planned`)
-    );
-
-    const tbrHeader = el('div', 'd-flex justify-content-between align-items-center mb-3');
-    tbrHeader.append(
-      tbrTitleGroup,
-      makeNavArrows(
-        () => tbrTrack.scrollBy({ left: -tbrTrack.clientWidth * 0.75, behavior: 'smooth' }),
-        () => tbrTrack.scrollBy({ left: tbrTrack.clientWidth * 0.75, behavior: 'smooth' })
-      )
-    );
-
-    plannedList.forEach(e => {
-      tbrTrack.append(makeShelfCard(e, { showStars: false, showProgress: false }));
-    });
-
-    tbrBox.append(tbrHeader, tbrTrack);
-    list.append(tbrBox);
-  }
-
-  // =========================================================
-  // SECTION 3: Monthly Log Carousel (Shelf Card with Stars)
-  // =========================================================
-  const monthlyEntries = scoped
-    .filter(e => e.status !== 'In progress' && e.status !== 'Planned')
-    .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
-
-  if (monthlyEntries.length > 0) {
-    const monthGroups = [];
-    const groupMap = new Map();
-
-    for (const e of monthlyEntries) {
-      const d = getPrimaryDate(e);
-      const label = d
-        ? new Date(d + 'T00:00').toLocaleDateString('en', { month: 'long', year: 'numeric' })
-        : 'No date';
-      if (!groupMap.has(label)) {
-        const grp = { label, items: [] };
-        groupMap.set(label, grp);
-        monthGroups.push(grp);
-      }
-      groupMap.get(label).items.push(e);
-    }
-
-    const formatMonthBadge = (grp) => {
-      const done = grp.items.filter(x => x.status === 'Finished').length;
-      return filter === 'read'
-        ? `${done} ${done === 1 ? 'book' : 'books'} completed`
-        : `${done} watched`;
-    };
-
-    let slideIdx = 0;
-    const monthBox = el('section', 'carousel-section-box');
-    const sliderTrack = el('div', 'month-slider-track');
-
-    const monthTitle = el('h2', 'h5 fw-bold mb-0', `Monthly Log · ${monthGroups[0].label}`);
-    const monthCountPill = el('span', 'section-count-pill', formatMonthBadge(monthGroups[0]));
-
-    const monthTitleGroup = el('div', 'd-flex flex-wrap align-items-center gap-2');
-    monthTitleGroup.append(monthTitle, monthCountPill);
-
-    const updateMonthHeader = (idx) => {
-      monthTitle.textContent = `Monthly Log · ${monthGroups[idx].label}`;
-      monthCountPill.textContent = formatMonthBadge(monthGroups[idx]);
-    };
-
-    const goSlide = (nextIdx) => {
-      slideIdx = Math.max(0, Math.min(monthGroups.length - 1, nextIdx));
-      updateMonthHeader(slideIdx);
-      sliderTrack.scrollTo({ left: slideIdx * sliderTrack.clientWidth, behavior: 'smooth' });
-    };
-
-    const mHeader = el('div', 'd-flex justify-content-between align-items-center mb-3');
-    mHeader.append(
-      monthTitleGroup,
-      makeNavArrows(() => goSlide(slideIdx - 1), () => goSlide(slideIdx + 1))
-    );
-
-    monthGroups.forEach(grp => {
-      const slide = el('div', 'month-slide');
-      const rowTrack = el('div', 'month-items-track');
-      grp.items.forEach(e => rowTrack.append(makeShelfCard(e, { showStars: true, showProgress: false })));
-      slide.append(rowTrack);
-      sliderTrack.append(slide);
-    });
-
-    let scrollTimer;
-    sliderTrack.addEventListener('scroll', () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        if (!sliderTrack.clientWidth) return;
-        const idx = Math.round(sliderTrack.scrollLeft / sliderTrack.clientWidth);
-        if (monthGroups[idx] && idx !== slideIdx) {
-          slideIdx = idx;
-          updateMonthHeader(slideIdx);
-        }
-      }, 80);
-    });
-
-    monthBox.append(mHeader, sliderTrack);
-    list.append(monthBox);
-  }
-}
-
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
-  filter=b.dataset.f;
-  document.querySelectorAll('[data-f]').forEach(x=>(x.setAttribute('aria-pressed',x===b),x.classList.toggle('active',x===b)));
-  render();
-});
-$('search').oninput=$('fstatus').onchange=render;
-
-if(window.netlifyIdentity){
-  window.netlifyIdentity.on("init",user=>{
-    if(!user){
-      window.netlifyIdentity.on("login",()=>{document.location.href="/admin/"});
-    }
-  });
-}
-
-fetch('./entries.json',{cache:'no-store'})
-  .then(r=>r.ok?r.json():[])
-  .then(data=>{entries=Array.isArray(data)?data:[];render()})
-  .catch(()=>{entries=[];render()});
-})();
-</script>
-</body>
-</html>
+function
