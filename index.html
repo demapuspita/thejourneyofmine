@@ -83,7 +83,8 @@
 
 <script>
 (()=>{
-const $=id=>document.getElementById(id);$('copyrightYear').textContent = new Date().getFullYear();
+const $=id=>document.getElementById(id);
+$('copyrightYear').textContent = new Date().getFullYear();
 let entries=[],filter='read';
 const kind = e => e.category || (['Movie', 'Series', 'Anime', 'Documentary'].includes(e.type) ? 'watch' : 'read');
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
@@ -167,4 +168,234 @@ function makeNavArrows(onPrev, onNext) {
   return wrap;
 }
 
-function
+function render(){
+  $('newBtn').href = filter === 'read'
+    ? '/admin/#/collections/reading/new'
+    : '/admin/#/collections/watching/new';
+  
+  $('journeyBanner').textContent = filter === 'read'
+    ? '*:･ﾟ✧*:･ﾟ Reading Journey *:･ﾟ✧*:･ﾟ'
+    : '*:･ﾟ✧*:･ﾟ Watching Journey *:･ﾟ✧*:･ﾟ';
+
+  const scoped = entries.filter(e => kind(e) === filter);
+  const countStatus = st => scoped.filter(e => e.status === st).length;
+
+  const statItems = filter === 'read'
+    ? [
+        ['books finished', countStatus('Finished')],
+        ['in progress', countStatus('In progress')],
+        ['planned', countStatus('Planned')]
+      ]
+    : [
+        ['watched', countStatus('Finished')],
+        ['in progress', countStatus('In progress')],
+        ['planned', countStatus('Planned')]
+      ];
+
+  $('stats').replaceChildren(...statItems.map(([l,v])=>{
+    const d=el('div');
+    const num=el('strong','',v+' ');
+    num.style.color='var(--notion-text)';
+    d.append(num,l);
+    return d;
+  }));
+
+  const getPrimaryDate = e => e.end_date || e.start_date || e.date || '';
+  const q = $('search').value.trim().toLowerCase();
+  const s = $('fstatus').value;
+  const list = $('list');
+  list.replaceChildren();
+
+  if (q || s) {
+    const shown = scoped
+      .filter(e => (!s || e.status === s) && (!q || ((e.title || '') + ' ' + (e.notes || '')).toLowerCase().includes(q)))
+      .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
+
+    if (!shown.length) {
+      list.append(el('div', 'alert alert-light border', 'Nothing matches these filters.'));
+      return;
+    }
+    const grid = el('div', 'grid text-center grid-cols-4');
+    shown.forEach(e => grid.append(makeShelfCard(e, {
+      showStars: e.status !== 'In progress' && e.status !== 'Planned',
+      showProgress: e.status === 'In progress'
+    })));
+    list.append(grid);
+    return;
+  }
+
+  if (!scoped.length) {
+    const emptyMsg = `No ${filter === 'read' ? 'books' : 'movies or series'} logged yet. Click New to add one!`;
+    list.append(el('div', 'alert alert-light border', emptyMsg));
+    return;
+  }
+
+  // SECTION 1: Current Read / Currently Watching
+  const inProgress = scoped
+    .filter(e => e.status === 'In progress')
+    .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
+
+  if (inProgress.length > 0) {
+    const curBox = el('section', 'carousel-section-box');
+    const track = el('div', 'current-track');
+
+    const titleGroup = el('div', 'd-flex flex-wrap align-items-center gap-2');
+    titleGroup.append(
+      el('h2', 'h5 fw-bold mb-0', filter === 'read' ? 'Current Read' : 'Currently Watching'),
+      el('span', 'section-count-pill', `${inProgress.length} in progress`)
+    );
+
+    const header = el('div', 'd-flex justify-content-between align-items-center mb-3');
+    header.append(
+      titleGroup,
+      makeNavArrows(
+        () => track.scrollBy({ left: -track.clientWidth * 0.75, behavior: 'smooth' }),
+        () => track.scrollBy({ left: track.clientWidth * 0.75, behavior: 'smooth' })
+      )
+    );
+
+    inProgress.forEach(e => {
+      track.append(makeShelfCard(e, { showStars: false, showProgress: true }));
+    });
+
+    curBox.append(header, track);
+    list.append(curBox);
+  }
+
+  // SECTION 2: To Be Read / Watchlist
+  const plannedList = scoped
+    .filter(e => e.status === 'Planned')
+    .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
+
+  if (plannedList.length > 0) {
+    const tbrBox = el('section', 'carousel-section-box');
+    const tbrTrack = el('div', 'current-track');
+
+    const tbrTitleGroup = el('div', 'd-flex flex-wrap align-items-center gap-2');
+    tbrTitleGroup.append(
+      el('h2', 'h5 fw-bold mb-0', filter === 'read' ? 'To Be Read' : 'Watchlist'),
+      el('span', 'section-count-pill', `${plannedList.length} planned`)
+    );
+
+    const tbrHeader = el('div', 'd-flex justify-content-between align-items-center mb-3');
+    tbrHeader.append(
+      tbrTitleGroup,
+      makeNavArrows(
+        () => tbrTrack.scrollBy({ left: -tbrTrack.clientWidth * 0.75, behavior: 'smooth' }),
+        () => tbrTrack.scrollBy({ left: tbrTrack.clientWidth * 0.75, behavior: 'smooth' })
+      )
+    );
+
+    plannedList.forEach(e => {
+      tbrTrack.append(makeShelfCard(e, { showStars: false, showProgress: false }));
+    });
+
+    tbrBox.append(tbrHeader, tbrTrack);
+    list.append(tbrBox);
+  }
+
+  // SECTION 3: Monthly Log Carousel
+  const monthlyEntries = scoped
+    .filter(e => e.status !== 'In progress' && e.status !== 'Planned')
+    .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
+
+  if (monthlyEntries.length > 0) {
+    const monthGroups = [];
+    const groupMap = new Map();
+
+    for (const e of monthlyEntries) {
+      const d = getPrimaryDate(e);
+      const label = d
+        ? new Date(d + 'T00:00').toLocaleDateString('en', { month: 'long', year: 'numeric' })
+        : 'No date';
+      if (!groupMap.has(label)) {
+        const grp = { label, items: [] };
+        groupMap.set(label, grp);
+        monthGroups.push(grp);
+      }
+      groupMap.get(label).items.push(e);
+    }
+
+    const formatMonthBadge = (grp) => {
+      const done = grp.items.filter(x => x.status === 'Finished').length;
+      return filter === 'read'
+        ? `${done} ${done === 1 ? 'book' : 'books'} completed`
+        : `${done} watched`;
+    };
+
+    let slideIdx = 0;
+    const monthBox = el('section', 'carousel-section-box');
+    const sliderTrack = el('div', 'month-slider-track');
+
+    const monthTitle = el('h2', 'h5 fw-bold mb-0', `Monthly Log · ${monthGroups[0].label}`);
+    const monthCountPill = el('span', 'section-count-pill', formatMonthBadge(monthGroups[0]));
+
+    const monthTitleGroup = el('div', 'd-flex flex-wrap align-items-center gap-2');
+    monthTitleGroup.append(monthTitle, monthCountPill);
+
+    const updateMonthHeader = (idx) => {
+      monthTitle.textContent = `Monthly Log · ${monthGroups[idx].label}`;
+      monthCountPill.textContent = formatMonthBadge(monthGroups[idx]);
+    };
+
+    const goSlide = (nextIdx) => {
+      slideIdx = Math.max(0, Math.min(monthGroups.length - 1, nextIdx));
+      updateMonthHeader(slideIdx);
+      sliderTrack.scrollTo({ left: slideIdx * sliderTrack.clientWidth, behavior: 'smooth' });
+    };
+
+    const mHeader = el('div', 'd-flex justify-content-between align-items-center mb-3');
+    mHeader.append(
+      monthTitleGroup,
+      makeNavArrows(() => goSlide(slideIdx - 1), () => goSlide(slideIdx + 1))
+    );
+
+    monthGroups.forEach(grp => {
+      const slide = el('div', 'month-slide');
+      const rowTrack = el('div', 'month-items-track');
+      grp.items.forEach(e => rowTrack.append(makeShelfCard(e, { showStars: true, showProgress: false })));
+      slide.append(rowTrack);
+      sliderTrack.append(slide);
+    });
+
+    let scrollTimer;
+    sliderTrack.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        if (!sliderTrack.clientWidth) return;
+        const idx = Math.round(sliderTrack.scrollLeft / sliderTrack.clientWidth);
+        if (monthGroups[idx] && idx !== slideIdx) {
+          slideIdx = idx;
+          updateMonthHeader(slideIdx);
+        }
+      }, 80);
+    });
+
+    monthBox.append(mHeader, sliderTrack);
+    list.append(monthBox);
+  }
+}
+
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll('[data-f]').forEach(x=>(x.setAttribute('aria-pressed',x===b),x.classList.toggle('active',x===b)));
+  render();
+});
+$('search').oninput=$('fstatus').onchange=render;
+
+if(window.netlifyIdentity){
+  window.netlifyIdentity.on("init",user=>{
+    if(!user){
+      window.netlifyIdentity.on("login",()=>{document.location.href="/admin/"});
+    }
+  });
+}
+
+fetch('./entries.json',{cache:'no-store'})
+  .then(r=>r.ok?r.json():[])
+  .then(data=>{entries=Array.isArray(data)?data:[];render()})
+  .catch(()=>{entries=[];render()});
+})();
+</script>
+</body>
+</html>
