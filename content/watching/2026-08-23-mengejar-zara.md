@@ -6,5 +6,5 @@ progress: 100%
 start_date: "2026-08-23"
 end_date: "2026-08-23"
 rating: 0
-image: "https://m.media-amazon.com/images/M/MV5BMTc0MzYxMTQ1M15BMl5BanBnXkFtZTgwOTk0MTI2NDM@._V1_QL75_UX1000_CR0,119,1000,563_.jpg"
+image: "https://a.ltrbxd.com/resized/film-poster/1/5/2/3/2/8/6/1523286-mengejar-zara-0-230-0-345-crop.jpg?v=b6b1ddc908"
 ---
