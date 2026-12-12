@@ -501,3 +501,36 @@ body.detail-page {
   padding: 3px 10px;
   border-radius: 999px;
 }
+
+/* Single-row horizontal scrollbar inside each Monthly Log slide */
+.month-items-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 6px 4px 14px;
+}
+
+.month-items-track .shelf-card {
+  flex: 0 0 210px;
+  max-width: 210px;
+  width: 210px;
+  margin-left: 0;
+  margin-right: 0;
+  scroll-snap-align: start;
+  margin-top: 18px;
+}
+
+.month-items-track::-webkit-scrollbar {
+  height: 6px;
+}
+.month-items-track::-webkit-scrollbar-track {
+  background: rgba(157, 141, 241, 0.12);
+  border-radius: 999px;
+}
+.month-items-track::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border-radius: 999px;
+}
