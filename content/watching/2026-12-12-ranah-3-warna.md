@@ -4,5 +4,5 @@ type: Movie
 status: Planned
 year: 2021
 rating: 0
-image: "https://m.media-amazon.com/images/M/MV5BMjBjZjdmMTQtZWU1OS00NmI2LTg2MWYtNDgzOGQ0MzZkMDU4XkEyXkFqcGdeQXVyMTEzMTI1Mjk3._V1_SX300.jpg"
+image: "https://upload.wikimedia.org/wikipedia/id/8/87/Ranah_3_warna_poster_official.jpeg?utm_source=id.wikipedia.org&utm_campaign=index&utm_content=original"
 ---
