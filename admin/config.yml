@@ -8,56 +8,68 @@ public_folder: "/images/uploads"
 collections:
   - name: "reading"
     label: "📚 Reading"
-    label_singular: "Book"
-    folder: "content/reading"
-    create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    fields:
-      - { label: "Quick Book Lookup (Optional)", name: "lookup", widget: "imdb_lookup", required: false }
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Type", name: "type", widget: "select", options: ["Book", "Novel", "Light Novel", "Manga", "Comic", "Article"], default: "Book" }
-      - { label: "Status", name: "status", widget: "select", options: ["Planned", "In progress", "Finished", "Dropped"], default: "In progress" }
-      - { label: "Progress (e.g. 50% or 120/240)", name: "progress", widget: "string", required: false }
-      - { label: "Start Date", name: "start_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
-      - { label: "End Date", name: "end_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "", required: false }
-      - { label: "Rating (1–5)", name: "rating", widget: "number", value_type: "int", min: 0, max: 5, default: 0, required: false }
-      - { label: "Cover Image URL", name: "image", widget: "string", required: false }
-      - { label: "Conclusion", name: "conclusion", widget: "text", required: false }
-      - { label: "Review", name: "notes", widget: "text", required: false }
-      - label: "Notes & Highlights"
-        name: "notes_list"
-        widget: "list"
-        required: false
+    files:
+      - name: "reading_list"
+        label: "All Books"
+        file: "data/reading.json"
         fields:
-          - { label: "Note Type", name: "note_type", widget: "select", options: ["Quote", "Highlight", "Reflection", "Review"], default: "Quote" }
-          - { label: "Created Date", name: "created_at", widget: "string", required: false }
-          - { label: "Page / Chapter", name: "location", widget: "string", required: false }
-          - { label: "Content", name: "quote", widget: "markdown" }
+          - name: "entries"
+            label: "Books"
+            label_singular: "Book"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.status}})"
+            fields:
+              - { label: "Quick Book Lookup (Optional)", name: "lookup", widget: "imdb_lookup", required: false }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Type", name: "type", widget: "select", options: ["Book", "Novel", "Light Novel", "Manga", "Comic", "Article"], default: "Book" }
+              - { label: "Status", name: "status", widget: "select", options: ["Planned", "In progress", "Finished", "Dropped"], default: "In progress" }
+              - { label: "Progress (e.g. 50% or 120/240)", name: "progress", widget: "string", required: false }
+              - { label: "Start Date", name: "start_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+              - { label: "End Date", name: "end_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "", required: false }
+              - { label: "Rating (1–5)", name: "rating", widget: "number", value_type: "int", min: 0, max: 5, default: 0, required: false }
+              - { label: "Cover Image URL", name: "image", widget: "string", required: false }
+              - { label: "Conclusion", name: "conclusion", widget: "text", required: false }
+              - { label: "Review", name: "notes", widget: "text", required: false }
+              - label: "Notes & Highlights"
+                name: "notes_list"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Note Type", name: "note_type", widget: "select", options: ["Quote", "Highlight", "Reflection", "Review"], default: "Quote" }
+                  - { label: "Created Date", name: "created_at", widget: "string", required: false }
+                  - { label: "Page / Chapter", name: "location", widget: "string", required: false }
+                  - { label: "Content", name: "quote", widget: "markdown" }
 
   - name: "watching"
     label: "🎬 Watching"
-    label_singular: "Watch Entry"
-    folder: "content/watching"
-    create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    fields:
-      - { label: "Quick Movie/Series Lookup (Optional)", name: "lookup", widget: "imdb_lookup", required: false }
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Type", name: "type", widget: "select", options: ["Movie", "Series", "Anime", "Documentary"], default: "Series" }
-      - { label: "Status", name: "status", widget: "select", options: ["Planned", "In progress", "Finished", "Dropped"], default: "In progress" }
-      - { label: "Progress (e.g. 50% or Ep 4/12)", name: "progress", widget: "string", required: false }
-      - { label: "Start Date", name: "start_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
-      - { label: "End Date", name: "end_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "", required: false }
-      - { label: "Rating (1–5)", name: "rating", widget: "number", value_type: "int", min: 0, max: 5, default: 0, required: false }
-      - { label: "Cover Image URL", name: "image", widget: "string", required: false }
-      - { label: "Conclusion", name: "conclusion", widget: "text", required: false }
-      - { label: "Review", name: "notes", widget: "text", required: false }
-      - label: "Notes & Highlights"
-        name: "notes_list"
-        widget: "list"
-        required: false
+    files:
+      - name: "watching_list"
+        label: "All Watch Entries"
+        file: "data/watching.json"
         fields:
-          - { label: "Note Type", name: "note_type", widget: "select", options: ["Quote", "Scene", "Reflection", "Review"], default: "Quote" }
-          - { label: "Created Date", name: "created_at", widget: "string", required: false }
-          - { label: "Season / Episode / Timestamp", name: "location", widget: "string", required: false }
-          - { label: "Content", name: "quote", widget: "markdown" }
+          - name: "entries"
+            label: "Watch Entries"
+            label_singular: "Watch Entry"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.status}})"
+            fields:
+              - { label: "Quick Movie/Series Lookup (Optional)", name: "lookup", widget: "imdb_lookup", required: false }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Type", name: "type", widget: "select", options: ["Movie", "Series", "Anime", "Documentary"], default: "Series" }
+              - { label: "Status", name: "status", widget: "select", options: ["Planned", "In progress", "Finished", "Dropped"], default: "In progress" }
+              - { label: "Progress (e.g. 50% or Ep 4/12)", name: "progress", widget: "string", required: false }
+              - { label: "Start Date", name: "start_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+              - { label: "End Date", name: "end_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "", required: false }
+              - { label: "Rating (1–5)", name: "rating", widget: "number", value_type: "int", min: 0, max: 5, default: 0, required: false }
+              - { label: "Cover Image URL", name: "image", widget: "string", required: false }
+              - { label: "Conclusion", name: "conclusion", widget: "text", required: false }
+              - { label: "Review", name: "notes", widget: "text", required: false }
+              - label: "Notes & Highlights"
+                name: "notes_list"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Note Type", name: "note_type", widget: "select", options: ["Quote", "Scene", "Reflection", "Review"], default: "Quote" }
+                  - { label: "Created Date", name: "created_at", widget: "string", required: false }
+                  - { label: "Season / Episode / Timestamp", name: "location", widget: "string", required: false }
+                  - { label: "Content", name: "quote", widget: "markdown" }

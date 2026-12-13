@@ -428,11 +428,28 @@ if(window.netlifyIdentity){
   });
 }
 
-fetch('./entries.json',{cache:'no-store'})
-  .then(r=>r.ok?r.json():[])
-  .then(data=>{entries=Array.isArray(data)?data:[];render()})
-  .catch(()=>{entries=[];render()});
-})();
+Promise.all([
+  fetch('./data/reading.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : { entries: [] }),
+  fetch('./data/watching.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : { entries: [] })
+])
+  .then(([readData, watchData]) => {
+    const readList = (readData.entries || []).map((e, i) => ({
+      ...e,
+      id: e.id || `read-${i}`,
+      category: 'read'
+    }));
+    const watchList = (watchData.entries || []).map((e, i) => ({
+      ...e,
+      id: e.id || `watch-${i}`,
+      category: 'watch'
+    }));
+    entries = [...readList, ...watchList];
+    render();
+  })
+  .catch(() => {
+    entries = [];
+    render();
+  });
 </script>
 </body>
 </html>
