@@ -227,6 +227,241 @@ Promise.all([
     const colName = kind(e) === 'watch' ? 'watching' : 'reading';
     const fileEntryName = kind(e) === 'watch' ? 'watching_list' : 'reading_list';
     $('editLink').href = `/admin/#/collections/${colName}/entries/${fileEntryName}`;
+
+    document.title=`${e.title} — My Journey Log`;
+
+    // 1. Header / Overview Card
+    const headerCard=el('article','reader-surface overflow-hidden mb-4');
+    if(e.image){
+      const img=el('img','w-100');
+      img.src=e.image;
+      img.alt=e.title||'Cover image';
+      img.style.maxHeight='360px';
+      img.style.objectFit='cover';
+      headerCard.append(img);
+    }
+
+    const body=el('div','p-4');
+    const meta=el('div','d-flex flex-wrap align-items-center gap-2 small mb-2');
+    meta.style.color='var(--muted-ink)';
+    meta.append(el('span','badge '+(kind(e)==='watch'?'badge-watch':'badge-read'),e.type||'Log'));
+    if(e.status)meta.append(el('span','badge badge-status',e.status));
+    if(e.progress)meta.append(el('span','','· '+e.progress));
+    const dateLabel=formatDates(e);
+    if(dateLabel)meta.append(el('span','','· '+dateLabel));
+    body.append(meta);
+
+    body.append(el('h1','h3 fw-bold mb-2',e.title));
+
+    const r=Math.min(5,Math.max(0,Number(e.rating)||0));
+    if(r){
+      const st=el('div','fs-5 mb-3',('★'.repeat(r))+('☆'.repeat(5-r)));
+      st.style.color='var(--daisy-yellow)';
+      body.append(st);
+    }
+
+    if(e.conclusion){
+      const concl=el('div','p-3 rounded-3 mb-3');
+      concl.style.backgroundColor='var(--pink-soft)';
+      concl.style.border='1px solid var(--pink)';
+      concl.append(el('div','fw-bold small text-uppercase mb-1','Conclusion'));
+      const cText=el('div','mb-0',e.conclusion);
+      cText.style.whiteSpace='pre-wrap';
+      concl.append(cText);
+      body.append(concl);
+    }
+
+    if(e.notes){
+      const revTitle=el('div','fw-bold small text-uppercase mb-1','Review');
+      revTitle.style.color='var(--muted-ink)';
+      const rev=el('div','mb-0',e.notes);
+      rev.style.whiteSpace='pre-wrap';
+      rev.style.lineHeight='1.65';
+      body.append(revTitle,rev);
+    }
+
+    headerCard.append(body);
+    box.append(headerCard);
+
+    // 2. Notes Section
+    const rawNotes=Array.isArray(e.notes_list)?e.notes_list:[];
+    const notesSection=el('section','mt-4');
+
+    const titleEl=el('h2','h4 fw-bold pb-2 mb-2','Notes');
+    titleEl.style.borderBottom='1.5px solid rgba(157, 141, 241, 0.25)';
+    notesSection.append(titleEl);
+
+    const countEl=el('div','small fw-semibold mb-3');
+    countEl.style.color='var(--muted-ink)';
+    notesSection.append(countEl);
+
+    const types=['All',...new Set(rawNotes.map(n=>n.note_type).filter(Boolean))];
+
+    const filterRow=el('div','d-flex align-items-center gap-2 mb-2');
+    filterRow.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="#76718a"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></svg>`;
+    const filterBtn=el('button','pill-control','Note type: All');
+    filterBtn.type='button';
+    filterBtn.onclick=()=>{
+      const idx=types.indexOf(noteFilter);
+      noteFilter=types[(idx+1)%types.length];
+      filterBtn.textContent=`Note type: ${noteFilter}`;
+      renderNotes();
+    };
+    filterRow.append(filterBtn);
+    notesSection.append(filterRow);
+
+    const sortRow=el('div','d-flex align-items-center gap-2 mb-3');
+    sortRow.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#76718a" stroke-width="2"><path d="M3 6h13M3 12h9M3 18h5M17 4v16m0 0l-4-4m4 4l4-4"/></svg>`;
+    const sortBtn=el('button','pill-control','Created ▼');
+    sortBtn.type='button';
+    sortBtn.onclick=()=>{
+      sortDesc=!sortDesc;
+      sortBtn.textContent=sortDesc?'Created ▼':'Created ▲';
+      renderNotes();
+    };
+    sortRow.append(sortBtn);
+    notesSection.append(sortRow);
+
+    const cardsContainer=el('div','d-flex flex-column gap-3');
+    notesSection.append(cardsContainer);
+    box.append(notesSection);
+
+    async function shareNoteAsImage(entryTitle, item, btn) {
+      if (!window.html2canvas) return;
+      const origHtml = btn.innerHTML;
+      btn.style.opacity = '0.5';
+
+      const stage = $('share-stage');
+      const daisySvg = `<svg width="20" height="20" viewBox="0 0 64 64" fill="none"><g fill="#fffdf7" stroke="#d4c29a" stroke-width="2"><ellipse cx="32" cy="14" rx="6" ry="12"/><ellipse cx="32" cy="50" rx="6" ry="12"/><ellipse cx="14" cy="32" rx="12" ry="6"/><ellipse cx="50" cy="32" rx="12" ry="6"/><ellipse cx="19.3" cy="19.3" rx="6" ry="12" transform="rotate(-45 19.3 19.3)"/><ellipse cx="44.7" cy="44.7" rx="6" ry="12" transform="rotate(-45 44.7 44.7)"/><ellipse cx="44.7" cy="19.3" rx="6" ry="12" transform="rotate(45 44.7 19.3)"/><ellipse cx="19.3" cy="44.7" rx="6" ry="12" transform="rotate(45 19.3 44.7)"/></g><circle cx="32" cy="32" r="10" fill="#f4c430"/></svg>`;
+
+      const card = el('div', 'share-export-card');
+      card.innerHTML = `
+        <div class="share-export-badge">${item.note_type || 'Quote'}</div>
+        <div class="share-export-quote" style="${item.note_type === 'Quote' ? 'font-style:italic;' : ''}">
+          ${window.marked ? marked.parse(item.quote || '') : (item.quote || '')}
+        </div>
+        <div class="share-export-source">— ${entryTitle}${item.location ? ' · ' + item.location : ''}</div>
+        <div class="share-export-watermark">
+          <span class="share-watermark-brand">${daisySvg}<span>My Journey Log</span></span>
+          <span>${location.hostname || 'thejourneyofmine.netlify.app'}</span>
+        </div>
+      `;
+      stage.replaceChildren(card);
+
+      try {
+        const canvas = await html2canvas(card, { scale: 2, backgroundColor: null });
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+        const fileName = `${(entryTitle || 'quote').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: entryTitle });
+        } else {
+          const link = document.createElement('a');
+          link.download = fileName;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        }
+      } finally {
+        stage.replaceChildren();
+        btn.innerHTML = origHtml;
+        btn.style.opacity = '1';
+      }
+    }
+
+    function renderNotes(){
+      let list=rawNotes.filter(n=>noteFilter==='All'||n.note_type===noteFilter);
+      if(!sortDesc)list=[...list].reverse();
+
+      countEl.textContent=`${list.length} ${list.length===1?'note':'notes'}`;
+      cardsContainer.replaceChildren();
+
+      if(!list.length){
+        const empty=el('div','note-card text-center small');
+        empty.style.color='var(--muted-ink)';
+        empty.textContent='No notes added yet. Add quotes or highlights under "Notes & Highlights" in Edit in CMS.';
+        cardsContainer.append(empty);
+        return;
+      }
+
+      list.forEach((item,idx)=>{
+        const card=el('div','note-card');
+
+        // Top-right ribbon badge
+        const ribbonWrap=el('div','d-flex justify-content-end mb-2');
+        const ribbon=el('div','note-ribbon');
+        ribbon.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span>${item.note_type||'Review'}</span>`;
+        ribbonWrap.append(ribbon);
+        card.append(ribbonWrap);
+
+        // Date & Page/Episode row
+        const subMeta=el('div','d-flex justify-content-between align-items-center small fw-semibold mb-3');
+        subMeta.style.color='var(--muted-ink)';
+        subMeta.append(
+          el('span','',item.created_at||''),
+          el('span','',item.location||'')
+        );
+        card.append(subMeta);
+
+        // Rich Markdown Quote/Note block
+        if(item.quote){
+          const qDiv=el('div','note-quote mb-3');
+          if(item.note_type==='Quote')qDiv.style.fontStyle='italic';
+          qDiv.innerHTML=window.marked?marked.parse(item.quote):item.quote;
+          card.append(qDiv);
+        }
+
+        // Bottom action bar (check, heart, copy, share)
+        const actions=el('div','d-flex align-items-center justify-content-between pt-2');
+        const leftIcons=el('div','d-flex align-items-center gap-3');
+
+        const checkBtn=el('button','icon-btn');
+        checkBtn.type='button';
+        checkBtn.title='Reviewed';
+        checkBtn.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>`;
+
+        const heartBtn=el('button','icon-btn');
+        heartBtn.type='button';
+        heartBtn.title='Favorite';
+        heartBtn.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+        const favKey=`fav_${e.id}_${idx}`;
+        if(localStorage.getItem(favKey))heartBtn.classList.add('liked');
+        heartBtn.onclick=()=>{
+          const liked=heartBtn.classList.toggle('liked');
+          if(liked)localStorage.setItem(favKey,'1');
+          else localStorage.removeItem(favKey);
+        };
+
+        const copyBtn=el('button','icon-btn');
+        copyBtn.type='button';
+        copyBtn.title='Copy note';
+        copyBtn.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+        copyBtn.onclick=()=>{
+          navigator.clipboard?.writeText(item.quote||'');
+          copyBtn.classList.add('copied');
+          setTimeout(()=>copyBtn.classList.remove('copied'),1200);
+        };
+
+        const shareBtn=el('button','icon-btn');
+        shareBtn.type='button';
+        shareBtn.title='Share quote card image';
+        shareBtn.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`;
+        shareBtn.onclick=()=>shareNoteAsImage(e.title,item,shareBtn);
+
+        leftIcons.append(checkBtn,heartBtn,copyBtn,shareBtn);
+        actions.append(leftIcons);
+        card.append(actions);
+
+        cardsContainer.append(card);
+      });
+    }
+
+    renderNotes();
+  })
+  .catch(()=>{
+    $('content').replaceChildren(el('div','alert alert-danger','Could not load entry details.'));
+  });
+})();
 </script>
 </body>
 </html>
