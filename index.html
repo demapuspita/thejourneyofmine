@@ -170,8 +170,8 @@ function makeNavArrows(onPrev, onNext) {
 
 function render(){
   $('newBtn').href = filter === 'read'
-    ? '/admin/#/collections/reading/new'
-    : '/admin/#/collections/watching/new';
+    ? '/admin/#/collections/reading/entries/reading_list'
+    : '/admin/#/collections/watching/entries/watching_list';
   
   $('journeyBanner').textContent = filter === 'read'
     ? '*:･ﾟ✧*:･ﾟ Reading Journey *:･ﾟ✧*:･ﾟ'
