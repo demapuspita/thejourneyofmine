@@ -200,7 +200,7 @@ function render(){
     return d;
   }));
 
-  const getPrimaryDate = e => e.end_date || e.start_date || e.date || '';
+  const getPrimaryDate = e => String(e.end_date || e.start_date || e.date || '').slice(0, 10);
   const q = $('search').value.trim().toLowerCase();
   const s = $('fstatus').value;
   const list = $('list');
@@ -309,7 +309,7 @@ function render(){
     const availableYears = [...new Set(monthlyEntries.map(getYear))]
       .sort((a, b) => (a === 'Undated' ? 1 : b === 'Undated' ? -1 : b.localeCompare(a)));
 
-    let selectedYear = availableYears[0]; // Defaults to most recent year (e.g. "2026")
+    let selectedYear = availableYears[0];
     const monthBox = el('section', 'carousel-section-box');
 
     const renderMonthlyCarousel = () => {
@@ -370,7 +370,7 @@ function render(){
         makeNavArrows(() => goSlide(slideIdx - 1), () => goSlide(slideIdx + 1))
       );
 
-      // Year Filter Pills Row (shown when entries span multiple years or to display active year)
+      // Year Filter Pills Row
       const yearBar = el('div', 'd-flex flex-wrap align-items-center gap-2 mb-3');
       const yearTabs = availableYears.length > 1 ? [...availableYears, 'All'] : availableYears;
 
@@ -411,6 +411,7 @@ function render(){
     renderMonthlyCarousel();
     list.append(monthBox);
   }
+}
 
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
   filter=b.dataset.f;
