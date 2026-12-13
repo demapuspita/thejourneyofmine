@@ -1,0 +1,1828 @@
+{
+  "entries": [
+    {
+      "title": "86",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "256/256",
+      "start_date": "2026-10-15",
+      "end_date": "2026-10-23",
+      "rating": 3,
+      "image": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1299062980i/10642206.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Tiga dalam Kayu",
+      "type": "Book",
+      "status": "In progress",
+      "progress": "32/168",
+      "start_date": "2026-10-23",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1645934549i/60503957.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Lebih Putih Dariku",
+      "type": "Book",
+      "status": "In progress",
+      "progress": "140/288",
+      "start_date": "2026-09-30",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1655456886i/61304582.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Pasien",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "120/120",
+      "start_date": "2026-09-29",
+      "end_date": "2026-09-29",
+      "rating": 3,
+      "image": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1744679832i/205345677.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2026-09-29",
+          "location": "Page 1",
+          "quote": "Banyak orang yang saya temui melakukan sesuatu atas dasar kebaikan. Dia melakukan sesuatu yang menurutnya baik, tetapi hal itu melukai orang lain. Pada akhirnya, saya rasa apa yang selama ini disebut 'kebaikan' adalah sesuatu yang abu-abu. Seseorang hanya menjadi protagonis dalam kehidupannya sendiri, tanpa tahu dia memainkan peran antagonis dalam kehidupan orang lain"
+        }
+      ]
+    },
+    {
+      "title": "Jalan Tak Ada Ujung",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "167/167",
+      "start_date": "2026-09-20",
+      "end_date": "2026-09-21",
+      "rating": 3,
+      "image": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1377676837i/1910412.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Entrok",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "282/282",
+      "start_date": "2026-09-19",
+      "end_date": "2026-09-20",
+      "rating": 3,
+      "image": "/images/uploads/book_1789835413669.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "The lord of the rings : The fellowship of the ring",
+      "type": "Book",
+      "status": "In progress",
+      "progress": "87/501",
+      "start_date": "2026-09-13",
+      "end_date": "",
+      "rating": 0,
+      "image": "/images/uploads/book_1789307919663.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "The Kamogawa Food Detectives (Kamogawa Food Detectives, #1)",
+      "type": "Book",
+      "status": "In progress",
+      "progress": "28/200",
+      "start_date": "2026-07-09",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1692885892i/154488299._UX87_.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Merantau ke Deli",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "206/206",
+      "start_date": "2024-02-02",
+      "end_date": "2026-06-01",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=6v3hDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Di Bawah Lindungan Ka'bah",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "90/90",
+      "start_date": "2026-05-25",
+      "end_date": "2026-05-25",
+      "rating": 4,
+      "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1753126635i/230453707._UY87_.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Terusir",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "112/112",
+      "start_date": "2026-05-24",
+      "end_date": "2026-05-24",
+      "rating": 4,
+      "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1752684584i/229306756._UY87_.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Kokokan Mencari Arumbawangi",
+      "type": "Book",
+      "status": "In progress",
+      "progress": "232/348",
+      "start_date": "2026-01-27",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1593344145i/54301660.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2026-01-27",
+          "location": "Page 6",
+          "quote": "Kalau belum dicoba, tidak boleh berpikir yang paling buruk. Lebih baik tidak tahu kalau yang paling buruk bisa terjadi."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2026-02-14",
+          "location": "Page 17",
+          "quote": "...tidak ada orang yang tidak pernah sedih. Dunia ini butuh keseimbangan. Yang ada hanya orang yang terlatih mengendalikan kesedihannya dengan mengambil napas panjang-panjang atau pandai menutupinya dengan menarik kedua sudut mulutnya ke atas."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2026-10-25",
+          "location": "Page 186",
+          "quote": "Menyeramkan bukan, ketika yang salah akan menjadi kebenaran bila ada dukungan? Sedangkan, kebenaran yang tanpa teman, akan dikucilkan dan terlupakan."
+        }
+      ]
+    },
+    {
+      "title": "Laskar Pelangi",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "534/534",
+      "start_date": "2025-06-18",
+      "end_date": "2026-01-25",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1489732961i/1362193.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2025-06-19",
+          "location": "",
+          "quote": "egalitarian \naristokrasi"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2025-10-04",
+          "location": "Page 377",
+          "quote": "orang-orang pintar sering bicara meracau dengan istilah yang tak membumi dan teori-teori tingkat tinggi bukan untuk menemukan karya ilmiah tapi untuk membodohi orang-orang miskin."
+        }
+      ]
+    },
+    {
+      "title": "Amba",
+      "type": "Book",
+      "status": "In progress",
+      "progress": "370/569",
+      "start_date": "2025-12-27",
+      "end_date": "",
+      "rating": 0,
+      "image": "/images/uploads/book_1766809887761.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Madre: Kumpulan Cerita",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "162/162",
+      "start_date": "2025-10-08",
+      "end_date": "2025-11-23",
+      "rating": 3,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1309613957i/11924352.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Di kaki Bukit Cibalak",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "172/172",
+      "start_date": "2025-10-10",
+      "end_date": "2025-10-11",
+      "rating": 3,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1464968747i/1302792.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Bumi Manusia (Tetralogi Buru, #1)",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "535/535",
+      "start_date": "2025-10-09",
+      "end_date": "2025-10-09",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1565658920i/1398034.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2025-10-09",
+          "location": "Page 37",
+          "quote": "Berbahagialah dia yang makan dari keringatnya sendiri, bersuka karena usahanya sendiri, dan maju karena pengalamannya sendiri."
+        }
+      ]
+    },
+    {
+      "title": "23:59",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "236/236",
+      "start_date": "2025-09-20",
+      "end_date": "2025-10-08",
+      "rating": 3,
+      "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1682917280i/145627262._UX87_.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Le Petit Prince: Pangeran Cilik",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "124/124",
+      "start_date": "2025-10-07",
+      "end_date": "2025-10-07",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1324474962i/13272459.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Kesetiaan Mr. X- cover baru",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "320/320",
+      "start_date": "2024-06-07",
+      "end_date": "2025-10-06",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=JCI6EAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Pachinko",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "576/458",
+      "start_date": "2024-02-28",
+      "end_date": "2025-10-05",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=EErEDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Ronggeng Dukuh Paruk",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "412/412",
+      "start_date": "2025-08-08",
+      "end_date": "2025-10-01",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=6lZwh_jraZUC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Ayah Dan Sirkus Pohon",
+      "type": "Book",
+      "status": "In progress",
+      "progress": "110/204",
+      "start_date": "2025-09-20",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1580788778i/50993211._UX87_.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Tangis di Rinai Gerimis - Cries in the Drizzle",
+      "type": "Book",
+      "status": "In progress",
+      "progress": "27/312",
+      "start_date": "2025-05-14",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1605672608i/55924615.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Pasung Jiwa",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "328/328",
+      "start_date": "2025-01-14",
+      "end_date": "2025-05-13",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1366166399i/17826264.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Induk Gajah",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "228/228",
+      "start_date": "2025-01-09",
+      "end_date": "2025-01-14",
+      "rating": 2,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1691374225i/195817511.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2025-01-10",
+          "location": "Page 26",
+          "quote": "Ada kecantikkan yang timbul dari nilai-nilai tak kasatmata, yang hanya bisa ditangkap mata yang tidak menyembab rupa."
+        }
+      ]
+    },
+    {
+      "title": "The Story of Doctor Dolittle",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "164/164",
+      "start_date": "2025-01-07",
+      "end_date": "2025-01-09",
+      "rating": 4,
+      "image": "/images/uploads/book_1736224508153.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2025-01-09",
+          "location": "Page 133",
+          "quote": "Pepatah bilang, 'Tidak perlu mendapatkan sesuatu yang lebih daripada yang kita butuhkan'."
+        }
+      ]
+    },
+    {
+      "title": "Dwilogi Padang Bulan",
+      "type": "Book",
+      "status": "In progress",
+      "progress": "106/521",
+      "start_date": "2025-01-06",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1358385185i/11354545.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Aroma Karsa",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "696/696",
+      "start_date": "2024-09-13",
+      "end_date": "2025-01-02",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=fsUHEQAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Re:",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "166/166",
+      "start_date": "2024-12-27",
+      "end_date": "2024-12-31",
+      "rating": 3,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1398482924i/22013160.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Ada Berita Apa Hari Ini, Den Sastro?",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "124/124",
+      "start_date": "2024-12-24",
+      "end_date": "2024-12-27",
+      "rating": 3,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1213250585i/3424398.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Jerum",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "194/194",
+      "start_date": "2024-11-06",
+      "end_date": "2024-11-07",
+      "rating": 4,
+      "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1608131469i/56310644._UX87_.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2024-11-06",
+          "location": "Page 10",
+          "quote": "Cinta mengubah keinginan jadi ambisi yang menggila. Cinta mengubah kemustahilan jadi kenyataan. Dan, kematian pun menjadi indah karena cinta."
+        }
+      ]
+    },
+    {
+      "title": "Dua Muka Daun Pintu",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "201/201",
+      "start_date": "2024-10-27",
+      "end_date": "2024-11-06",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1630905296i/58933496.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Perempuan yang Menangis kepada Bulan Hitam",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "324/324",
+      "start_date": "2024-10-22",
+      "end_date": "2024-10-27",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1604022613i/55817473.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Semua Tentang Masa Lalu",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "107/107",
+      "start_date": "2024-10-18",
+      "end_date": "2024-10-19",
+      "rating": 3,
+      "image": "https://books.google.com/books/content?id=WJCkEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Sepasang Sepatu Tua",
+      "type": "Book",
+      "status": "In progress",
+      "progress": "51/120",
+      "start_date": "2024-10-19",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1552099295i/44309960.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2024-10-19",
+          "location": "",
+          "quote": "Kamu juga tahu tentunya, bahwa pilihan jadi gila itu sangat berat syaratnya dan sangat besar tanggung jawabnya. Sebab hanya orang yang benar-benar tebal imannya yang diloloskan pilihannya menjadi gila."
+        }
+      ]
+    },
+    {
+      "title": "Kupikir Segalanya Akan Beres Saat Aku Dewasa",
+      "type": "Book",
+      "status": "Dropped",
+      "progress": "304/304",
+      "start_date": "2023-12-15",
+      "end_date": "2024-10-18",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1617683110i/57643722.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Negeri 5 Menara",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "440/440",
+      "start_date": "2024-04-04",
+      "end_date": "2024-10-18",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=E-I8DwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2024-06-16",
+          "location": "Page 106",
+          "quote": "Man shabara zhafira. Siapa yang bersabar akan beruntung. Jangan risaukan penderitaan hari ini, jalani saja dan lihatlah apa yang terjadi di depan. Karena yang kita tuju bukanlah sekarang, tapi ada yang lebih besar dan prinisipil, yaitu menjadi manusia yang telah menemukan misinya dalam hidup."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-06-16",
+          "location": "Page 108",
+          "quote": "Jadi pilihlah suasana hati kalian, dalam situasi paling kacau sekalipun. Karena kalianlah master dan penguasa hati kalian. Dan hati yang selalu bisa dikuasai pemiliknya, adalah hati orang sukses."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-06-17",
+          "location": "Page 136",
+          "quote": "Pasang niat kuat, berusaha keras dan berdoa khusyuk, lambat laun, apa yang kalian perjuangkan akan berhasil. Ini sunnatullah-hukum Tuhan."
+        }
+      ]
+    },
+    {
+      "title": "Rasa Ini",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "194/194",
+      "start_date": "2024-10-17",
+      "end_date": "2024-10-18",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1431787447i/25548429.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2024-10-18",
+          "location": "Page 190",
+          "quote": "Put, biarkan rasa cinta di hatimu, dan rasa cinta di hatiku berjalan sendiri-sendiri. Biarkan cinta kita akan mati dalam pelukan sepi karena kita memang gak seharusnya saling memiliki walau saling mencintai."
+        }
+      ]
+    },
+    {
+      "title": "The War that Saved My Life",
+      "type": "Book",
+      "status": "In progress",
+      "progress": "4/100",
+      "start_date": "2024-07-19",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://books.google.com/books/content?id=w5DMAwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Emperor's Consort",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "596/596",
+      "start_date": "2024-07-08",
+      "end_date": "2024-07-18",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1511148332i/36627232.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Tenang, Senang, Menang",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "212/212",
+      "start_date": "2024-07-05",
+      "end_date": "2024-07-12",
+      "rating": 3,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1470787305i/31395507.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2024-07-12",
+          "location": "Page 56",
+          "quote": "Kepanikan menutup semua pintu kesempatan yang ada. Ketenangan menciptakan jalan keluar yang tidak terduga."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-07-12",
+          "location": "Page 70",
+          "quote": "Janganlah pernah menyalahkan dunia luar yang belum bersahabat, karena itu akan menghentikan langkahmu."
+        }
+      ]
+    },
+    {
+      "title": "Hingga Ujung Waktu",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "81/81",
+      "start_date": "2024-02-27",
+      "end_date": "2024-02-28",
+      "rating": 3,
+      "image": "/images/uploads/book_1709139531036.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-29",
+          "location": "Page 49",
+          "quote": "Hingga ujung waktu\nyang telah ditentukan,\ncinta mempertemukan kedua insan\ndalam lautan kebahagiaan"
+        }
+      ]
+    },
+    {
+      "title": "Wanita yang Ingin Hilang Ingatan",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "100/100",
+      "start_date": "2024-02-24",
+      "end_date": "2024-02-27",
+      "rating": 3,
+      "image": "https://books.google.com/books/content?id=zrteEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Young Adult: The Arson Project",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "275/368",
+      "start_date": "2024-02-20",
+      "end_date": "2024-02-24",
+      "rating": 3,
+      "image": "https://books.google.com/books/content?id=bKFwEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "My Passion is Magic",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "182/182",
+      "start_date": "2024-02-13",
+      "end_date": "2024-02-20",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=frSMDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-21",
+          "location": "",
+          "quote": "Terkadang kita tidak bisa menggenggam dua hal sekaligus. Jika ingin menggenggam yang satu, kita harus melepas yang lain. Tapi bukan berarti aku mau melepasmu. Walaupun kita jauh, aku tetap akan menggenggammu."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-21",
+          "location": "",
+          "quote": "Jangan terlalu mencemaskan sesuatu yang belum ada, masa depan itu belum ada. Jika kita terlalu mencemaskan sesuatu yang belum ada, bisa-bisa yang kita miliki saat ini tidak terlalu kita perhatikan dan akhirnya pun akan menghilang. Nikmatilah apa yang ada sekarang."
+        }
+      ]
+    },
+    {
+      "title": "Tingka",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "190/190",
+      "start_date": "2024-02-10",
+      "end_date": "2024-02-13",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=8VLJEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Tentang Aku dan Kau yang (Tak) Pernah Menjadi Kita",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "104/104",
+      "start_date": "2024-02-13",
+      "end_date": "2024-02-13",
+      "rating": 3,
+      "image": "https://books.google.com/books/content?id=KeKMDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 12",
+          "quote": "Jika sedang bergurau\nJangan datang menawarkan rasa,\nsebab tak seorang pun ingin,\ndibakar patah hati"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 14",
+          "quote": "Aku berusaha keras,\nhingga merintih, \nlebam pada dada,\nternyata sulit,\nuntuk tak merindukanmu."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 17",
+          "quote": "Bukan tak tahu\nNamun hati terlalu lama menunggu\nHingga kupertanyakan cinta ini selalu\nMasih pantaskah sekali lagi kutawarkan rasa ini untukmu"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 18",
+          "quote": "Bukan siang yang terlalu cerah\nJangan salahkan malam yang semakin pekat\nKita nyaris menjadi kekasih\nKarena aku kau hanya kumpulan angan di langit"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 21",
+          "quote": "Mengurai asa\nLuluh lantakkan harap\nHingga berhenti di persimpangan jalan\nLantas berpisah,\nsaling tak mengenal\nBeruntung menempuh arah yang sama\nMeski tak bertemu di akhir perjalanan"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 23",
+          "quote": "Ada yang lebih parah dari patah hati\nKenyataannya ia tak pernah ingin memilikiku.\nSedang aku menangis merobek langit"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 29",
+          "quote": "Gadis itu pejuang tangguh\nMencintai hingga terluka\nNamun kau masih saja abai.\nHingga dia pergi\nMengakhiri perjuangan\nDi ujung jalan, kamu mengejar\nMencoba mengulang semua cerita.\nTapi kau luput,\ngadis yang tak dihargai,\nakan lari menjauh,\ntak pernah kembali"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 41",
+          "quote": "Aku tahu,\nsakitnya menyebar luas\naku harus tangguh bertahan\nsebab aku mencintaimu setelah ini\nmeski kepingan dirimu telah dirampas\noleh masa lalu,\nyang pernah kau cintai sepenuh hati"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 43",
+          "quote": "Kamu tak hidup di masa lalu,\nada jalur baru bernama masa depan\nKau hanya perlu memilih\nbersama masa lampau yang begitu indah di awal,\natau masa depan yang akhirnya pasti membahagiakan"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 46",
+          "quote": "Aku secuek ini \nKarena dulu aku pecinta yang baik\nlantas disia-siakan,\nsaat mencoba menetap pada satu hati"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 61",
+          "quote": "Kupikir masa lalu itu sudah lewat,\ntertinggal\ndilupakan oleh pemiliknya,\nNamun dia masih saja bercerita,\ntentang cintanya di masa silam,\nlupa ada yang mencintainya sekarang"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 67",
+          "quote": "Kau bilang menetap\nAku berjuang sekuat tenaga\nNyatanya cintamu tak utuh\nInginmu semu\nTanganmu terlebih dulu mendorongku pergi\nMengabaikan perjuanganku"
+        }
+      ]
+    },
+    {
+      "title": "The Stable Boy & The Princess : Pekerja Istal Dan Sang Putri",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "24/24",
+      "start_date": "2024-02-09",
+      "end_date": "2024-02-09",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=epq0DwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "The Fruit Seller And The Pearl : Penjual Buah Dan Mutiara",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "24/24",
+      "start_date": "2024-02-09",
+      "end_date": "2024-02-09",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=eJq0DwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "The White Cat in the Garage",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "24/24",
+      "start_date": "2024-02-09",
+      "end_date": "2024-02-09",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1638673826i/59755714.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Sabdo Cinta Angon Kasih",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "260/260",
+      "start_date": "2024-02-02",
+      "end_date": "2024-02-08",
+      "rating": 3,
+      "image": "https://books.google.com/books/content?id=JQSHDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-02",
+          "location": "Page 63",
+          "quote": "Menghina Tuhan itu ndak harus membakar kitab suci-Nya. Kamu khawatir ndak bisa makan, khawatir ndak dapat jodoh. Kamu sudah menghina Tuhan."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-05",
+          "location": "Page 161",
+          "quote": "Mereka menyangka bahwa mencintai itu memiliki dan memiliki perempuan berarti melarangnya ini-itu."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-05",
+          "location": "Page 162",
+          "quote": "Bagaimana mereka akan mendapuk seseorang menjadi begini atau begitu kalau belum pernah menangis bersama riwayatnya? Bagaimana kita akan tertawa bersama seseorang kalau belum pernah menjadi bagian yang sah dari tangisnya?"
+        }
+      ]
+    },
+    {
+      "title": "Sutradara Itu Menghapus Dialog Kita",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "85/85",
+      "start_date": "2024-02-06",
+      "end_date": "2024-02-06",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=DNRCDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 20",
+          "quote": "Kita ternyata terlalu angkuh untuk tidak setia,\nterlalu gagap\nuntuk sekedar mengingat\nbabak pertama"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 43",
+          "quote": "Tidak setiap orang bisa menjejalkan \nkenangan ke besok. Di mana gerangan\ntempat terbaik baginya? Ia milik kemarin,\nmilik igauan yang tak kenal arah angin."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2024-02-13",
+          "location": "Page 43",
+          "quote": "Tidak setiap orang siap menuntun\nkenangan ke lusa. Di mana gerangan aku bisa merawatnya? Relakan saja:\nDewabrata pun tak menginginkan istana."
+        }
+      ]
+    },
+    {
+      "title": "Gajah Mada: Madakaripura Hamukti Moksa",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "594/594",
+      "start_date": "2024-01-28",
+      "end_date": "2024-02-01",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1476003925i/1439791.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Gajah Mada: Perang Bubat",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "448/448",
+      "start_date": "2024-01-19",
+      "end_date": "2024-01-28",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1476002995i/1439781.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Gajah Mada: Sumpah di Manguntur",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "706/706",
+      "start_date": "2024-01-08",
+      "end_date": "2024-01-19",
+      "rating": 4,
+      "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1393165249i/20890259._UX87_.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Gajah Mada: Bergelut Dalam Kemelut Takhta dan Angkara (Gajah ...",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "508/508",
+      "start_date": "2024-01-02",
+      "end_date": "2024-01-08",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1476001771i/1439654.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Gajah Mada",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "582/582",
+      "start_date": "2023-12-30",
+      "end_date": "2024-01-02",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1205411392i/1337353.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Keajaiban Toko Kelontong Namiya",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "400/400",
+      "start_date": "2023-12-23",
+      "end_date": "2023-12-30",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=dX0WEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-23",
+          "location": "Page 27",
+          "quote": "Meski tidak bisa memberi saran yang bermannfaat, setidaknya kita bisa menulis bahwa kita memahami perasaannya dan mendukungnya melakukan yang terbaik."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-30",
+          "location": "Page 398",
+          "quote": "Cobalah untuk mengubah sudut pandang. Karena peta Anda masih berupa kertas kosong, Anda jadi bebas menggambar apa saja. Semuanya terserah pada Anda. Anda bebas melakukan apa saja karena kesempatan terbentang luas dihadapan Anda."
+        }
+      ]
+    },
+    {
+      "title": "Tenggelamnya Kapal Van Der Wijck",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "270/270",
+      "start_date": "2023-12-27",
+      "end_date": "2023-12-28",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=RCSgDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-28",
+          "location": "Page 38",
+          "quote": "Dan cinta adalah melalui beberapa pintu. Ada dari pintu sayang, ada dari pintu kasih, ada dari pintu rindu, tetapi yang paling aman dan kekal ialah cinta yang melalui pintu kasihan itu."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-28",
+          "location": "Page 51",
+          "quote": "kalau perasaan hati itu hanya disimpan-simpan saja, tidak diutarakan dengan kejujuran, itulah yang bernama cinta palsu, cinta yang tidak percaya kepada diri sendiri."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-28",
+          "location": "Page 54",
+          "quote": "Ya sebab pepatah telah pernah menyebut, bahwasanya seorang memburu cinta adalah laksana memburu kijang di rimba belantara. Bertambah diburu bertambah jauh dia lari. Akhirnya tersesat di rimba, tak bisa pulang lagi."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-28",
+          "location": "Page 55",
+          "quote": "Jika hati kau diberi-Nya nikmat pula dengan cinta sebagaimana hatiku, marilah kita pelihara nikmat itu sebaik-baiknya, kita jaga dan kita pupuk, kita pelihara supaya jangan dicabut Tuhan kembali."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-28",
+          "location": "Page 57",
+          "quote": "Saya cinta akan dikau, biarlah hati kita sama-sama di rahmati Tuhan. Dan saya bersedia menempuh segala bahaya yang akan menimpa dan sengsara yang mengancam."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-28",
+          "location": "Page 69",
+          "quote": "Cintaku kepadamu telah memenuhi hatiku, telah terjadi sebagai nyawa dan badan adanya. Dan selalu saya berkata, biar Tuhan mendengarkan bahwa engkaulah yang akan jadi suamiku kelak, jika tidak sampai di dunia, biarlah di akhirat."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-28",
+          "location": "Page 142",
+          "quote": "Benarkah Hayati, bahwa sejak sekarang kitab kita telah tamat? Bila kita ketemu di tengah jalan, yang seorang akan menyisih ke jalan kiri dan yang seorang akan menyingkir ke jalan kanan?"
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-28",
+          "location": "Page 143",
+          "quote": "Ah Hayati, kalau kau tahu! Agaknya belum pernah orang lain jatuh cinta sebagaimana kejatuhanku ini. Dan bila kau alami kelak agaknya tidak juga akan kau dapati cinta sebagai cintaku."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-28",
+          "location": "Page 170",
+          "quote": "Cinta bukan mengajar kita lemah, tetapi membangkitkan kekuatan. Cinta bukan melemahkan semangat, tetapi membangkitkan semangat."
+        }
+      ]
+    },
+    {
+      "title": "Cinta Terkalang",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "146/146",
+      "start_date": "2023-12-28",
+      "end_date": "2023-12-28",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=D2jeDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Gadis Minimarket",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "160/160",
+      "start_date": "2023-12-26",
+      "end_date": "2023-12-27",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=jsj0DwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-27",
+          "location": "Page 82",
+          "quote": "Dunia normal adalah dunia yang tegas dan diam-diam selalu mengeliminasi objek yang dianggap asing. Mereka yang tak layak akan dibuang."
+        }
+      ]
+    },
+    {
+      "title": "Di Tanah Lada",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "254/254",
+      "start_date": "2023-12-25",
+      "end_date": "2023-12-26",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=y0lFDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-25",
+          "location": "Page 141",
+          "quote": "setiap kamu melukai orang, kamu melukai diri sendiri juga. Dan, setiap kamu membuat orang senang, kamu membuat kamu sendiri senang."
+        }
+      ]
+    },
+    {
+      "title": "In a blue moon",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "320/320",
+      "start_date": "2023-12-26",
+      "end_date": "2023-12-26",
+      "rating": 4,
+      "image": "/images/uploads/book_1703090880924.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Botchan",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "219/219",
+      "start_date": "2023-12-24",
+      "end_date": "2023-12-25",
+      "rating": 3,
+      "image": "https://books.google.com/books/content?id=K20qEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-24",
+          "location": "Page 72",
+          "quote": "Aku bertekad kalau tidak menang malam ini, aku akan menang besok; dan kalau tidak menang besok, aku akan menang hari berikutnya."
+        }
+      ]
+    },
+    {
+      "title": "Setelah Aku Pergi",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "215/215",
+      "start_date": "2023-12-24",
+      "end_date": "2023-12-24",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=4-A8DwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-24",
+          "location": "Page 67",
+          "quote": "Percuma punya macam-macam keinginan kalau kau tidak mencoba mewujudkannya."
+        }
+      ]
+    },
+    {
+      "title": "Laut Bercerita",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "394/394",
+      "start_date": "2023-12-22",
+      "end_date": "2023-12-23",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=e-ZDDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-23",
+          "location": "Page 1",
+          "quote": "Matilah engkau mati\nKau akan lahir berkali-kali...."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-23",
+          "location": "Page 100",
+          "quote": "Cinta datang begitu saja, tanpa rencana, tanpa pengumuman. Dia lahir dan tumbuh sebagai reaksi pertemuannya dengan sekuntum bunga...."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-23",
+          "location": "Page 225",
+          "quote": "Dia pernah mengatakan, jangan takut kepada gelap. Gelap adalah bagian dari kehidupan kita sehari-hari. Pada setiap gelap ada terang meski hanya secercah, meski hanya di ujung lorong."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-23",
+          "location": "Page 259",
+          "quote": "Yang paling sulit adalah menghadapi ketidakpastian."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-23",
+          "location": "Page 343",
+          "quote": "Tapi kaum ini sering lupa: menekan-nekan depresi dan rasa sedih sangat berbahaya."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-23",
+          "location": "Page 352",
+          "quote": "Dari alam manapun kau berada, berilah tanda, kode morse atau pesan apa pun agar aku tahu kau tenang dan bahagia."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-23",
+          "location": "Page 362",
+          "quote": "Aku sungguh kagum betapa dalam 'kematiannya' dia tetap hidup terus-menerus."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-23",
+          "location": "Page 366",
+          "quote": "jangan terjebak pada kenangan yang membuat kalian semua tak bisa meneruskan hidup."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-23",
+          "location": "Page 368",
+          "quote": "Aku mencintainya sepenuh hati. Kalau saja usiaku lebih panjang, dialah perempuan yang kuinginkan untuk bersama-sama membangun serangkaian huruf yang membentuk kata; kata menjadi kalimat dan kalimat menjadi sebuah cerita kehidupan."
+        }
+      ]
+    },
+    {
+      "title": "Resign!",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "288/288",
+      "start_date": "2023-12-21",
+      "end_date": "2023-12-22",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=QWtODwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-22",
+          "location": "Page 274",
+          "quote": "Dulu aku pikir nikah itu ribet, pusing, atau malah akan membuat karier aku terhambat. Tetapi waktu aku sadar kalau aku suka kamu, yang kebayang adalah kamu jadi ibu dari anak-anakku. That way, marriage seems like a peaceful life."
+        }
+      ]
+    },
+    {
+      "title": "Gadis Kretek",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "284/284",
+      "start_date": "2023-12-21",
+      "end_date": "2023-12-21",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1329385732i/13487229.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "Page 218",
+          "quote": "Aku pasti pulang ke kamu, Jeng. Aku ini sudah capek bertualang, pindah satu kota ke kota lain. Rumahku itu kamu."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "Page 226",
+          "quote": "Mas ndak perlu ngurus aku, apalagi ngurus Kretek Gadis. Mas bisa ngapain aja sesuka Mas. Dan Mas akhirnya lupa sama aku."
+        }
+      ]
+    },
+    {
+      "title": "Yang Fana Adalah Waktu",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "212/212",
+      "start_date": "2023-12-21",
+      "end_date": "2023-12-21",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=LyK0EAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "Page 6",
+          "quote": "Aku suka melisankanmu, Ping, sebab kau memang diciptakan untuk aku baca. Selama ini kau bagiku adalah terutama bunyi dan bukan huruf. Aku selalu mendengarmu di manapun meski tidak melihatmu, meski tidak selalu bisa menatap dan meraba ujudmu."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "Page 8",
+          "quote": "Yang terjadi antara kita waktu itu adalah awal penghayatan yang masih saja berlangsung sampai hari ini yang aku pikir menjadi semakin lama semakin sulit aku pahami."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "Page 106",
+          "quote": "Tetapi, yakinlah, Sar, aku tidak akan tersesat kemana-mana, aku telah ditakdirkan untuk tersesat hanya dalam dirimu."
+        }
+      ]
+    },
+    {
+      "title": "Pingkan Melipat Jarak",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "131/131",
+      "start_date": "2023-12-20",
+      "end_date": "2023-12-20",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=jto8DwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "Page 46",
+          "quote": "Aku akan mencarimu, Sar, sampai ke seberang cakrawala, naik turun bianglala, berkendara buih samudra, berselancar di permukaan cahaya."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "Page 4",
+          "quote": "Kalau aku menatap matamu, yang kusaksikan adalah bintang bersinar nun di sana, bertahun-tahun cahaya jaraknya dari sini, yang mungkin sekarang tak ada lagi sebab sudah masuk ke Lubang Hitam di semesta."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "Page 4",
+          "quote": "Kalau hujan turun aku merasa kita hanya berdua saja di dunia.\nTetapi sekarang tidak turun hujan."
+        }
+      ]
+    },
+    {
+      "title": "Hujan Bulan Juni",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "144/144",
+      "start_date": "2023-12-20",
+      "end_date": "2023-12-20",
+      "rating": 4,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1434455898i/25736858.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "Page 72",
+          "quote": "Ketika berkeliling di Solo itulah Sarwono habis-habisan meyakini bahwa cintanya kepada Pingkan adalah takdir dan bukan sekedar nasib.\nTakdir tidak bisa diubah. Nasib tergantung kepada usaha manusia."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "Page 20",
+          "quote": "Nasib memang diserahkan kepada manusia untuk digarap, tetapi takdir harus ditandatangani di atas materai dan tidak boleh digugat kalau nanti terjadi apa-apa, baik atau buruk."
+        }
+      ]
+    },
+    {
+      "title": "Seribu Wajah Ayah",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "144/144",
+      "start_date": "2023-12-20",
+      "end_date": "2023-12-20",
+      "rating": 3,
+      "image": "https://books.google.com/books/content?id=AKraDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Ayah",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "432/432",
+      "start_date": "2023-12-19",
+      "end_date": "2023-12-19",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=tBqoCQAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": [
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "",
+          "quote": "H﻿idup ini memang dipenuhi orang-orang yang kita inginkan, tetapi tak menginginkan kita, dan sebaliknya."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "",
+          "quote": "M﻿anusia bisa berada di tempat yang sama dalam waktu yang berbeda, tetapi tak bisa berada di tempat yang berbeda dalam waktu yang sama, semua itu karena pencipta manusia mau agar manusia setia."
+        },
+        {
+          "note_type": "Quote",
+          "created_at": "2023-12-21",
+          "location": "",
+          "quote": "Ingat, Boi, dalam hidup ini semua terjadi tiga kali. Pertama aku mencintai ibumu, kedua aku mencintai ibumu, ketiga aku mencintai ibumu."
+        }
+      ]
+    },
+    {
+      "title": "Dua Belas Pasang Mata- cover baru",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "180/180",
+      "start_date": "2023-12-17",
+      "end_date": "2023-12-18",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=pBwpEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Salt to the Sea",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "388/388",
+      "start_date": "2023-12-18",
+      "end_date": "2023-12-18",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=cGumEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Truly Mars and Venus",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "172/172",
+      "start_date": "2023-12-17",
+      "end_date": "2023-12-17",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=RRjUDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Fly to the Sky",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "368/368",
+      "start_date": "2023-12-14",
+      "end_date": "2023-12-14",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=jHq4tDYpR8sC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "White Wedding",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "252/252",
+      "start_date": "2023-12-14",
+      "end_date": "2023-12-14",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=dFVmCwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "The Time We Walk Together",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "196/196",
+      "start_date": "2023-12-13",
+      "end_date": "2023-12-13",
+      "rating": 3,
+      "image": "https://books.google.com/books/content?id=6yH6DwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Ada Nama yang Abadi di Hati tapi Tak Bisa Dinikahi",
+      "type": "Book",
+      "status": "Finished",
+      "progress": "172/172",
+      "start_date": "2023-12-13",
+      "end_date": "2023-12-13",
+      "rating": 4,
+      "image": "https://books.google.com/books/content?id=yhoIEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Edensor",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/312",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://books.google.com/books/content?id=FV18DLfHz0MC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Sang Pemimpi",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/292",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1489733383i/1407874.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Melangkah",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/355",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1584173524i/52366756._UX87_.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Majapahit: Sandyakala Rajasawangsa",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/624",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1350643581i/16095481.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Majapahit: Bala Sanggrama",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/660",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1384999666i/18874898.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Majapahit : Banjir Bandang Dari Utara",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/608",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1527663968i/40239262.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Guru Aini",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/336",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1579485530i/50547900.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Orang-orang Biasa",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/312",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1551315476i/44156290.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Buku Besar Peminum Kopi : Original Story",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/360",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1580788564i/50993190.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "The Great Witch from Oz (The Wonderful Wizard of Oz)",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/192",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "/images/uploads/book_1759556722767.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Ranah 3 Warna",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/473",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1294322982i/10135719.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Anne of Avonlea",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/428",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "/images/uploads/book_1759557818048.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Anne of Green Gables",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/512",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "/images/uploads/book_1759558089405.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Pride and Prejudice",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/588",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "/images/uploads/book_1759558281862.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Maryamah Karpov: Mimpi-mimpi Lintang",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/504",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1271605823i/4212386.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Crazy Rich Asians - Kaya Tujuh Turunan",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/480",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1464749099i/30327777.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Sense and Sensibility",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/508",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "/images/uploads/book_1759559350403.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Brianna dan Bottomwise",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/380",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1658494598i/61652689.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Perawan Remaja Dalam Cengkeraman Militer",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/248",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1311032177i/12068827.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Genduk Duku",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/372",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "/images/uploads/book_1777969492873.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "Rara Mendut",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/345",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "/images/uploads/book_1777969561827.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    },
+    {
+      "title": "As Long as the Lemon Trees Grow",
+      "type": "Book",
+      "status": "Planned",
+      "progress": "0/417",
+      "start_date": "",
+      "end_date": "",
+      "rating": 0,
+      "image": "/images/uploads/book_1777969647028.jpg",
+      "conclusion": "",
+      "notes": "",
+      "notes_list": []
+    }
+  ]
+}
