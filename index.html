@@ -294,87 +294,123 @@ function render(){
     list.append(tbrBox);
   }
 
-  // SECTION 3: Monthly Log Carousel
+  // SECTION 3: Monthly Log Carousel (Separated by Year Pills + Monthly Slides)
   const monthlyEntries = scoped
     .filter(e => e.status !== 'In progress' && e.status !== 'Planned')
     .sort((a, b) => getPrimaryDate(b).localeCompare(getPrimaryDate(a)));
 
   if (monthlyEntries.length > 0) {
-    const monthGroups = [];
-    const groupMap = new Map();
-
-    for (const e of monthlyEntries) {
+    const getYear = (e) => {
       const d = getPrimaryDate(e);
-      const label = d
-        ? new Date(d + 'T00:00').toLocaleDateString('en', { month: 'long', year: 'numeric' })
-        : 'No date';
-      if (!groupMap.has(label)) {
-        const grp = { label, items: [] };
-        groupMap.set(label, grp);
-        monthGroups.push(grp);
-      }
-      groupMap.get(label).items.push(e);
-    }
-
-    const formatMonthBadge = (grp) => {
-      const done = grp.items.filter(x => x.status === 'Finished').length;
-      return filter === 'read'
-        ? `${done} ${done === 1 ? 'book' : 'books'} completed`
-        : `${done} watched`;
+      const m = d ? String(d).match(/^(\d{4})/) : null;
+      return m ? m[1] : 'Undated';
     };
 
-    let slideIdx = 0;
+    const availableYears = [...new Set(monthlyEntries.map(getYear))]
+      .sort((a, b) => (a === 'Undated' ? 1 : b === 'Undated' ? -1 : b.localeCompare(a)));
+
+    let selectedYear = availableYears[0]; // Defaults to most recent year (e.g. "2026")
     const monthBox = el('section', 'carousel-section-box');
-    const sliderTrack = el('div', 'month-slider-track');
 
-    const monthTitle = el('h2', 'h5 fw-bold mb-0', `Monthly Log · ${monthGroups[0].label}`);
-    const monthCountPill = el('span', 'section-count-pill', formatMonthBadge(monthGroups[0]));
+    const renderMonthlyCarousel = () => {
+      monthBox.replaceChildren();
 
-    const monthTitleGroup = el('div', 'd-flex flex-wrap align-items-center gap-2');
-    monthTitleGroup.append(monthTitle, monthCountPill);
+      const yearEntries = selectedYear === 'All'
+        ? monthlyEntries
+        : monthlyEntries.filter(e => getYear(e) === selectedYear);
 
-    const updateMonthHeader = (idx) => {
-      monthTitle.textContent = `Monthly Log · ${monthGroups[idx].label}`;
-      monthCountPill.textContent = formatMonthBadge(monthGroups[idx]);
-    };
+      const monthGroups = [];
+      const groupMap = new Map();
 
-    const goSlide = (nextIdx) => {
-      slideIdx = Math.max(0, Math.min(monthGroups.length - 1, nextIdx));
-      updateMonthHeader(slideIdx);
-      sliderTrack.scrollTo({ left: slideIdx * sliderTrack.clientWidth, behavior: 'smooth' });
-    };
-
-    const mHeader = el('div', 'd-flex justify-content-between align-items-center mb-3');
-    mHeader.append(
-      monthTitleGroup,
-      makeNavArrows(() => goSlide(slideIdx - 1), () => goSlide(slideIdx + 1))
-    );
-
-    monthGroups.forEach(grp => {
-      const slide = el('div', 'month-slide');
-      const rowTrack = el('div', 'month-items-track');
-      grp.items.forEach(e => rowTrack.append(makeShelfCard(e, { showStars: true, showProgress: false })));
-      slide.append(rowTrack);
-      sliderTrack.append(slide);
-    });
-
-    let scrollTimer;
-    sliderTrack.addEventListener('scroll', () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        if (!sliderTrack.clientWidth) return;
-        const idx = Math.round(sliderTrack.scrollLeft / sliderTrack.clientWidth);
-        if (monthGroups[idx] && idx !== slideIdx) {
-          slideIdx = idx;
-          updateMonthHeader(slideIdx);
+      for (const e of yearEntries) {
+        const d = getPrimaryDate(e);
+        const label = d
+          ? new Date(d + 'T00:00').toLocaleDateString('en', { month: 'long', year: 'numeric' })
+          : 'No date';
+        if (!groupMap.has(label)) {
+          const grp = { label, items: [] };
+          groupMap.set(label, grp);
+          monthGroups.push(grp);
         }
-      }, 80);
-    });
+        groupMap.get(label).items.push(e);
+      }
 
-    monthBox.append(mHeader, sliderTrack);
+      const yearFinishedTotal = yearEntries.filter(x => x.status === 'Finished').length;
+
+      const formatMonthBadge = (grp) => {
+        const done = grp.items.filter(x => x.status === 'Finished').length;
+        const unit = filter === 'read' ? (done === 1 ? 'book' : 'books') + ' completed' : 'watched';
+        const yearSuffix = selectedYear !== 'All' ? ` · ${yearFinishedTotal} in ${selectedYear}` : '';
+        return `${done} ${unit}${yearSuffix}`;
+      };
+
+      let slideIdx = 0;
+      const sliderTrack = el('div', 'month-slider-track');
+
+      const monthTitle = el('h2', 'h5 fw-bold mb-0', `Monthly Log · ${monthGroups[0].label}`);
+      const monthCountPill = el('span', 'section-count-pill', formatMonthBadge(monthGroups[0]));
+
+      const monthTitleGroup = el('div', 'd-flex flex-wrap align-items-center gap-2');
+      monthTitleGroup.append(monthTitle, monthCountPill);
+
+      const updateMonthHeader = (idx) => {
+        monthTitle.textContent = `Monthly Log · ${monthGroups[idx].label}`;
+        monthCountPill.textContent = formatMonthBadge(monthGroups[idx]);
+      };
+
+      const goSlide = (nextIdx) => {
+        slideIdx = Math.max(0, Math.min(monthGroups.length - 1, nextIdx));
+        updateMonthHeader(slideIdx);
+        sliderTrack.scrollTo({ left: slideIdx * sliderTrack.clientWidth, behavior: 'smooth' });
+      };
+
+      const mHeader = el('div', 'd-flex flex-wrap justify-content-between align-items-center gap-2 mb-3');
+      mHeader.append(
+        monthTitleGroup,
+        makeNavArrows(() => goSlide(slideIdx - 1), () => goSlide(slideIdx + 1))
+      );
+
+      // Year Filter Pills Row (shown when entries span multiple years or to display active year)
+      const yearBar = el('div', 'd-flex flex-wrap align-items-center gap-2 mb-3');
+      const yearTabs = availableYears.length > 1 ? [...availableYears, 'All'] : availableYears;
+
+      yearTabs.forEach(yr => {
+        const btn = el('button', `year-pill${selectedYear === yr ? ' active' : ''}`, yr === 'All' ? 'All Years' : yr);
+        btn.type = 'button';
+        btn.onclick = () => {
+          selectedYear = yr;
+          renderMonthlyCarousel();
+        };
+        yearBar.append(btn);
+      });
+
+      monthGroups.forEach(grp => {
+        const slide = el('div', 'month-slide');
+        const rowTrack = el('div', 'month-items-track');
+        grp.items.forEach(e => rowTrack.append(makeShelfCard(e, { showStars: true, showProgress: false })));
+        slide.append(rowTrack);
+        sliderTrack.append(slide);
+      });
+
+      let scrollTimer;
+      sliderTrack.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          if (!sliderTrack.clientWidth) return;
+          const idx = Math.round(sliderTrack.scrollLeft / sliderTrack.clientWidth);
+          if (monthGroups[idx] && idx !== slideIdx) {
+            slideIdx = idx;
+            updateMonthHeader(slideIdx);
+          }
+        }, 80);
+      });
+
+      monthBox.append(mHeader, yearBar, sliderTrack);
+    };
+
+    renderMonthlyCarousel();
     list.append(monthBox);
   }
-}
 
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
   filter=b.dataset.f;
