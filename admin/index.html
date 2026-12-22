@@ -14,8 +14,12 @@
 
     function setNativeValue(el, value) {
       if (!el) return;
-      const descriptor = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")
-        || Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value");
+      const proto = el.tagName === "SELECT"
+        ? window.HTMLSelectElement.prototype
+        : el.tagName === "TEXTAREA"
+          ? window.HTMLTextAreaElement.prototype
+          : window.HTMLInputElement.prototype;
+      const descriptor = Object.getOwnPropertyDescriptor(proto, "value");
       descriptor.set.call(el, value);
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -153,13 +157,16 @@
         }
       },
       selectItem(item) {
-        const titleInput = document.querySelector('input[id^="title-field"]');
+        // Scope the search to the current list item card (not the whole page)
+        const card = this.wrapperRef?.closest('[class*="ListCard"], [class*="StyledListItem"]') || document;
+
+        const titleInput = card.querySelector('input[id^="title-field"]');
         setNativeValue(titleInput, item.title);
 
-        const imgInput = document.querySelector('input[id^="image-field"]');
+        const imgInput = card.querySelector('input[id^="image-field"]');
         if (imgInput && item.poster) setNativeValue(imgInput, item.poster);
 
-        const typeSelect = document.querySelector('select[id^="type-field"]');
+        const typeSelect = card.querySelector('select[id^="type-field"]');
         if (typeSelect) setNativeValue(typeSelect, item.entryType);
 
         this.props.onChange(`${item.title} (${item.entryType})`);
@@ -167,7 +174,10 @@
       },
       render() {
         const isMovie = this.state.mode === "movie";
-        return h("div", { style: { padding: "12px", background: "#f7f5fc", borderRadius: "8px", border: "1px solid #d8d0f5" } },
+        return h("div", {
+          ref: (el) => { this.wrapperRef = el; },
+          style: { padding: "12px", background: "#f7f5fc", borderRadius: "8px", border: "1px solid #d8d0f5" }
+        },
           h("div", { style: { display: "flex", gap: "6px", marginBottom: "8px" } },
             h("button", {
               type: "button",
