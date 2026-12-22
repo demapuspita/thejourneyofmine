@@ -157,16 +157,35 @@
         }
       },
       selectItem(item) {
-        // Scope the search to the current list item card (not the whole page)
-        const card = this.wrapperRef?.closest('[class*="ListCard"], [class*="StyledListItem"]') || document;
+        // Walk up from this widget to the smallest parent that contains a TITLE field
+        let scope = this.wrapperRef;
+        while (scope && scope !== document.body) {
+          if (scope.querySelectorAll("label").length >= 3) break;
+          scope = scope.parentElement;
+        }
+        const root = scope || document;
 
-        const titleInput = card.querySelector('input[id^="title-field"]');
+        // Helper: find an input/select by its visible <label> text
+        const findByLabel = (text) => {
+          const labels = Array.from(root.querySelectorAll("label"));
+          const match = labels.find(l => l.textContent.trim().toUpperCase().startsWith(text));
+          if (!match) return null;
+          // Prefer htmlFor if Decap set it, otherwise grab the next input/select in the same wrapper
+          if (match.htmlFor) {
+            const byId = document.getElementById(match.htmlFor);
+            if (byId) return byId;
+          }
+          return match.parentElement?.querySelector("input, select, textarea") || null;
+        };
+
+        const titleInput = root.querySelector('input[id*="title"]') || findByLabel("TITLE");
+        const imgInput = root.querySelector('input[id*="image"]') || findByLabel("COVER IMAGE URL");
+        const typeSelect = root.querySelector('select[id*="type"]') || findByLabel("TYPE");
+
+        console.log("Auto-fill targets:", { titleInput, imgInput, typeSelect, root });
+
         setNativeValue(titleInput, item.title);
-
-        const imgInput = card.querySelector('input[id^="image-field"]');
         if (imgInput && item.poster) setNativeValue(imgInput, item.poster);
-
-        const typeSelect = card.querySelector('select[id^="type-field"]');
         if (typeSelect) setNativeValue(typeSelect, item.entryType);
 
         this.props.onChange(`${item.title} (${item.entryType})`);
