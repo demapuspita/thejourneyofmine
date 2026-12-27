@@ -889,6 +889,26 @@
       "title": "Interstellar",
       "image": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
       "start_date": "2026-12-21"
+    },
+    {
+      "type": "Movie",
+      "status": "Finished",
+      "end_date": "2026-12-27",
+      "rating": 0,
+      "notes_list": [],
+      "title": "Verity",
+      "start_date": "2026-12-27",
+      "image": "https://www.google.com/search?client=ms-android-samsung-ss&hs=ZraW&sca_esv=5d0e67a74d1735e9&sxsrf=AKL5yDiotqYA3g2vZVAlBEaslwJd3wkCDA:1798383850312&udm=2&fbs=ACAhTvwSW3SV0waEsnd4XqaprbB0kkE2HfBhytYtRiX68DlFRZ7EBP4LWPSJbnbBp_GnHo6YWsB-fDA-ZYdlqrq5jGr5yt9kfc53kbzYEuoZEAMiFt6zymKkRP0jeBtuo8td0IZeK8qvrd0F6Uvz-dgAbrvtWMkm1N03lVvYJuKzfVr5FgeL9LX3bC9SKCAHNAqrzeNPFi25dO2ll5nb2cbp0-AOiRwletPByIL1mbH5nwkFyPBBLfA&q=verity+movie&sa=X&sqi=2&ved=2ahUKEwic18T07fOYAxU9yzgGHXrUHxMQtKgLegQIERAB&biw=411&bih=798&dpr=2.63#sv=CAMSVxoyKhBlLXJaWWZ1VV9seXE4MlpNMg5yWllmdVVfbHlxODJaTToOakZXejVKdnRPcy1ma00gBCoXCgFzEhBlLXJaWWZ1VV9seXE4MlpNGAEwAUoECAEQAhgHIKq6xKwGSggQAhgBIAIoAQ"
+    },
+    {
+      "type": "Movie",
+      "status": "Finished",
+      "end_date": "2026-12-24",
+      "rating": 0,
+      "notes_list": [],
+      "title": "Filosofi Teras",
+      "start_date": "2026-12-24",
+      "image": "https://www.google.com/search?q=filosofi+teras+movie&client=ms-android-samsung-ss&hs=araW&sca_esv=5d0e67a74d1735e9&udm=2&biw=411&bih=727&sxsrf=AKL5yDgXeLcal3BJtyCYKeeZRrbd90VAcA%3A1798383931193&ei=Oykxa_ClC-nw4-EPlLGB-AQ&oq=filosofi++movie&gs_lp=EhJtb2JpbGUtZ3dzLXdpei1pbWciD2ZpbG9zb2ZpICBtb3ZpZSoGCAEYBxgeMgYQABgHGB4yBhAAGAcYHjIGEAAYBxgeMgYQABgHGB5IjjlQ4QtY5DNwAngAkAEAmAGUA6ABqA-qAQk1LjQuMS4xLjG4AQHIAQD4AQGYAgmgAugGwgIHECMYyQIYJ8ICDRAuGIAEGIoFGEMYsQPCAgUQABiABMICDRAAGIAEGA0YsQMYgwHCAgcQABiABBgNwgIGEAAYHhgNwgIIEAAYCBgeGA3CAggQABiABBiiBJgDAIgGAZIHBTYuMi4xoAf0IrIHBTQuMi4xuAffBsIHAzItOcgHK4AIAQ&sclient=mobile-gws-wiz-img#sv=CAMSWRoyKhBlLXZlenMtZE9ObU0wYlZNMg52ZXpzLWRPTm1NMGJWTToOWTgxQkZIM2FnLV9kN00gBCoXCgFzEhBlLXZlenMtZE9ObU0wYlZNGAEwAUoECAEQAlABGAcgvIqprQxKCBACGAEgAigB"
     }
   ]
 }
